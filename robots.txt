@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tchoupizebre.github.io/bureau-baroque/sitemap.xml
