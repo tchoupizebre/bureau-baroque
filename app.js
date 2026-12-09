@@ -162,6 +162,22 @@ function binHTML(){
     return '<div class="wcat-icon bin-item" tabindex="0" role="button" data-src="'+it.src+'"><img alt="'+escAttr(lbl)+'" loading="lazy" src="'+it.src+'" style="width:72px;height:72px;object-fit:cover;display:block;margin:0 auto 4px"><span>'+lbl+'</span></div>';
   }).join('')+'</div>';
 }
+/* Icônes système posées sur les zones blanches du fond.
+   Coordonnées du centre de l'image dans bb-background (1366×768), repérées à la main :
+   au-dessus de l'ange, à côté de la fenêtre 404, sous le cœur, à côté du « I'm not a robot ».
+   Le fond est en background-size:cover centré : on refait le même calcul pour suivre l'écran. */
+var SYS_ICON_SPOTS={wr:[585,78],wc:[1040,445],wcv:[280,345],wbin:[505,668]};
+function placeSysIcons(){
+  var W=window.innerWidth,H=window.innerHeight,BW=1366,BH=768;
+  var s=Math.max(W/BW,H/BH),ox=(W-BW*s)/2,oy=(H-BH*s)/2;
+  document.querySelectorAll('#icons-right .icon').forEach(function(ic){
+    var spot=SYS_ICON_SPOTS[ic.dataset.win];if(!spot)return;
+    var x=ox+spot[0]*s,y=oy+spot[1]*s;
+    /* garde l'icône dans l'écran, au-dessus de la barre des tâches et du bandeau */
+    x=Math.min(Math.max(x,130),W-60);y=Math.min(Math.max(y,50),H-120);
+    ic.style.left=Math.round(x-55)+'px';ic.style.top=Math.round(y-46)+'px';
+  });
+}
 function buildSysWins(){
   if(document.getElementById('wr'))return;
   sysWin('wr','assets/ui/bb-icone-lisezmoi.png',T('LISEZ-MOI.txt — Bloc-notes','README.txt — Notepad'),460,340,readmeHTML(),T('Ligne 1, col 1','Ln 1, Col 1'));
@@ -1280,6 +1296,8 @@ mtick();setInterval(mtick,1000)
 function initDesk(){
 buildCatWins();
 buildSysWins();
+placeSysIcons();
+window.addEventListener('resize',placeSysIcons);
 /* Fermer les fenêtres catégorie via wclose — déjà géré par le listener global wclose */
 buildMobile();
 var clk=document.getElementById('tbar-clock');
@@ -1682,7 +1700,7 @@ document.getElementById('vhs-modal').addEventListener('click',function(e){if(e.t
       var r=ic.getBoundingClientRect();
       tip.style.top=(r.top+r.height/2)+'px';
       /* colonne de droite : l'infobulle s'affiche à gauche de l'icône */
-      if(ic.closest('#icons-right')){tip.style.left=(r.left-10)+'px';tip.style.transform='translate(-100%,-50%)';}
+      if(r.right+240>window.innerWidth){tip.style.left=(r.left-10)+'px';tip.style.transform='translate(-100%,-50%)';}
       else{tip.style.left=(r.right+10)+'px';tip.style.transform='translateY(-50%)';}
       tip.classList.add('show');
     });
