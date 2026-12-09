@@ -60,6 +60,12 @@ window.TZ = {
      Tant que c'est null, la fenêtre CV propose de le demander par mail. */
   cv: null,
 
+  /* Corbeille = archive des anciens projets préférés.
+     Mets ici les identifiants (voir PROJECTS dans app.js) des projets à sortir de leurs dossiers :
+     ils n'apparaissent plus dans Print, DA, Motion… mais dans la Corbeille, toujours ouvrables.
+     Exemple : archive: ['pw-flower-power', 'pw-ugly-knitp'], */
+  archive: [],
+
   /* Corbeille — croquis, pistes rejetées, brouillons.
      Exemple : { src: 'assets/corbeille/shipment-piste-1.jpg', fr: 'Shipment — piste abandonnée', en: 'Shipment — rejected draft' } */
   bin: [],

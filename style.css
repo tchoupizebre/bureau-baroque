@@ -1,5 +1,5 @@
 *{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
-:root{--bg:#0a0a0a;--text:#ffffff;--dim:#8a8a8a;--border:#ffffff;--green:#E8007A;--pink:#E8007A;--accent:#E8007A;--red:#CC1111;--purple:#1F28CC;--gold:#E8007A}
+:root{--pink-ink:#900048;--bg:#0a0a0a;--text:#ffffff;--dim:#8a8a8a;--border:#ffffff;--green:#E8007A;--pink:#E8007A;--accent:#E8007A;--red:#CC1111;--purple:#1F28CC;--gold:#E8007A}
 html,body{width:100%;height:100%;background:var(--bg);overflow:hidden;cursor:none;font-family:'ltr-ncnd-variable',sans-serif;font-size:10px;font-variation-settings:'wght' 450}
 *,*::before,*::after,a,button,input,select,textarea,label,[role="button"]{cursor:none!important}
 
@@ -343,7 +343,7 @@ html,body{cursor:auto}
 .wiz-meta{display:flex;flex-direction:column;gap:4px}
 .wiz-meta-row{display:flex;gap:0;border-bottom:1px solid #1a1a1a;padding:5px 0}
 .wiz-meta-key{font-family:'ltr-ncnd-variable',sans-serif;font-size:10px;color:rgba(232,0,122,.7);letter-spacing:.12em;text-transform:uppercase;width:64px;flex-shrink:0}
-.wiz-meta-val{font-family:'jetsam-collection-basilea',sans-serif;font-size:14px;color:rgba(255,255,255,.85);letter-spacing:.01em;line-height:1.3}
+.wiz-meta-val{font-family:'ltr-ncnd-variable',sans-serif;font-variation-settings:'wght' 600;font-size:13px;color:rgba(255,255,255,.85);letter-spacing:.01em;line-height:1.3}
 .wiz-desc{font-family:'ltr-ncnd-variable',sans-serif;font-size:13px;font-variation-settings:'wght' 430;color:rgba(255,255,255,.8);letter-spacing:.02em;line-height:1.75;margin-top:2px}
 /* Footer wizard nav — style Win98 toolbar */
 .win-footer-wiz{height:34px;background:var(--pink);border-top:2px solid;border-color:#6a0035 #ff80b0 #ff80b0 #6a0035;display:flex;align-items:center;padding:0 8px;gap:4px;flex-shrink:0}
@@ -486,7 +486,7 @@ html.native-cursor #cur,html.native-cursor .cur-dot{display:none!important}
 .sys-body{flex:1;overflow:auto;background:#c0c0c0;color:#000;scrollbar-width:auto}
 #wr .sys-body{background:#fff;border:2px solid;border-color:#808080 #fff #fff #808080;margin:2px}
 .notepad{margin:0;padding:12px 14px;font-family:'Courier New',monospace;font-size:13px;line-height:1.55;color:#000;white-space:pre-wrap;word-break:break-word}
-.rm-link{color:#E8007A;text-decoration:underline;font-weight:700}
+.rm-link{color:var(--pink-ink);text-decoration:underline;font-weight:700}
 .rm-link:hover{background:#E8007A;color:#fff;text-decoration:none}
 .rm-dim{color:#666}
 .ct-wrap{padding:14px 16px;font-family:'ltr-ncnd-variable',sans-serif;font-size:13px;line-height:1.55}
@@ -555,3 +555,12 @@ html.simple-mode .mproj-media{max-width:640px}
 /* Nom et métier toujours visibles dans la barre des tâches */
 #tbar-author{font-family:'Courier New',monospace;font-size:11px;font-weight:700;color:#000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px;height:22px;display:flex;align-items:center;border:2px solid;border-color:#808080 #fff #fff #808080;flex-shrink:1;min-width:0;max-width:320px}
 @media (max-width:1100px){#tbar-author{display:none}}
+
+/* Vignettes des dossiers en couleur ; quand on en survole une, les autres passent en gris */
+.wcat-icon img{transition:filter .2s;filter:none}
+.wcat-explorer:hover .wcat-icon img{filter:grayscale(1)}
+.wcat-explorer .wcat-icon:hover img,.wcat-explorer .wcat-icon:focus-visible img{filter:none}
+/* Magenta foncé pour le texte sur fond gris ou blanc (contraste lisible) */
+.ink-on-light{color:var(--pink-ink)!important}
+.wiz-panel:focus{outline:none}
+.wiz-panel:focus-visible{outline:2px solid var(--pink);outline-offset:-2px}
