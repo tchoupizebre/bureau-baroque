@@ -131,7 +131,7 @@ function readmeHTML(){
     return p?'<a href="#" class="rm-link" data-proj="'+p.id+'">→ '+L(p,'title')+'</a> <span class="rm-dim">— '+L(p,'tagline')+'</span>':'';
   }).filter(Boolean).join('\n');
   function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');}
-  return '<pre class="notepad">'+esc(r.hello)+'\n\n'+esc(r.intro)+'\n\n'+esc(r.start)+'\n'+feat+'\n\n'+
+  return '<pre class="notepad">'+esc(r.hello)+'\n\n'+esc(r.intro)+'\n\n'+(feat?esc(r.start)+'\n'+feat+'\n\n':'')+
     '<a href="#" class="rm-link" data-win="wc">'+esc(r.contact)+'</a>\n\n<span class="rm-dim">'+esc(r.tip)+'</span></pre>';
 }
 function contactHTML(){
@@ -714,44 +714,20 @@ function mediaUrl(src){return WEB_IMG[src]?'assets/web/'+WEB_IMG[src]:BASE+src;}
 function thumbUrl(src){return 'assets/thumbs/'+src.replace(/\.[^.]+$/,'')+'.jpg';}
 function escAttr(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
 
-var PROJECTS=[
-{id:'pw-affiches',cat:'wp',title:'Affiches libres',tagline:'Affiches événementielles & artwork',client:'Divers',annee:'2024—2026',disciplines:'Affiche · Typographie · Print',desc:'Affiches de décoration et artwork pour la scène culturelle montpelliéraine.',
- media:[{t:'img',src:'artwork.webp'},{t:'img',src:'feu-chatterton.webp'},{t:'img',src:'affiche-chatterton.png'},{t:'img',src:'affiche-divers1.jpg'}]},{id:'pw-paradigmes',cat:'wp',title:'Paradigmes',tagline:'Collection d\'affiches',client:'Paradigmes',annee:'2025',disciplines:'Affiche · Print',desc:'Projet réalisé pour les Beaux-Arts royaux de Bruxelles.',
- media:[{t:'img',src:'paradigmes1.jpg'},{t:'img',src:'paradigmes2.jpg'},{t:'img',src:'paradigmes3.jpg'},{t:'img',src:'paradigmes4.jpg'}]},
-{id:'pw-flower-power',cat:'wp',title:'Flower Power',tagline:'Collection inspirée du laurier rose',client:'Tchoupizz',annee:'2024',disciplines:'Illustration · Print',desc:'Collection inspirée du laurier rose.',
- media:[{t:'img',src:'illus-fp1.png'},{t:'img',src:'illus-fp2.png'},{t:'img',src:'illus-fp3.png'},{t:'img',src:'illus-fp4.png'},{t:'img',src:'illus-fp5.png'},{t:'img',src:'illus-fp6.png'}]},
-{id:'pw-ugly-knitp',cat:'wp',title:'Ugly Knitp',tagline:'Travail de la représentation de la matière',client:'Tchoupizz',annee:'2024',disciplines:'Illustration · Print',desc:'Travail de la représentation de la matière.',
- media:[{t:'img',src:'illus-uk1.png'},{t:'img',src:'illus-uk2.png'},{t:'img',src:'illus-uk3.png'}]},
-{id:'pw-petite-robe-noir',cat:'wp',title:'Petite Robe Noire',tagline:'Réinterprétation de la petite robe noire d\'Édith Piaf',client:'Tchoupizz',annee:'2025',disciplines:'Illustration · Print',desc:'Réinterprétation de la petite robe noire d\'Édith Piaf.',
- media:[{t:'img',src:'illus-prn1.png'},{t:'img',src:'illus-prn2.png'},{t:'img',src:'illus-prn3.png'},{t:'img',src:'illus-prn4.png'},{t:'img',src:'illus-prn5.png'},{t:'img',src:'illus-prn6.png'}]},
-{id:'pw-mlq',cat:'wp',title:'La Moustiquaire',tagline:'Identité visuelle & affiches',client:'La Moustiquaire',annee:'2025',disciplines:'DA · Affiche · Identité',desc:'Création de l\'identité visuelle et des affiches pour La Moustiquaire.',
- media:[{t:'img',src:'mlq1.webp'},{t:'img',src:'mlq2.webp'},{t:'img',src:'mlq3.webp'}]},
-{id:'pw-shipment',cat:'wp',title:'Shipment',tagline:'Identité événementielle complète',client:'SHIPMENT',annee:'2025',disciplines:'Affiche · Social media · Billetterie',desc:'DA complète pour le festival SHIPMENT — affiches, stories, posts.',
- media:[{t:'sep',label:'Affiches'},{t:'img',src:'ship-SHIPMENT-Affiche-off-sans-qr.png'},{t:'img',src:'ship-1.png'},{t:'img',src:'ship-1.1.png'},{t:'img',src:'ship-1.3.png'},{t:'img',src:'ship-2.png'},{t:'sep',label:'Réseaux sociaux'},{t:'img',src:'ship-post-focus-1HEURE42.png'},{t:'img',src:'ship-post-focus-colleg.png'},{t:'img',src:'ship-post-focus-UNSHO.png'},{t:'sep',label:'Billetterie'},{t:'img',src:'ship-billeterie-story.png'},{t:'img',src:'ship-billeterie-story2.png'},{t:'sep',label:'Motion'},{t:'vid',src:'ship-SHIPMENT-REEL-MOTION.mp4'}]},
-{id:'pw-lcdi',cat:'wp',title:'Rap Académie',tagline:'Résidence musicale · structures culturelles',client:'Fait Maison / LCDI / La Ruche',annee:'2024—2025',disciplines:'Affiche · Print · Social · Photo edit',desc:'Identité print, réseaux sociaux et affiches pour Fait Maison, le LCDI et La Ruche.',
- media:[{t:'sep',label:'Fait Maison'},{t:'img',src:'rapac-Plan-de-travail-1.png'},{t:'img',src:'rapac-Plan-de-travail-2.png'},{t:'img',src:'rapac-Plan-de-travail-3.png'},{t:'img',src:'rapac-Plan-de-travail-4.png'},{t:'img',src:'rapac-Plan-de-travail-5.png'},{t:'img',src:'rapac-POST1.png'},{t:'img',src:'rapac-post2.png'},{t:'img',src:'rapac-Julia-Lumni.png'},{t:'img',src:'rapac-lois-hammel.png'},{t:'img',src:'rapac-Ryo$.png'},{t:'img',src:'rapac-Ryo$2.png'},{t:'img',src:'rapac-Sameer-Ahmad.png'},{t:'img',src:'rapac-yhuna-foster.png'},{t:'sep',label:'Le Combat des Invisibles'},{t:'img',src:'rapac-1.png'},{t:'img',src:'rapac-2.png'},{t:'img',src:'rapac-3.png'},{t:'img',src:'rapac-4.png'},{t:'img',src:'rapac-5.png'},{t:'img',src:'rapac-6.png'},{t:'img',src:'rapac-7.png'},{t:'img',src:'rapac-8.png'},{t:'img',src:'rapac-AFFICHE-ATELIER-AUTOTUNE.png'},{t:'img',src:'rapac-affiche-habitat-jeunes-19.02.2026.png'},{t:'sep',label:'La Ruche'},{t:'img',src:'rapac-LA-RUCHE-DONNE-DES-AILES.png'},{t:'img',src:'rapac-LA-RUCHE-DONNE-DES-AILES-2.png'},{t:'img',src:'rapac-larucheckoi1.png'},{t:'img',src:'rapac-larucheckoi2.png'},{t:'img',src:'rapac-larucheckoi3.png'},{t:'img',src:'rapac-larucheckoi4.png'},{t:'img',src:'rapac-larucheckoi5.png'}]},
-{id:'pw-fabre',cat:'wp',title:'Musée Fabre',tagline:'Communication visuelle musée',client:'Musée Fabre',annee:'2025',disciplines:'Print · Médiation culturelle',desc:'Visuels de communication pour le Musée Fabre de Montpellier.',
- media:[{t:'img',src:'fabre-new-VF1-1.png'},{t:'img',src:'fabre-new-VF2-1.png'},{t:'img',src:'fabre-new-fabre-post1.png'},{t:'img',src:'fabre-new-FABRE-POST-2.png'},{t:'img',src:'fabre-new-fabre-post-3.png'},{t:'img',src:'fabre-new-planche-stickersssss-fabre.png'}]},
-{id:'pw-carrousel-macabre',cat:'wm',title:'Carrousel Macabre',tagline:'Court-métrage d\'animation',client:'Tchoupizz',annee:'2025',disciplines:'Motion · Animation · After Effects',desc:'Court-métrage d\'animation image par image réalisé sur After Effects.',
- media:[{t:'vid',src:'carrousel-macabre.mp4'}]},
-{id:'pw-motion-001',cat:'wm',title:'Motion Design #001',tagline:'Premier projet de motion design',client:'Tchoupizz',annee:'2024',disciplines:'Motion · After Effects',desc:'Premier projet de motion design.',
- media:[{t:'vid',src:'affiche-motion.mp4'}]},
-{id:'pw-2030',cat:'wp',title:'2030 Festival',tagline:'Affiche & posts Instagram · Journée rap',client:'2030 Festival',annee:'2025',disciplines:'Affiche · Print · Social media',desc:'Commande d\'une affiche et posts Instagram pour la journée prog rap du 2030 Festival.',
- media:[{t:'sep',label:'Affiche'},{t:'img',src:'2030-1.png'},{t:'img',src:'2030-2.png'},{t:'img',src:'2030-3.png'},{t:'img',src:'2030-4.png'},{t:'img',src:'2030-5.png'},{t:'img',src:'2030-6.png'},{t:'img',src:'2030-7.png'},{t:'sep',label:'Réseaux sociaux'},{t:'img',src:'2030-rs.png'},{t:'img',src:'2030-rs-concours.png'}]},
-{id:'pw-five-pub',cat:'wp',title:'Five Publishing — Covers',tagline:'Covers streaming pour label de synchro',client:'Five Publishing',annee:'2023—2025',disciplines:'DA musicale · Covers · Streaming',desc:'Différentes covers réalisées pour le label de synchro Five Publishing.',
- media:[{t:'sep',label:'Mike Makana'},{t:'img',src:'five-mike1.png'},{t:'img',src:'five-mike2.png'},{t:'img',src:'five-mike3.png'},{t:'img',src:'five-mike4.png'},{t:'img',src:'five-mike5.png'},{t:'sep',label:'Carlos Garo'},{t:'img',src:'five-carlos1.webp'},{t:'img',src:'five-carlos2.webp'},{t:'img',src:'five-carlos3.webp'},{t:'sep',label:'Quincy Dolton'},{t:'img',src:'five-quincy1.png'},{t:'img',src:'five-quincy2.png'},{t:'img',src:'five-quincy3.png'},{t:'sep',label:'Playlists Spotify'},{t:'img',src:'five-spotify1.webp'},{t:'img',src:'five-spotify2.webp'},{t:'img',src:'five-spotify3.webp'},{t:'img',src:'five-spotify4.webp'},{t:'img',src:'five-spotify5.webp'},{t:'img',src:'five-spotify6.webp'},{t:'img',src:'five-spotify7.webp'},{t:'img',src:'five-spotify8.webp'},{t:'img',src:'five-spotify9.webp'},{t:'img',src:'five-spotify10.webp'},{t:'sep',label:'Bibliothèques'},{t:'img',src:'five-orchestral.webp'},{t:'img',src:'five-piano.webp'},{t:'sep',label:'Logo'},{t:'img',src:'five-logo.png'}]},
-{id:'pw-backstabbers',cat:'wt',title:'Backstabbers — Capsule I',tagline:'4 pièces sérigraphiées sur vintage',client:'Projet perso',annee:'2026',disciplines:'Upcycling · Sérigraphie · Mode',desc:'Capsule 4 pièces. Bases vintage Grade A sérigraphiées. 30€/pièce S—XL.',
-
- media:[{t:'img',src:'AVANT.webp'},{t:'img',src:'DOS.webp'},{t:'img',src:'AVANT2.webp'},{t:'img',src:'DOS2.webp'},{t:'img',src:'AVANT3.webp'},{t:'img',src:'DOS3.webp'},{t:'img',src:'AVANT4.webp'},{t:'img',src:'DOS4.webp'}]},
-{id:'pw-five',cat:'ws',title:'Five — Covers & DA',tagline:'Identité visuelle & covers streaming',client:'FIVE',annee:'2023—2025',disciplines:'DA · Covers · Spotify · Logo',desc:'Direction artistique complète — logo, covers musicales, visuels streaming Spotify.',
- media:[{t:'img',src:'five-logo.webp'},{t:'img',src:'coverfive1.webp'},{t:'img',src:'coverfive2.webp'},{t:'img',src:'coverfive3.webp'},{t:'img',src:'coverfive4.webp'},{t:'img',src:'coverfive5.webp'},{t:'img',src:'coverfive6.webp'},{t:'img',src:'coverfive7.webp'},{t:'img',src:'coverfive8.webp'},{t:'img',src:'five-bam1.webp'},{t:'img',src:'five-bam2.webp'},{t:'img',src:'five-spotify1.webp'},{t:'img',src:'five-spotify2.webp'},{t:'img',src:'five-carlos1.webp'},{t:'img',src:'five-carlos2.webp'},{t:'img',src:'five-carlos3.webp'}]},
-{id:'pw-portraits',cat:'ws',title:'Portraits & Édito',tagline:'Direction photo · artistes & musiciens',client:'Fait Maison / Divers',annee:'2024—2025',disciplines:'DA · Photo direction · Édito',desc:'Direction artistique et retouche pour portraits d\'artistes — scène musicale montpelliéraine.',
- media:[{t:'img',src:'sameer-ahmad.webp'},{t:'img',src:'yhuna-foster.webp'},{t:'img',src:'lois-hammel.webp'},{t:'img',src:'julia-lumni.webp'},{t:'img',src:'blma-match.webp'}]},
-{id:'pw-shipreel',cat:'wm',title:'Shipment — Reel',tagline:'Motion design · reel événementiel',client:'SHIPMENT',annee:'2025',disciplines:'Motion · AE · Montage',desc:'Reel motion design pour le festival SHIPMENT.',
- media:[{t:'vid',src:'ship-SHIPMENT-REEL-MOTION.mp4'}]},
-{id:'pw-bb',cat:'wd',title:'Le Monde Tchoupiz v2',tagline:'Portfolio interactif — expérience desktop',client:'Projet perso',annee:'2026',disciplines:'HTML · CSS · JS · WordPress',desc:'Boot cinématique, fenêtres drag/resize, curseur custom, fallback mobile.',
- media:[]}
-];
+/* Projets du portfolio. Vidé le 2026-12-09 : Hugo prépare une nouvelle sélection.
+   L'ancienne liste (18 projets, textes et médias) est dans l'historique git, commit 38f7b4e.
+   Format d'un projet : {id:'pw-xxx',cat:'wp|wt|ws|wm|wd',title,tagline,client,annee,disciplines,desc,
+   media:[{t:'img',src:'fichier.png'},{t:'vid',src:'fichier.mp4'},{t:'sep',label:'Intercalaire'}]} */
+var PROJECTS=[];
+/* Dossier vide : affiche la page d'erreur dessinée par Hugo (assets/ui/bb-dossier-vide.png).
+   Tant que l'image n'existe pas, un message de secours s'affiche à la place. */
+function emptyFolderHTML(){
+  return '<div class="dossier-vide">'+
+    '<img src="assets/ui/bb-dossier-vide.png" alt="'+escAttr(T('Dossier vide : nouvelle sélection en cours','Empty folder: new selection in progress'))+'" '+
+    'onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'">'+
+    '<div class="dossier-vide-txt" style="display:none">'+T('Ce dossier est vide.<br><span class="rm-dim">Nouvelle sélection en cours.</span>','This folder is empty.<br><span class="rm-dim">New selection in progress.</span>')+'</div>'+
+  '</div>';
+}
 function buildCatWins(){
 var cats=['wp','wt','ws','wm','wd'];
 cats.forEach(function(cat){
@@ -760,6 +736,7 @@ cats.forEach(function(cat){
   if(!grid)return;
   var catProjs=PROJECTS.filter(function(p){return p.cat===cat&&!isArchived(p)});
   if(statusEl)statusEl.textContent=catProjs.length+T(' objet',' item')+(catProjs.length!==1?'s':'');
+  if(!catProjs.length){grid.innerHTML=emptyFolderHTML();return;}
   catProjs.forEach(function(proj,idx){
     var ic=document.createElement('div');
     ic.className='wcat-icon';
@@ -1114,6 +1091,7 @@ if(id==='wa'){
   if(logo&&!logo._wired){logo.addEventListener('click',waBubNext);logo._wired=true;}
   /* Gallery */
   var gal=document.getElementById('wa-gallery');
+  if(gal&&!gal.children.length&&!PROJECTS.length){gal.innerHTML=emptyFolderHTML();}
   if(gal&&!gal.children.length){
     PROJECTS.forEach(function(proj){
       var firstImg=proj.media&&proj.media.find(function(m){return m.t==='img';});
@@ -1325,7 +1303,7 @@ function makeCard(id,iconSrc,title,bodyHTML){
   var win=document.getElementById(cat);
   var titleEl=win&&win.querySelector('.wtitle');
   var projs=PROJECTS.filter(function(p){return p.cat===cat&&!isArchived(p);});
-  var html=projs.map(mobileProjHTML).join('');
+  var html=projs.length?projs.map(mobileProjHTML).join(''):emptyFolderHTML();
   makeCard(cat,CAT_ICON[cat],titleEl?titleEl.textContent.trim():cat,html);
 });
 /* About */
@@ -1841,6 +1819,7 @@ var CAT_ICON={wp:'assets/ui/bb-icone-1.webp',wt:'assets/ui/bb-icone-chaos.webp',
 function initHScroll(){
 var c=document.getElementById('hscroll');
 if(!c)return;
+if(!PROJECTS.length){c.style.display='none';return;}
 var ctx=c.getContext('2d');
 var items=PROJECTS.filter(function(p){return !isArchived(p);}).map(function(p){return L(p,'title')+' · '+(CAT_LABEL[p.cat]||p.cat)+' · '+p.annee});
 var sep='    ✦    ';

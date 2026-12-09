@@ -564,3 +564,8 @@ html.simple-mode .mproj-media{max-width:640px}
 .ink-on-light{color:var(--pink-ink)!important}
 .wiz-panel:focus{outline:none}
 .wiz-panel:focus-visible{outline:2px solid var(--pink);outline-offset:-2px}
+
+/* Dossier vide : page d'erreur de Hugo, ou message de secours */
+.dossier-vide{width:100%;min-height:100%;display:flex;align-items:center;justify-content:center;padding:10px;box-sizing:border-box}
+.dossier-vide img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.dossier-vide-txt{font-family:'Courier New',monospace;font-size:13px;line-height:1.6;color:#ccc;text-align:center}

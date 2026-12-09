@@ -7,7 +7,7 @@
 window.TZ = {
 
   /* Projets mis en avant dans LISEZ-MOI.txt (identifiants de PROJECTS dans app.js) */
-  featured: ['pw-shipment', 'pw-fabre', 'pw-five'],
+  featured: [],
 
   /* LISEZ-MOI.txt — s'ouvre tout seul à la première visite (ordinateur) */
   readme: {
