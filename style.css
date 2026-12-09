@@ -472,7 +472,7 @@ html.native-cursor #cur,html.native-cursor .cur-dot{display:none!important}
 /* ══ Icônes « système » (colonne de droite) ═════════════════════════════ */
 #icons-right{position:absolute;top:0;bottom:52px;right:4px;display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:18px;z-index:25;width:114px}
 #icons-right .icon-bin{margin-top:auto}
-#icons-right .isym img{width:56px;height:56px}
+#icons-right .isym img{width:72px;height:72px}
 #icons-right .ilbl{font-size:12px}
 
 /* ══ Boutons système de la barre des tâches ═════════════════════════════ */

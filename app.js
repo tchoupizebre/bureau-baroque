@@ -164,11 +164,11 @@ function binHTML(){
 }
 function buildSysWins(){
   if(document.getElementById('wr'))return;
-  sysWin('wr','assets/ui/bb-icone-txt.svg',T('LISEZ-MOI.txt — Bloc-notes','README.txt — Notepad'),460,340,readmeHTML(),T('Ligne 1, col 1','Ln 1, Col 1'));
-  sysWin('wc','assets/ui/bb-icone-contact.svg','Contact.exe',480,470,contactHTML());
-  sysWin('wcv','assets/ui/bb-icone-cv.svg','CV.pdf',TZ.cv?620:420,TZ.cv?640:240,cvHTML());
+  sysWin('wr','assets/ui/bb-icone-lisezmoi.png',T('LISEZ-MOI.txt — Bloc-notes','README.txt — Notepad'),460,340,readmeHTML(),T('Ligne 1, col 1','Ln 1, Col 1'));
+  sysWin('wc','assets/ui/bb-icone-contact.png','Contact.exe',480,470,contactHTML());
+  sysWin('wcv','assets/ui/bb-icone-cv.png','CV.pdf',TZ.cv?620:420,TZ.cv?640:240,cvHTML());
   var nb=(TZ.bin||[]).length;
-  sysWin('wbin','assets/ui/bb-icone-corbeille.svg',T('Corbeille','Recycle Bin'),520,380,binHTML(),
+  sysWin('wbin','assets/ui/bb-icone-corbeille.png',T('Corbeille','Recycle Bin'),520,380,binHTML(),
     nb+T(' objet',' item')+(nb!==1?'s':'')+(nb?'':' — <a href="#" id="bin-empty-btn" class="bin-empty-btn">'+T('Vider la corbeille','Empty Recycle Bin')+'</a>'));
   /* liens internes (projets / fenêtres) dans ces fenêtres */
   document.getElementById('desk').addEventListener('click',function(e){
@@ -1244,11 +1244,11 @@ var aboutHTML='<div class="mabout-name">Hugo Galtier d\'Auriac</div><div class="
   (links?'<div class="mabout-links">'+links.innerHTML.replace(/\sid="[^"]*"/g,'')+'</div>':'');
 makeCard('wa','assets/ui/bb-icone-2.webp','About — Tchoupizébré',aboutHTML);
 /* cartes « système » : LISEZ-MOI en tête, puis contact, CV, corbeille */
-var rmCard=makeCard('wr','assets/ui/bb-icone-txt.svg',T('LISEZ-MOI.txt','README.txt'),readmeHTML());
+var rmCard=makeCard('wr','assets/ui/bb-icone-lisezmoi.png',T('LISEZ-MOI.txt','README.txt'),readmeHTML());
 md.insertBefore(rmCard,md.firstChild);rmCard.classList.add('on');rmCard.querySelector('.mhead').setAttribute('aria-expanded','true');
-makeCard('wc','assets/ui/bb-icone-contact.svg','Contact.exe',contactHTML());
-makeCard('wcv','assets/ui/bb-icone-cv.svg','CV.pdf',cvHTML().replace(/<object[\s\S]*?<\/object>/,''));
-if((TZ.bin||[]).length)makeCard('wbin','assets/ui/bb-icone-corbeille.svg',T('Corbeille','Recycle Bin'),binHTML());
+makeCard('wc','assets/ui/bb-icone-contact.png','Contact.exe',contactHTML());
+makeCard('wcv','assets/ui/bb-icone-cv.png','CV.pdf',cvHTML().replace(/<object[\s\S]*?<\/object>/,''));
+if((TZ.bin||[]).length)makeCard('wbin','assets/ui/bb-icone-corbeille.png',T('Corbeille','Recycle Bin'),binHTML());
 /* liens internes des cartes mobiles */
 md.addEventListener('click',function(e){
   var a=e.target.closest('[data-proj],[data-win]');if(!a||a.classList.contains('mhead'))return;
