@@ -275,8 +275,18 @@ try{MUTED=localStorage.getItem('tz-mute')==='1';}catch(e){}
 function getAC(){
   if(!_ac)_ac=new(window.AudioContext||window.webkitAudioContext)();
   if(MUTED&&_ac.state==='running')_ac.suspend();
+  /* Chrome crée le contexte audio « en pause » tant qu'il n'y a pas eu de clic :
+     on le relance dès qu'on en a le droit, sinon le site resterait muet */
+  else if(!MUTED&&_ac.state==='suspended')_ac.resume();
   return _ac;
 }
+/* premier clic, touche ou toucher : on (re)lance le son si l'utilisateur ne l'a pas coupé */
+['pointerdown','keydown','touchstart'].forEach(function(ev){
+  document.addEventListener(ev,function unlock(){
+    document.removeEventListener(ev,unlock,true);
+    if(_ac&&!MUTED&&_ac.state==='suspended')_ac.resume();
+  },true);
+});
 function setMuted(m){
   MUTED=m;
   try{localStorage.setItem('tz-mute',m?'1':'0');}catch(e){}
