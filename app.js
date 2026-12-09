@@ -183,8 +183,10 @@ function placeSysIcons(){
   document.querySelectorAll('#icons-right .icon').forEach(function(ic){
     var spot=sysIconSpots[ic.dataset.win];if(!spot)return;
     var x=ox+spot[0]*s,y=oy+spot[1]*s;
-    /* garde l'icône dans l'écran, au-dessus de la barre des tâches et du bandeau */
-    x=Math.min(Math.max(x,130),W-60);y=Math.min(Math.max(y,50),H-120);
+    /* garde l'icône dans l'écran, à droite de la colonne d'icônes de gauche (118px)
+       et au-dessus de la barre des tâches et du bandeau. Sur un écran 4:3, le fond est
+       rogné sur les côtés : la colonne vient alors se ranger juste à côté. */
+    x=Math.min(Math.max(x,182),W-60);y=Math.min(Math.max(y,50),H-120);
     ic.style.left=Math.round(x-55)+'px';ic.style.top=Math.round(y-46)+'px';
   });
 }
