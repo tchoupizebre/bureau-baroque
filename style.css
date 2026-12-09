@@ -470,11 +470,10 @@ html.native-cursor #cur,html.native-cursor .cur-dot{display:none!important}
 .mbody-in{position:relative}
 
 /* ══ Icônes « système » (colonne de droite) ═════════════════════════════ */
-/* Placées « en vrac » sur les zones blanches du fond : app.js (placeSysIcons) calcule
-   leur position à partir des coordonnées du fond (1366×768, affiché en cover). */
+/* Posées au hasard sur les zones blanches du fond, comme un bureau pas rangé :
+   app.js (placeSysIcons) tire une position à chaque visite. */
 #icons-right{position:absolute;inset:0;z-index:25;pointer-events:none}
-#icons-right .icon{position:absolute;width:110px;padding:8px 4px;pointer-events:auto;rotate:var(--rot,0deg);transition:rotate .2s,background .18s}
-#icons-right .icon:hover{rotate:0deg}
+#icons-right .icon{position:absolute;width:110px;padding:8px 4px;pointer-events:auto}
 #icons-right .isym img{width:72px;height:72px}
 #icons-right .ilbl{font-size:12px}
 

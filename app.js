@@ -162,16 +162,29 @@ function binHTML(){
     return '<div class="wcat-icon bin-item" tabindex="0" role="button" data-src="'+it.src+'"><img alt="'+escAttr(lbl)+'" loading="lazy" src="'+it.src+'" style="width:72px;height:72px;object-fit:cover;display:block;margin:0 auto 4px"><span>'+lbl+'</span></div>';
   }).join('')+'</div>';
 }
-/* Icônes système posées sur les zones blanches du fond.
-   Coordonnées du centre de l'image dans bb-background (1366×768), repérées à la main :
-   au-dessus de l'ange, à côté de la fenêtre 404, sous le cœur, à côté du « I'm not a robot ».
-   Le fond est en background-size:cover centré : on refait le même calcul pour suivre l'écran. */
-var SYS_ICON_SPOTS={wr:[585,78],wc:[1040,445],wcv:[280,345],wbin:[505,668]};
+/* Icônes système posées au hasard sur les zones blanches du fond, comme un bureau
+   pas rangé : à chaque visite, chaque icône tire une zone différente et un point au
+   hasard dedans. Zones = plages possibles pour le centre de l'image, en pixels du fond
+   bb-background (1366×768), repérées à la main pour rester sur du blanc :
+   au-dessus de l'ange, sous le cœur, à côté de la fenêtre 404, en bas à gauche du globe,
+   en bas à droite du globe. Le fond est en background-size:cover centré. */
+var SYS_ICON_ZONES=[[480,700,55,105],[265,295,290,560],[1030,1050,380,480],[470,560,640,656],[900,1040,640,656]];
+var sysIconSpots=null;
+function pickSysIconSpots(){
+  var zones=SYS_ICON_ZONES.slice();
+  for(var i=zones.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=zones[i];zones[i]=zones[j];zones[j]=t;}
+  sysIconSpots={};
+  document.querySelectorAll('#icons-right .icon').forEach(function(ic,k){
+    var z=zones[k%zones.length];
+    sysIconSpots[ic.dataset.win]=[z[0]+Math.random()*(z[1]-z[0]),z[2]+Math.random()*(z[3]-z[2])];
+  });
+}
 function placeSysIcons(){
+  if(!sysIconSpots)pickSysIconSpots();
   var W=window.innerWidth,H=window.innerHeight,BW=1366,BH=768;
   var s=Math.max(W/BW,H/BH),ox=(W-BW*s)/2,oy=(H-BH*s)/2;
   document.querySelectorAll('#icons-right .icon').forEach(function(ic){
-    var spot=SYS_ICON_SPOTS[ic.dataset.win];if(!spot)return;
+    var spot=sysIconSpots[ic.dataset.win];if(!spot)return;
     var x=ox+spot[0]*s,y=oy+spot[1]*s;
     /* garde l'icône dans l'écran, au-dessus de la barre des tâches et du bandeau */
     x=Math.min(Math.max(x,130),W-60);y=Math.min(Math.max(y,50),H-120);
