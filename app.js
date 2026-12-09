@@ -162,21 +162,18 @@ function binHTML(){
     return '<div class="wcat-icon bin-item" tabindex="0" role="button" data-src="'+it.src+'"><img alt="'+escAttr(lbl)+'" loading="lazy" src="'+it.src+'" style="width:72px;height:72px;object-fit:cover;display:block;margin:0 auto 4px"><span>'+lbl+'</span></div>';
   }).join('')+'</div>';
 }
-/* Icônes système posées au hasard sur les zones blanches du fond, comme un bureau
-   pas rangé : à chaque visite, chaque icône tire une zone différente et un point au
-   hasard dedans. Zones = plages possibles pour le centre de l'image, en pixels du fond
-   bb-background (1366×768), repérées à la main pour rester sur du blanc :
-   au-dessus de l'ange, sous le cœur, à côté de la fenêtre 404, en bas à gauche du globe,
-   en bas à droite du globe. Le fond est en background-size:cover centré. */
-var SYS_ICON_ZONES=[[480,700,55,105],[265,295,290,560],[1030,1050,380,480],[470,560,640,656],[900,1040,640,656]];
+/* Icônes système groupées comme sur un bureau Windows pas rangé : une colonne posée
+   sur la zone blanche sous le cœur (x 210-335, y 240-650 dans bb-background 1366×768),
+   dans un ordre tiré au hasard, chaque icône légèrement décalée (jamais deux fois pareil).
+   Le fond est en background-size:cover centré. */
+var SYS_ICON_COLUMN={x:275,y0:292,step:100,jx:12,jy:6};
 var sysIconSpots=null;
 function pickSysIconSpots(){
-  var zones=SYS_ICON_ZONES.slice();
-  for(var i=zones.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=zones[i];zones[i]=zones[j];zones[j]=t;}
-  sysIconSpots={};
-  document.querySelectorAll('#icons-right .icon').forEach(function(ic,k){
-    var z=zones[k%zones.length];
-    sysIconSpots[ic.dataset.win]=[z[0]+Math.random()*(z[1]-z[0]),z[2]+Math.random()*(z[3]-z[2])];
+  var icons=Array.prototype.slice.call(document.querySelectorAll('#icons-right .icon'));
+  for(var i=icons.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=icons[i];icons[i]=icons[j];icons[j]=t;}
+  var c=SYS_ICON_COLUMN;sysIconSpots={};
+  icons.forEach(function(ic,k){
+    sysIconSpots[ic.dataset.win]=[c.x+(Math.random()*2-1)*c.jx,c.y0+k*c.step+(Math.random()*2-1)*c.jy];
   });
 }
 function placeSysIcons(){
