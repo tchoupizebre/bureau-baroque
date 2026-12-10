@@ -49,8 +49,8 @@ function L(p,field){
 var STATIC_EN={
  'Print & Affiches':'Print & Posters','Fichier':'File','Affichage':'View','Aide':'Help','0 objet(s)':'0 item(s)',
  'Direction Artistique':'Art Direction','DA · Son':'Art direction · Sound','Direction Art.':'Art Direction',
- 'Graphiste · DA · Identité visuelle':'Graphic design · Art direction · Visual identity',
- 'Montpellier — Freelance':'Montpellier, France — Freelance','Profil':'Profile',
+ 'Graphiste & directeur artistique':'Graphic designer & art director',
+ 'Montpellier':'Montpellier, France','Profil':'Profile',
  '"J\'utilise le graphisme comme une arme militante."':'"I use graphic design as a militant weapon."',
  'Le monde brûle, et je dois faire un portfolio pour l\'école. Je suis en freelance — mais je choisis mes projets. Je m\'investis uniquement dans ce qui a du fond.':'The world is burning, and I have to make a portfolio for school. I work freelance — but I pick my projects. I only commit to work that means something.',
  'Prestations':'Services','DA · Graphisme · Print · Mode & Upcycling · Scéno · Web':'Art direction · Graphic design · Print · Fashion & upcycling · Set design · Web',
@@ -68,6 +68,12 @@ var STATIC_EN={
  'Commence par là':'Start here','Travaillons ensemble':'Let\'s work together','Parcours & expériences':'Background & experience',
  'Croquis & pistes abandonnées':'Sketches & rejected drafts','Hugo Galtier d\'Auriac — Graphiste & DA':'Hugo Galtier d\'Auriac — Graphic designer & AD','Couper le son':'Mute','LISEZ-MOI.txt':'README.txt'
 };
+/* About, onglet Profil : texte de Tchoupiz (content.js, TZ.about) */
+(function(){
+  var el=document.getElementById('wa-about-txt'),t=C(TZ.about);
+  if(!el||!t)return;
+  el.innerHTML=t.split(/\n\s*\n/).map(function(p){return '<p style="margin:0 0 .7em">'+p.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</p>';}).join('');
+})();
 function translateStatic(root){
   if(LANG!=='en')return;
   var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);
@@ -132,6 +138,8 @@ function readmeHTML(){
   }).filter(Boolean).join('\n');
   function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');}
   return '<pre class="notepad">'+esc(r.hello)+'\n\n'+esc(r.intro)+'\n\n'+(feat?esc(r.start)+'\n'+feat+'\n\n':'')+
+    (r.about?'<a href="#" class="rm-link" data-win="wa">'+esc(r.about)+'</a>\n':'')+
+    (r.cv?'<a href="#" class="rm-link" data-win="wcv">'+esc(r.cv)+'</a>\n':'')+
     '<a href="#" class="rm-link" data-win="wc">'+esc(r.contact)+'</a>\n\n<span class="rm-dim">'+esc(r.tip)+'</span></pre>';
 }
 function contactHTML(){
@@ -891,6 +899,7 @@ function emptyFolderHTML(cat){
   document.addEventListener('click',function(e){
     var bt=e.target.closest&&e.target.closest('[data-dv-open]');
     if(!bt)return;
+    e.preventDefault();
     var id=bt.getAttribute('data-dv-open');
     if(innerWidth>768&&typeof openW==='function'){openW(id);return;}
     var card=document.getElementById('m-'+id);
@@ -1256,7 +1265,7 @@ if(id==='wa'){
     logo._dvdStop=dvdStop;
   }
   /* Speech bubble */
-  var WA_QUOTES=LANG==='en'?['The world is burning.','Available for work.','I use graphic design\nas a militant weapon.','Baroque or nothing.','We don\'t ask\nfor permission.','Pick a side.','Identity\nis something you build.','I pick my projects.']:['Le monde brûle.','Disponible pour missions.','J\'utilise le graphisme\ncomme une arme militante.','Baroque ou rien.','On ne demande pas\nla permission.','Choisis ton camp.','L\'identité,\nça se construit.','Je choisis mes projets.'];
+  var WA_QUOTES=LANG==='en'?['The world is burning.','I use graphic design\nas a militant weapon.','Baroque or nothing.','We don\'t ask\nfor permission.','Pick a side.','Identity\nis something you build.']:['Le monde brûle.','J\'utilise le graphisme\ncomme une arme militante.','Baroque ou rien.','On ne demande pas\nla permission.','Choisis ton camp.','L\'identité,\nça se construit.'];
   if(!window._waQIdx)window._waQIdx=Math.floor(Math.random()*WA_QUOTES.length);
   var bubtxt=document.getElementById('wa-bubble-txt');
   var bub=document.getElementById('wa-bubble');

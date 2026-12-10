@@ -569,7 +569,7 @@ html.simple-mode .mproj-media{max-width:640px}
 .dossier-vide{width:100%;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
 .wcat-explorer:has(.dossier-vide){display:block;padding:0;background:#000}
 .mbody-in:has(.dossier-vide),#wa-gallery:has(.dossier-vide){background:#000}
-#wa-gallery:has(.dossier-vide){display:block!important}
+#wa-gallery:has(.dossier-vide){grid-template-columns:1fr}
 .wcat-explorer .dossier-vide{height:100%;container-type:size}
 .wcat-explorer .dv-frame{width:min(100cqw,100cqh*16/9)}
 .dv-frame{position:relative;width:100%;aspect-ratio:16/9;container-type:inline-size;font-family:'Courier New',Courier,monospace;color:#111;line-height:1.3}

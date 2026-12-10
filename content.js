@@ -9,22 +9,35 @@ window.TZ = {
   /* Projets mis en avant dans LISEZ-MOI.txt (identifiants de PROJECTS dans app.js) */
   featured: [],
 
-  /* LISEZ-MOI.txt — s'ouvre tout seul à la première visite (ordinateur) */
+  /* LISEZ-MOI.txt — s'ouvre tout seul à la première visite (ordinateur).
+     Rôle : accueillir et orienter. Le reste vit ailleurs :
+     About = Tchoupiz raconte le site, Contact = l'offre, CV = le parcours. */
   readme: {
     fr: {
       hello: "Bonjour, moi c'est Hugo — Tchoupizébré.",
-      intro: "Graphiste et directeur artistique freelance à Montpellier.\nAffiche, identité visuelle, DA musicale, upcycling, motion.",
+      intro: "Graphiste et directeur artistique à Montpellier.",
       start: "Par où commencer :",
+      about: "C'est quoi ce bureau ? Ouvre About",
+      cv: "Mon parcours ? Ouvre CV.pdf",
       contact: "Un projet, une collab ? Ouvre Contact.exe",
       tip: "Astuce : un clic sur une icône pour ouvrir, ← → pour feuilleter un projet."
     },
     en: {
       hello: "Hi, I'm Hugo — Tchoupizébré.",
-      intro: "Freelance graphic designer and art director based in Montpellier, France.\nPosters, visual identity, music art direction, upcycling, motion.",
+      intro: "Graphic designer and art director based in Montpellier, France.",
       start: "Where to start:",
+      about: "What is this desktop? Open About",
+      cv: "My background? Open CV.pdf",
       contact: "A project, a collab? Open Contact.exe",
       tip: "Tip: click an icon to open it, use ← → to browse a project."
     }
+  },
+
+  /* About — onglet Profil : Tchoupiz explique le site, à sa façon.
+     BROUILLON à réécrire par Hugo. Une ligne vide = un nouveau paragraphe. */
+  about: {
+    fr: "Bienvenue dans le Monde Tchoupiz. Moi, c'est Tchoupiz : le clown qui garde le bureau.\n\nIci, c'est un vieux Windows repeint à la feuille d'or. Chaque dossier range une partie du travail d'Hugo : print, upcycling, direction artistique, motion, web. Hugo crée, moi je range. Mal.\n\nUn dossier affiche 404 ? Il se remplit encore. Les projets qu'on ne montre plus dorment dans la Corbeille : rien ne se jette vraiment ici.\n\nOuvre, déplace, fouille. Et si tu laisses traîner la souris, le bureau vit sa vie.",
+    en: "Welcome to the Monde Tchoupiz. I'm Tchoupiz: the clown who keeps this desktop.\n\nThis is an old Windows, re-gilded in gold leaf. Each folder holds part of Hugo's work: print, upcycling, art direction, motion, web. Hugo makes things, I tidy up. Badly.\n\nA folder shows 404? It's still filling up. The projects no longer on show sleep in the Recycle Bin: nothing really gets thrown away here.\n\nOpen, drag, dig around. And if you leave the mouse alone, the desktop lives its own life."
   },
 
   /* Contact.exe */
@@ -32,7 +45,7 @@ window.TZ = {
     fr: {
       status: "Disponible pour missions",
       servicesTitle: "Ce que je fais",
-      services: ["Direction artistique", "Identité visuelle", "Affiche & print", "Covers musicales", "Mode & upcycling", "Motion design", "Web"],
+      services: ["Direction artistique", "Identité visuelle & charte", "Print & édition", "Textile & upcycling", "Motion design & vidéo", "Communication digitale", "Animation de formations"],
       forWhoTitle: "Pour qui",
       forWho: "Lieux culturels, festivals, labels, artistes, associations, marques et entreprises.",
       howTitle: "Comment ça se passe",
@@ -43,7 +56,7 @@ window.TZ = {
     en: {
       status: "Available for freelance work",
       servicesTitle: "What I do",
-      services: ["Art direction", "Visual identity", "Posters & print", "Music covers", "Fashion & upcycling", "Motion design", "Web"],
+      services: ["Art direction", "Visual identity & brand guidelines", "Print & publishing", "Textile & upcycling", "Motion design & video", "Digital communication", "Workshop facilitation"],
       forWhoTitle: "Who I work with",
       forWho: "Cultural venues, festivals, record labels, artists, non-profits, brands and companies.",
       howTitle: "How it works",
