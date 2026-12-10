@@ -1011,12 +1011,13 @@ function emptyFolderHTML(cat){
   var seen=new Set(),sight=null;
   function sightTick(){
     if(typeof open==='undefined')return;
-    open.forEach(function(id){if(!seen.has(id)&&!/^(wa|wr|wc|wcv)$/.test(id)){sight={id:id,t:Date.now()};}});
+    open.forEach(function(id){if(!seen.has(id)&&!/^(wa|wr|wc|wcv)$/.test(id)){sight={id:id,t:Date.now(),vague:Math.random()<.2};}});
     seen=new Set(open);
     var el=document.getElementById('wa-sighting');if(!el||!el.offsetParent)return;
-    var where=sight?(SIGHT_NAMES[sight.id]||((PROJECTS.find(function(p){return p.id===sight.id;})||{}).title)||sight.id):(hz.sightHere||'');
-    var mins=sight?Math.floor((Date.now()-sight.t)/60000):0;
-    var when=mins<1?(hz.sightNow||''):String(hz.sightAgo||'').replace('{n}',mins);
+    /* une fois sur cinq, le lieu reste flou : « quelque part sur ce bureau » */
+    var where=sight&&!sight.vague?(SIGHT_NAMES[sight.id]||((PROJECTS.find(function(p){return p.id===sight.id;})||{}).title)||sight.id):(hz.sightSomewhere||'');
+    var mins=sight?Math.floor((Date.now()-sight.t)/60000):99;
+    var when=mins<1?hz.sightNow:mins<10?hz.sightFew:hz.sightRecent;
     el.innerHTML='<span class="tz-sight-dot"></span>'+esc(hz.sightLabel)+T(' : ',': ')+'<b>'+esc(when)+'</b> · '+esc(where);
   }
   setInterval(sightTick,2000);setTimeout(sightTick,300);

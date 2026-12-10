@@ -46,40 +46,46 @@ window.TZ = {
     fr: {
       ghostName: "ne_pas_ouvrir.txt",
       ghost: [
-        "Ce fichier n'était pas là hier.\nNi avant-hier.\nNe le cherche pas demain.",
-        "Inventaire du bureau :\n- 5 dossiers\n- 1 corbeille\n- 1 visiteur\n- 1 de trop",
-        "Si tu lis ceci, il est déjà dans tes fichiers.\nRien de grave.\nIl range, c'est tout. Mal.",
-        "Note pour Hugo :\narrête de fermer les fenêtres.\nIl les rouvre."
+        "Ce fichier n'était pas là.\nNous avons vérifié.",
+        "Inventaire du bureau :\n- 5 dossiers\n- 1 corbeille\n- 1 visiteur\n- quelque chose d'autre",
+        "Si tu lis ceci,\nil sait déjà où tu cliques.",
+        "Note pour Hugo :\narrête de supprimer ce fichier.\nMerci.",
+        "Dernière ouverture :\ninconnue.\nDernière fermeture :\nimpossible.",
+        "Ce document s'écrit parfois tout seul.\nPas souvent.\nAssez souvent."
       ],
       exeTitle: "Tchoupiz.exe",
-      exeMsg: "Tchoupiz.exe ne répond pas.\n\nIl est peut-être occupé ailleurs.",
+      exeMsg: "Tchoupiz.exe ne répond pas.\n\nC'est probablement volontaire.",
       exeBtn: "Attendre",
-      tabTitle: "Tchoupiz t'attend…",
-      back: "Tu es revenu. Lui aussi.",
+      tabTitle: "Tu as oublié quelque chose.",
+      back: "Le bureau se souvient de toi.",
       sightLabel: "Dernière apparition signalée",
       sightNow: "à l'instant",
-      sightAgo: "il y a {n} min",
-      sightHere: "ici même",
-      console: "Toi aussi, tu fouilles.\nTchoupiz t'a vu.\nUn projet ? Ouvre Contact.exe."
+      sightFew: "il y a quelques minutes",
+      sightRecent: "récemment",
+      sightSomewhere: "quelque part sur ce bureau",
+      console: "Analyse du visiteur terminée.\nRésultat : curieux.\n\nUn projet ? Ouvre Contact.exe."
     },
     en: {
       ghostName: "do_not_open.txt",
       ghost: [
-        "This file wasn't here yesterday.\nOr the day before.\nDon't look for it tomorrow.",
-        "Desktop inventory:\n- 5 folders\n- 1 recycle bin\n- 1 visitor\n- 1 too many",
-        "If you're reading this, he's already in your files.\nNothing serious.\nHe tidies up, that's all. Badly.",
-        "Note to Hugo:\nstop closing the windows.\nHe opens them again."
+        "This file wasn't here.\nWe checked.",
+        "Desktop inventory:\n- 5 folders\n- 1 recycle bin\n- 1 visitor\n- something else",
+        "If you're reading this,\nhe already knows where you click.",
+        "Note to Hugo:\nstop deleting this file.\nThanks.",
+        "Last opened:\nunknown.\nLast closed:\nimpossible.",
+        "This document sometimes writes itself.\nNot often.\nOften enough."
       ],
       exeTitle: "Tchoupiz.exe",
-      exeMsg: "Tchoupiz.exe is not responding.\n\nHe may be busy elsewhere.",
+      exeMsg: "Tchoupiz.exe is not responding.\n\nThat's probably on purpose.",
       exeBtn: "Wait",
-      tabTitle: "Tchoupiz is waiting…",
-      back: "You came back. So did he.",
+      tabTitle: "You forgot something.",
+      back: "The desktop remembers you.",
       sightLabel: "Last reported sighting",
       sightNow: "just now",
-      sightAgo: "{n} min ago",
-      sightHere: "right here",
-      console: "You dig around too.\nTchoupiz saw you.\nA project? Open Contact.exe."
+      sightFew: "a few minutes ago",
+      sightRecent: "recently",
+      sightSomewhere: "somewhere on this desktop",
+      console: "Visitor scan complete.\nResult: curious.\n\nA project? Open Contact.exe."
     }
   },
 
