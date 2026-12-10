@@ -56,9 +56,9 @@ window.TZ = {
     linkedin: "https://www.linkedin.com/in/hugogaltierdauriac"
   },
 
-  /* CV.pdf — mets le fichier dans assets/cv/ et indique son chemin ici.
-     Tant que c'est null, la fenêtre CV propose de le demander par mail. */
-  cv: null,
+  /* CV.pdf — fichiers dans assets/cv/ (version française et anglaise).
+     Mettre null pour revenir au bouton « Demander le CV » par mail. */
+  cv: { fr: "assets/cv/cv-hugo-galtier-dauriac.pdf", en: "assets/cv/cv-hugo-galtier-dauriac-en.pdf" },
 
   /* Corbeille = archive des anciens projets préférés.
      Mets ici les identifiants (voir PROJECTS dans app.js) des projets à sortir de leurs dossiers :

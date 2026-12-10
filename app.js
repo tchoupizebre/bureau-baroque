@@ -148,10 +148,12 @@ function contactHTML(){
       '<a class="ct-btn" href="#" data-win="wcv">📄 '+(c.cv||'CV')+'</a>'+
     '</div></div>';
 }
+function cvUrl(){return typeof TZ.cv==='string'?TZ.cv:C(TZ.cv);}
 function cvHTML(){
-  if(TZ.cv){
-    return '<div class="cv-wrap"><object class="cv-frame" data="'+TZ.cv+'" type="application/pdf"><p class="cv-empty">'+T('Aperçu indisponible dans ce navigateur.','Preview not available in this browser.')+'</p></object>'+
-      '<div class="ct-btns"><a class="ct-btn ct-main" href="'+TZ.cv+'" download>⬇ '+T('Télécharger le CV','Download CV')+'</a><a class="ct-btn" href="'+TZ.cv+'" target="_blank" rel="noopener">↗ '+T('Ouvrir dans un onglet','Open in a new tab')+'</a></div></div>';
+  var cv=cvUrl();
+  if(cv){
+    return '<div class="cv-wrap"><object class="cv-frame" data="'+cv+'#navpanes=0&view=FitH" type="application/pdf"><p class="cv-empty">'+T('Aperçu indisponible dans ce navigateur.','Preview not available in this browser.')+'</p></object>'+
+      '<div class="ct-btns"><a class="ct-btn ct-main" href="'+cv+'" download>⬇ '+T('Télécharger le CV','Download CV')+'</a><a class="ct-btn" href="'+cv+'" target="_blank" rel="noopener">↗ '+T('Ouvrir dans un onglet','Open in a new tab')+'</a></div></div>';
   }
   return '<div class="cv-wrap"><p class="cv-empty">'+T('Le CV est en cours de mise à jour.<br>Écris-moi, je te l\'envoie directement.','My CV is being updated.<br>Drop me a line and I\'ll send it over.')+'</p>'+
     '<div class="ct-btns"><a class="ct-btn ct-main" href="'+mailHref(T('Demande de CV','CV request'))+'">✉ '+T('Demander le CV','Ask for my CV')+'</a></div></div>';
@@ -206,7 +208,7 @@ function buildSysWins(){
   if(document.getElementById('wr'))return;
   sysWin('wr','assets/ui/bb-icone-lisezmoi.png',T('LISEZ-MOI.txt — Bloc-notes','README.txt — Notepad'),460,340,readmeHTML(),T('Ligne 1, col 1','Ln 1, Col 1'));
   sysWin('wc','assets/ui/bb-icone-contact.png','Contact.exe',480,470,contactHTML());
-  sysWin('wcv','assets/ui/bb-icone-cv.png','CV.pdf',TZ.cv?620:420,TZ.cv?640:240,cvHTML());
+  sysWin('wcv','assets/ui/bb-icone-cv.png','CV.pdf',cvUrl()?620:420,cvUrl()?Math.min(760,innerHeight-110):240,cvHTML());
   var nb=binCount();
   sysWin('wbin','assets/ui/bb-icone-corbeille.png',T('Corbeille','Recycle Bin'),520,380,binHTML(),
     nb+T(' objet',' item')+(nb!==1?'s':'')+(nb?'':' — <a href="#" id="bin-empty-btn" class="bin-empty-btn">'+T('Vider la corbeille','Empty Recycle Bin')+'</a>'));
