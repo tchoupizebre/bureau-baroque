@@ -727,11 +727,10 @@ var PROJECTS=[];
 var DV_CATS=['wp','wt','ws','wm','wd'];
 var DV_FOLDER={wp:'PRINT',wt:'UPCYCLING',ws:T('DA','AD'),wm:'MOTION',wd:'WEB',wa:T('GALERIE','GALLERY')};
 var DV_MSGS=[
-  T('Ce dossier est vide.','This folder is empty.'),
-  T('Nouvelle sélection en cours','New selection in progress'),
-  T('Les anciens projets dorment dans la corbeille','Older projects are asleep in the Recycle Bin'),
-  T('Le clown a tout rangé. Mal.','The clown tidied up. Badly.'),
-  T('Revenez bientôt, ça va bouger','Come back soon, things will move')
+  'Siamo Tchoupiz Antifascisti.',
+  T('J\'avais rangé. Promis.','I did tidy up. Promise.'),
+  T('404 raisons de disparaître.','404 reasons to disappear.'),
+  T('Page démontée pour pièces','Page stripped for parts')
 ];
 var DV_T0=Date.now();
 function dvIt(pos,cls,html){return '<div class="dv-it '+(cls||'')+'" style="'+pos+'">'+html+'</div>';}
