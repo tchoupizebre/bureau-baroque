@@ -567,8 +567,8 @@ html.simple-mode .mproj-media{max-width:640px}
 
 /* Dossier vide : page d'erreur de Hugo, ou message de secours */
 .dossier-vide{width:100%;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
-.wcat-explorer:has(.dossier-vide){display:block;padding:0;background:#d8d4cc url(assets/ui/bb-texture-papier.webp) center/cover}
-.mbody-in:has(.dossier-vide),#wa-gallery:has(.dossier-vide){background:#d8d4cc url(assets/ui/bb-texture-papier.webp) center/cover}
+.wcat-explorer:has(.dossier-vide){display:block;padding:0;background:#000}
+.mbody-in:has(.dossier-vide),#wa-gallery:has(.dossier-vide){background:#000}
 #wa-gallery:has(.dossier-vide){display:block!important}
 .wcat-explorer .dossier-vide{height:100%;container-type:size}
 .wcat-explorer .dv-frame{width:min(100cqw,100cqh*16/9)}
