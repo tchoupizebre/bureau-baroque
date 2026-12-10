@@ -564,7 +564,7 @@ setTimeout(function(){
   var hint=document.createElement('div');
   hint.id='hint-boot';
   hint.innerHTML=T('CLIC <span style="opacity:.5">→</span> ouvrir &nbsp;·&nbsp; <span style="opacity:.5">←→</span> naviguer &nbsp;·&nbsp; <span style="opacity:.5">↑↓</span> changer de catégorie','CLICK <span style="opacity:.5">→</span> open &nbsp;·&nbsp; <span style="opacity:.5">←→</span> browse &nbsp;·&nbsp; <span style="opacity:.5">↑↓</span> switch category');
-  hint.style.cssText='position:fixed;bottom:44px;left:50%;transform:translateX(-50%);background:rgba(10,10,10,.88);border:1px solid rgba(232,0,122,.4);padding:6px 16px;font-family:ltr-ncnd-variable,sans-serif;font-size:10px;font-variation-settings:\'wght\' 500;letter-spacing:.12em;color:rgba(255,255,255,.6);text-transform:uppercase;white-space:nowrap;z-index:800;pointer-events:none;transition:opacity .6s';
+  hint.style.cssText='position:fixed;bottom:56px;left:50%;transform:translateX(-50%);background:rgba(10,10,10,.88);border:1px solid rgba(232,0,122,.4);padding:6px 16px;font-family:ltr-ncnd-variable,sans-serif;font-size:10px;font-variation-settings:\'wght\' 500;letter-spacing:.12em;color:rgba(255,255,255,.6);text-transform:uppercase;white-space:nowrap;z-index:800;pointer-events:none;transition:opacity .6s';
   document.body.appendChild(hint);
   var fadeHint=function(){hint.style.opacity='0';setTimeout(function(){hint.remove();},700);};
   setTimeout(fadeHint,5000);
@@ -960,7 +960,7 @@ w.id=projId;
 /* fiche à ~80 % de l'écran (entre 560×460 et 1280×860) pour que le travail se voie */
 var PW=Math.round(Math.min(Math.max(innerWidth*0.8,560),1280,innerWidth-40));
 var PH=Math.round(Math.min(Math.max(innerHeight*0.8,460),860,innerHeight-60));
-var topOff=Math.max(20,Math.round((innerHeight-30-PH)/2));
+var topOff=Math.max(20,Math.round((innerHeight-42-PH)/2));
 var leftOff=Math.max(20,Math.round((innerWidth-PW)/2));
 w.style.cssText='width:'+PW+'px;height:'+PH+'px;top:'+topOff+'px;left:'+leftOff+'px';
 
@@ -2057,7 +2057,7 @@ w.style.zIndex=++zTop;setActive(w.id);e.preventDefault()
 document.addEventListener('mousemove',function(e){
 if(!on)return;
 w.style.left=Math.max(0,Math.min(e.clientX-ox,innerWidth-w.offsetWidth))+'px';
-w.style.top=Math.max(0,Math.min(e.clientY-oy,innerHeight-30-w.offsetHeight))+'px';
+w.style.top=Math.max(0,Math.min(e.clientY-oy,innerHeight-42-w.offsetHeight))+'px';
 syncCol(w);updateBaroqueFrame(w.id);
 },sig);
 document.addEventListener('mouseup',function(){
@@ -2067,7 +2067,7 @@ var snap=50,ww=w.offsetWidth,wh=w.offsetHeight,l=parseInt(w.style.left),t=parseI
 if(l<snap)w.style.left='0px';
 else if(l+ww>innerWidth-snap)w.style.left=(innerWidth-ww)+'px';
 if(t<snap)w.style.top='0px';
-else if(t+wh>innerHeight-30-snap)w.style.top=(innerHeight-30-wh)+'px';
+else if(t+wh>innerHeight-42-snap)w.style.top=(innerHeight-42-wh)+'px';
 },sig);
 }
 
