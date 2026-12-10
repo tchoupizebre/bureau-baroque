@@ -720,9 +720,11 @@ function escAttr(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;'
    media:[{t:'img',src:'fichier.png'},{t:'vid',src:'fichier.mp4'},{t:'sep',label:'Intercalaire'}]} */
 var PROJECTS=[];
 /* Dossier vide : page d'erreur dessinée par Hugo (assets/ui/bb-dossier-vide.png, 1920×1080 :
-   cadre baroque, clown, 404). Les infos vivantes sont du HTML posé dans le cadre, en % de l'image :
-   bande haute (chemin du dossier + horloge) et bande basse (message tapé, session, liens).
-   Sans l'image, un message de secours s'affiche à la place. */
+   cadre baroque, clown, 404). Autour du 404, une vingtaine de petites infos vivantes en HTML,
+   placées en % de l'image (esprit fiche technique, cf. inspi Toormix). Après quelques secondes
+   sans bouger, elles se mettent à dériver dans le cadre, comme les fenêtres du bureau, et
+   reviennent à leur place au moindre geste. Sans l'image, un message de secours s'affiche. */
+var DV_CATS=['wp','wt','ws','wm','wd'];
 var DV_FOLDER={wp:'PRINT',wt:'UPCYCLING',ws:T('DA','AD'),wm:'MOTION',wd:'WEB',wa:T('GALERIE','GALLERY')};
 var DV_MSGS=[
   T('Ce dossier est vide.','This folder is empty.'),
@@ -732,36 +734,58 @@ var DV_MSGS=[
   T('Revenez bientôt, ça va bouger','Come back soon, things will move')
 ];
 var DV_T0=Date.now();
+function dvIt(pos,cls,html){return '<div class="dv-it '+(cls||'')+'" style="'+pos+'">'+html+'</div>';}
 function emptyFolderHTML(cat){
   var folder=DV_FOLDER[cat]||'';
+  var L='left:16.8%;',R='right:16.8%;',C='left:0;right:0;';
+  var list=DV_CATS.map(function(c,i){
+    return '<button type="button" class="dv-li'+(c===cat?' on':'')+'" data-dv-open="'+c+'">.0'+(i+1)+' &gt; '+DV_FOLDER[c]+'</button>';
+  }).join('');
+  var dots='<span>........</span><span>........</span><span>........</span>';
   return '<div class="dossier-vide">'+
     '<div class="dv-frame">'+
       '<img src="assets/ui/bb-dossier-vide.png" alt="'+escAttr(T('Erreur 404 : dossier vide, nouvelle sélection en cours','Error 404: empty folder, new selection in progress'))+'" '+
       'onerror="this.parentNode.style.display=\'none\';this.parentNode.nextElementSibling.style.display=\'block\'">'+
-      '<div class="dv-live" aria-hidden="true">'+
-        '<div class="dv-a dv-a-l"><span class="dv-path">C:\\TCHOUPIZ\\<b>'+folder+'</b>\\<span class="dv-cur">_</span></span>'+
-          '<span class="dv-sub">0 '+T('objet','item')+' · '+T('sélection','selection')+' '+new Date().getFullYear()+' <span class="dv-dots"></span></span></div>'+
-        '<div class="dv-a dv-a-r"><span class="dv-clock">--:--:--</span>'+
-          '<span class="dv-sub dv-date"></span></div>'+
-        '<div class="dv-b">'+
-          '<div class="dv-msg">&nbsp;</div>'+
-          '<div class="dv-stats"><span>'+T('session','session')+' <b class="dv-sess">00:00</b></span>'+
-            '<span class="dv-xl">'+T('fenêtres','windows')+' <b class="dv-wins">0</b></span>'+
-            '<span class="dv-xl">'+T('écran','screen')+' <b class="dv-scr"></b></span>'+
-            '<span class="dv-xl">'+T('son','sound')+' <b class="dv-snd"></b></span></div>'+
-          '<div class="dv-links"><button type="button" class="dv-btn" data-dv-open="wc">&gt; CONTACT.EXE</button>'+
-            (binCount()?'<button type="button" class="dv-btn" data-dv-open="wbin">&gt; '+T('CORBEILLE','RECYCLE.BIN')+'</button>':'')+'</div>'+
-        '</div>'+
+      '<div class="dv-live">'+
+        /* colonne gauche */
+        dvIt(L+'top:23%','dv-L','C:\\TCHOUPIZ\\<b>'+folder+'</b>\\<span class="dv-cur">_</span>')+
+        dvIt(L+'top:26.8%','dv-sub','0 '+T('objet','item')+' · '+T('sélection','selection')+' '+new Date().getFullYear())+
+        dvIt(L+'top:30.6%','dv-list',list)+
+        dvIt(L+'top:43%','dv-xl dv-dots',dots)+
+        dvIt(L+'top:50.4%','dv-xl','= X <b class="dv-mx">0000</b> · Y <b class="dv-my">0000</b>')+
+        dvIt(L+'top:54.2%','dv-xl dv-secs','<span></span><span></span><span></span><span></span>')+
+        /* colonne droite */
+        dvIt(R+'top:23%','dv-L dv-r','<span class="dv-clock">--:--:--</span>')+
+        dvIt(R+'top:26.8%','dv-sub dv-r dv-date','')+
+        dvIt(R+'top:30.6%','dv-r dv-dim','© TCHOUPIZÉBRÉ · '+new Date().getFullYear())+
+        dvIt(R+'top:33.6%','dv-r','(…) '+T('CHARGEMENT','LOADING')+' <span class="dv-load"></span>')+
+        dvIt(R+'top:36.6%','dv-r dv-par','')+
+        dvIt(R+'top:39.6%','dv-xl dv-r','= <b class="dv-cnt">00000</b>')+
+        dvIt(R+'top:43.4%','dv-r dv-links','<button type="button" class="dv-btn" data-dv-open="wc">( CONTACT.EXE )</button>'+
+          (binCount()?'<button type="button" class="dv-btn" data-dv-open="wbin">( '+T('CORBEILLE','RECYCLE BIN')+' )</button>':''))+
+        dvIt(R+'top:47.4%','dv-xl dv-r','&lt;&gt; '+T('FIN','END')+' 404')+
+        dvIt(R+'top:50.4%','dv-xl dv-r dv-dots',dots)+
+        /* bas */
+        dvIt(C+'top:62.4%','dv-c dv-msg','&nbsp;')+
+        dvIt(C+'top:66.4%','dv-c dv-stats',
+          '<span>'+T('session','session')+' <b class="dv-sess">00:00</b></span>'+
+          '<span class="dv-xl">'+T('fenêtres','windows')+' <b class="dv-wins">0</b></span>'+
+          '<span class="dv-xl">'+T('écran','screen')+' <b class="dv-scr"></b></span>'+
+          '<span class="dv-xl">'+T('son','sound')+' <b class="dv-snd"></b></span>')+
+        dvIt(L+'top:70.2%','dv-xl','// '+T('FIN DU DOSSIER','END OF FOLDER'))+
+        dvIt(R+'top:64.2%','dv-xl dv-bar','')+
+        dvIt(R+'top:70.2%','dv-xl dv-r dv-err','ERR <b class="dv-code">00000</b>')+
       '</div>'+
     '</div>'+
     '<div class="dossier-vide-txt" style="display:none">'+T('Ce dossier est vide.<br><span class="rm-dim">Nouvelle sélection en cours.</span>','This folder is empty.<br><span class="rm-dim">New selection in progress.</span>')+'</div>'+
   '</div>';
 }
-/* Une seule horloge pour toutes les pages d'erreur affichées. Elle s'arrête quand l'onglet est caché. */
+/* Une seule horloge et une seule dérive pour toutes les pages d'erreur affichées. */
 (function(){
   var SCR='!<>-_\\/[]{}=+*^?#01';
-  var msgIdx=0,lastMsg=0;
-  function pad(n){return n<10?'0'+n:''+n;}
+  var msgIdx=0,lastMsg=0,mx=0,my=0;
+  var DRIFT_DELAY=8000,lastAct=Date.now(),drifting=false,raf=0,items=[];
+  function pad(n,l){n=String(n);while(n.length<(l||2))n='0'+n;return n;}
   function scramble(el,txt){
     if(REDUCED_MOTION){el.textContent=txt;return;}
     var f=0,n=18;
@@ -776,32 +800,92 @@ function emptyFolderHTML(cat){
       if(++f<=n)setTimeout(step,35);
     })();
   }
+  function visibleFrames(){
+    return Array.prototype.filter.call(document.querySelectorAll('.dossier-vide .dv-frame'),function(f){return f.offsetParent&&f.offsetWidth>0;});
+  }
+  function set(b,sel,v){var e=b.querySelector(sel);if(e&&e.textContent!==v)e.textContent=v;}
   function tick(){
     if(document.hidden)return;
-    var boxes=document.querySelectorAll('.dossier-vide .dv-live');
-    if(!boxes.length)return;
-    var d=new Date(),s=Math.floor((Date.now()-DV_T0)/1000);
+    var frames=visibleFrames();
+    if(!frames.length){if(drifting)driftStop();return;}
+    var now=Date.now(),d=new Date(),s=Math.floor((now-DV_T0)/1000);
     var clock=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
-    var date=d.toLocaleDateString(LANG==='en'?'en-GB':'fr-FR',{weekday:'short',day:'numeric',month:'short'})+' · Montpellier';
-    var sess=pad(Math.floor(s/60))+':'+pad(s%60);
-    var wins=(typeof open!=='undefined'&&open.size)||0;
-    var scr=innerWidth+'×'+innerHeight;
-    var snd=MUTED?T('coupé','off'):T('on','on');
-    var dots=['','.','..','...'][s%4];
-    var newMsg=(Date.now()-lastMsg>5200);
-    if(newMsg){lastMsg=Date.now();msgIdx=(msgIdx+1)%DV_MSGS.length;}
-    boxes.forEach(function(b){
-      if(!b.offsetParent)return;
-      b.querySelector('.dv-clock').textContent=clock;
-      b.querySelector('.dv-date').textContent=date;
-      b.querySelector('.dv-sess').textContent=sess;
-      b.querySelector('.dv-wins').textContent=wins;
-      b.querySelector('.dv-scr').textContent=scr;
-      b.querySelector('.dv-snd').textContent=snd;
-      b.querySelector('.dv-dots').textContent=dots;
-      if(newMsg||b.querySelector('.dv-msg').textContent.trim()==='')scramble(b.querySelector('.dv-msg'),DV_MSGS[msgIdx]);
+    var date=d.toLocaleDateString(LANG==='en'?'en-GB':'fr-FR',{weekday:'short',day:'numeric',month:'short'}).toUpperCase()+' · MONTPELLIER';
+    var newMsg=(now-lastMsg>5200);
+    if(newMsg){lastMsg=now;msgIdx=(msgIdx+1)%DV_MSGS.length;}
+    frames.forEach(function(b){
+      set(b,'.dv-clock',clock);
+      set(b,'.dv-date',date);
+      set(b,'.dv-sess',pad(Math.floor(s/60))+':'+pad(s%60));
+      set(b,'.dv-wins',String((typeof open!=='undefined'&&open.size)||0));
+      set(b,'.dv-scr',innerWidth+'×'+innerHeight);
+      set(b,'.dv-snd',MUTED?T('coupé','off'):'on');
+      set(b,'.dv-load',['','.','..','...','....','.....','......'][s%7]);
+      set(b,'.dv-par',new Array(1+s%13).join(')'));
+      set(b,'.dv-cnt',pad(s,5));
+      set(b,'.dv-code',pad((now/1000|0)%100000,5));
+      set(b,'.dv-mx',pad(mx,4));set(b,'.dv-my',pad(my,4));
+      var secs=b.querySelectorAll('.dv-secs span');
+      for(var i=0;i<secs.length;i++){secs[i].textContent=pad((d.getSeconds()-3+i+60)%60);secs[i].className=i===3?'on':'';}
+      var m=b.querySelector('.dv-msg');
+      if(m&&(newMsg||m.textContent.trim()===''))scramble(m,DV_MSGS[msgIdx]);
     });
+    if(!drifting&&now-lastAct>DRIFT_DELAY&&!REDUCED_MOTION&&innerWidth>768)driftStart(frames);
   }
+  /* dérive : chaque info part dans une direction et rebondit sur les bords intérieurs du cadre */
+  function inner(f){
+    var r=f.getBoundingClientRect();
+    return {l:r.left+r.width*.163,r:r.left+r.width*.837,t:r.top+r.height*.215,b:r.top+r.height*.75};
+  }
+  function driftStart(frames){
+    drifting=true;items=[];
+    frames.forEach(function(f){
+      var sc=f.offsetWidth/1000;
+      f.querySelectorAll('.dv-it').forEach(function(el){
+        if(!el.offsetWidth)return;
+        var a=Math.random()*Math.PI*2,sp=(0.15+Math.random()*0.3)*sc;
+        el.style.transition='';
+        items.push({el:el,f:f,x:0,y:0,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp});
+      });
+    });
+    raf=requestAnimationFrame(driftTick);
+  }
+  function driftTick(){
+    if(!drifting)return;
+    var cache=new Map();
+    items.forEach(function(it){
+      if(!it.el.isConnected)return;
+      var box=cache.get(it.f);if(!box){box=inner(it.f);cache.set(it.f,box);}
+      var r=it.el.getBoundingClientRect();
+      var hl=r.left-it.x,ht=r.top-it.y;
+      it.x+=it.vx;it.y+=it.vy;
+      var minX=box.l-hl,maxX=box.r-(hl+r.width),minY=box.t-ht,maxY=box.b-(ht+r.height);
+      if(it.x<minX){it.x=minX;it.vx=Math.abs(it.vx);}if(it.x>maxX){it.x=maxX;it.vx=-Math.abs(it.vx);}
+      if(it.y<minY){it.y=minY;it.vy=Math.abs(it.vy);}if(it.y>maxY){it.y=maxY;it.vy=-Math.abs(it.vy);}
+      it.el.style.transform='translate('+it.x.toFixed(1)+'px,'+it.y.toFixed(1)+'px)';
+    });
+    raf=requestAnimationFrame(driftTick);
+  }
+  function driftStop(){
+    drifting=false;cancelAnimationFrame(raf);
+    items.forEach(function(it){
+      it.el.style.transition='transform .6s cubic-bezier(.2,.8,.2,1)';
+      it.el.style.transform='';
+      setTimeout(function(){it.el.style.transition='';},650);
+    });
+    items=[];
+  }
+  function act(e){
+    lastAct=Date.now();
+    if(e&&e.type==='pointermove'){
+      var f=e.target.closest&&e.target.closest('.dv-frame');
+      if(f){var r=f.getBoundingClientRect();mx=Math.round((e.clientX-r.left)/r.width*1920);my=Math.round((e.clientY-r.top)/r.height*1080);}
+    }
+    if(drifting)driftStop();
+  }
+  ['pointermove','pointerdown','keydown','wheel','touchstart','scroll'].forEach(function(ev){
+    document.addEventListener(ev,act,{capture:true,passive:true});
+  });
   setInterval(tick,1000);
   document.addEventListener('click',function(e){
     var bt=e.target.closest&&e.target.closest('[data-dv-open]');

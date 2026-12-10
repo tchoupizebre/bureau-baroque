@@ -572,26 +572,36 @@ html.simple-mode .mproj-media{max-width:640px}
 #wa-gallery:has(.dossier-vide){display:block!important}
 .wcat-explorer .dossier-vide{height:100%;container-type:size}
 .wcat-explorer .dv-frame{width:min(100cqw,100cqh*16/9)}
-.dv-frame{position:relative;width:100%;aspect-ratio:16/9;container-type:inline-size;font-family:'Courier New',Courier,monospace;color:#111;line-height:1.25}
+.dv-frame{position:relative;width:100%;aspect-ratio:16/9;container-type:inline-size;font-family:'Courier New',Courier,monospace;color:#111;line-height:1.3}
 .dv-frame img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .dv-live{position:absolute;inset:0;pointer-events:none}
-.dv-a{position:absolute;top:22.8%;height:7.2%;display:flex;flex-direction:column;justify-content:center;white-space:nowrap}
-.dv-a-l{left:16.6%}
-.dv-a-r{right:16.6%;align-items:flex-end}
-.dv-path{font-size:max(10px,1.35cqw);font-weight:700;letter-spacing:.02em}
-.dv-path b{color:#E8007A}
+.dv-it{position:absolute;white-space:nowrap;font-size:max(7px,.88cqw);font-weight:700;letter-spacing:.03em;text-transform:uppercase;will-change:transform}
+.dv-it b{font-weight:700}
+.dv-r{text-align:right}
+.dv-c{width:max-content;margin:0 auto;text-align:center}
+.dv-L{font-size:max(10px,1.35cqw);text-transform:none}
+.dv-L b{color:#E8007A}
+.dv-clock{font-size:max(12px,2cqw);color:#E8007A;font-variant-numeric:tabular-nums;letter-spacing:.04em}
 .dv-cur{color:#E8007A;animation:dv-blink 1s steps(1) infinite}
-.dv-sub{font-size:max(8px,.95cqw);color:#900048;letter-spacing:.04em;text-transform:uppercase}
-.dv-clock{font-size:max(12px,2cqw);font-weight:700;letter-spacing:.04em;font-variant-numeric:tabular-nums}
-.dv-b{position:absolute;left:15.4%;right:15.4%;top:62.5%;height:11.5%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
-.dv-msg{font-size:max(10px,1.55cqw);font-weight:700;white-space:nowrap}
-.dv-stats{display:flex;gap:2.2cqw;font-size:max(8px,.95cqw);text-transform:uppercase;letter-spacing:.04em;color:#900048}
-.dv-stats b{color:#111;font-weight:700}
-.dv-links{display:flex;gap:2cqw;pointer-events:auto}
-.dv-btn{font:700 max(9px,1.05cqw) 'Courier New',Courier,monospace;color:#E8007A;background:none;border:0;padding:.2em .4em;cursor:pointer;letter-spacing:.04em}
-.dv-btn:hover,.dv-btn:focus-visible{background:#E8007A;color:#fff;outline:none}
+.dv-sub,.dv-dim{color:#900048}
+.dv-list{display:flex;flex-direction:column;align-items:flex-start;pointer-events:auto}
+.dv-li,.dv-btn{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0 .3em;margin-left:-.3em;cursor:pointer;text-align:left;line-height:1.3}
+.dv-li.on{background:#E8007A;color:#fff}
+.dv-li:hover,.dv-li:focus-visible,.dv-btn:hover,.dv-btn:focus-visible{background:#111;color:#fff;outline:none}
+.dv-dots{display:flex;flex-direction:column;color:#900048;letter-spacing:.2em}
+.dv-secs span{margin-right:1.4cqw}
+.dv-secs span.on{color:#E8007A}
+.dv-par{color:#E8007A;letter-spacing:.08em;min-height:1.3em}
+.dv-load{color:#E8007A}
+.dv-links{pointer-events:auto;display:flex;gap:1cqw;justify-content:flex-end}
+.dv-btn{color:#E8007A;margin:0}
+.dv-msg{font-size:max(10px,1.55cqw);text-transform:none;color:#111}
+.dv-stats{display:flex;gap:2.2cqw;color:#900048}
+.dv-stats b{color:#111}
+.dv-bar{width:13.5%;height:4.6%;background:repeating-linear-gradient(90deg,#E8007A 0 2px,transparent 2px 3px,#E8007A 3px 4px,transparent 4px 6px,#E8007A 6px 9px,transparent 9px 10px)}
+.dv-err b{color:#E8007A}
 @keyframes dv-blink{50%{opacity:0}}
-@container (max-width:620px){.dv-sub,.dv-xl{display:none}.dv-b{justify-content:space-around}}
-@container (max-width:420px){.dv-a,.dv-stats,.dv-links{display:none}.dv-b{top:63%;height:8%;justify-content:center}.dv-msg{font-size:9px}}
+@container (max-width:620px){.dv-xl{display:none}}
+@container (max-width:420px){.dv-it{display:none}.dv-msg{display:block;font-size:9px;top:63%!important}}
 @media (prefers-reduced-motion:reduce){.dv-cur{animation:none}}
 .dossier-vide-txt{font-family:'Courier New',monospace;font-size:13px;line-height:1.6;color:#ccc;text-align:center;padding:10px}
