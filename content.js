@@ -40,6 +40,49 @@ window.TZ = {
     en: "Welcome to Monde Tchoupiz.\n\nSome say this is Hugo's portfolio.\nOthers think it's an abandoned Windows desktop.\n\nAs for me, I only know that one day Tchoupiz appeared.\n\nAt first, it showed up on a few T-shirts. Then on posters, videos, visual identities, folders and files that had done nothing wrong.\n\nSince then, it keeps showing up.\n\nHugo creates. Tchoupiz sneaks in.\n\nVisual identity, publishing, textile, motion, web: every project on this desktop now carries traces of its presence.\n\nIf a folder shows 404, don't worry.\nIt's probably still being transformed.\n\nOpen whatever you like.\nJust be careful what follows you back out."
   },
 
+  /* Présence de Tchoupiz : petits effets « hantés » (BROUILLONS à relire par Hugo).
+     ghost : notes de ne_pas_ouvrir.txt, une différente à chaque visite. */
+  haunt: {
+    fr: {
+      ghostName: "ne_pas_ouvrir.txt",
+      ghost: [
+        "Ce fichier n'était pas là hier.\nNi avant-hier.\nNe le cherche pas demain.",
+        "Inventaire du bureau :\n- 5 dossiers\n- 1 corbeille\n- 1 visiteur\n- 1 de trop",
+        "Si tu lis ceci, il est déjà dans tes fichiers.\nRien de grave.\nIl range, c'est tout. Mal.",
+        "Note pour Hugo :\narrête de fermer les fenêtres.\nIl les rouvre."
+      ],
+      exeTitle: "Tchoupiz.exe",
+      exeMsg: "Tchoupiz.exe ne répond pas.\n\nIl est peut-être occupé ailleurs.",
+      exeBtn: "Attendre",
+      tabTitle: "Tchoupiz t'attend…",
+      back: "Tu es revenu. Lui aussi.",
+      sightLabel: "Dernière apparition signalée",
+      sightNow: "à l'instant",
+      sightAgo: "il y a {n} min",
+      sightHere: "ici même",
+      console: "Toi aussi, tu fouilles.\nTchoupiz t'a vu.\nUn projet ? Ouvre Contact.exe."
+    },
+    en: {
+      ghostName: "do_not_open.txt",
+      ghost: [
+        "This file wasn't here yesterday.\nOr the day before.\nDon't look for it tomorrow.",
+        "Desktop inventory:\n- 5 folders\n- 1 recycle bin\n- 1 visitor\n- 1 too many",
+        "If you're reading this, he's already in your files.\nNothing serious.\nHe tidies up, that's all. Badly.",
+        "Note to Hugo:\nstop closing the windows.\nHe opens them again."
+      ],
+      exeTitle: "Tchoupiz.exe",
+      exeMsg: "Tchoupiz.exe is not responding.\n\nHe may be busy elsewhere.",
+      exeBtn: "Wait",
+      tabTitle: "Tchoupiz is waiting…",
+      back: "You came back. So did he.",
+      sightLabel: "Last reported sighting",
+      sightNow: "just now",
+      sightAgo: "{n} min ago",
+      sightHere: "right here",
+      console: "You dig around too.\nTchoupiz saw you.\nA project? Open Contact.exe."
+    }
+  },
+
   /* Contact.exe */
   contact: {
     fr: {

@@ -130,8 +130,10 @@ function sysWin(id,icon,title,w,h,bodyHTML,status){
   document.getElementById('desk').appendChild(win);
   return win;
 }
+/* Visites : compte une fois par session (pour « Tu es revenu ») */
+var TZ_VISITS=(function(){try{var n=+localStorage.getItem('tz-visits')||0;if(!sessionStorage.getItem('tz-visit-counted')){n++;localStorage.setItem('tz-visits',n);sessionStorage.setItem('tz-visit-counted','1');}return n;}catch(e){return 1;}})();
 function readmeHTML(){
-  var r=C(TZ.readme)||{};
+  var r=C(TZ.readme)||{};var hz=C(TZ.haunt)||{};
   var feat=(TZ.featured||[]).map(function(id){
     var p=PROJECTS.find(function(x){return x.id===id;});
     return p?'<a href="#" class="rm-link" data-proj="'+p.id+'">→ '+L(p,'title')+'</a> <span class="rm-dim">— '+L(p,'tagline')+'</span>':'';
@@ -140,7 +142,9 @@ function readmeHTML(){
   return '<pre class="notepad">'+esc(r.hello)+'\n\n'+(r.story?esc(r.story)+'\n\n':'')+(feat?esc(r.start)+'\n'+feat+'\n\n':'')+
     (r.about?'<a href="#" class="rm-link" data-win="wa">'+esc(r.about)+'</a>\n':'')+
     (r.cv?'<a href="#" class="rm-link" data-win="wcv">'+esc(r.cv)+'</a>\n':'')+
-    '<a href="#" class="rm-link" data-win="wc">'+esc(r.contact)+'</a>\n\n<span class="rm-dim">'+esc(r.tip)+'</span></pre>';
+    '<a href="#" class="rm-link" data-win="wc">'+esc(r.contact)+'</a>\n\n'+
+    (TZ_VISITS>1&&hz.back?'<span class="tz-back">'+esc(hz.back)+'</span>\n\n':'')+
+    '<span class="rm-dim">'+esc(r.tip)+'</span></pre>';
 }
 function contactHTML(){
   var c=C(TZ.contact)||{};var k=TZ.contact||{};
@@ -216,6 +220,8 @@ function buildSysWins(){
   if(document.getElementById('wr'))return;
   sysWin('wr','assets/ui/bb-icone-lisezmoi.png',T('LISEZ-MOI.txt — Bloc-notes','README.txt — Notepad'),500,Math.min(500,innerHeight-120),readmeHTML(),T('Ligne 1, col 1','Ln 1, Col 1'));
   sysWin('wc','assets/ui/bb-icone-contact.png','Contact.exe',480,470,contactHTML());
+  var hz=C(TZ.haunt)||{};
+  sysWin('wghost','assets/ui/bb-logo-clown.png',(hz.ghostName||'ne_pas_ouvrir.txt')+T(' — Bloc-notes',' — Notepad'),400,260,'<pre class="notepad" id="wghost-txt"></pre>');
   sysWin('wcv','assets/ui/bb-icone-cv.png','CV.pdf',cvUrl()?620:420,cvUrl()?Math.min(760,innerHeight-110):240,cvHTML());
   var nb=binCount();
   sysWin('wbin','assets/ui/bb-icone-corbeille.png',T('Corbeille','Recycle Bin'),520,380,binHTML(),
@@ -907,6 +913,119 @@ function emptyFolderHTML(cat){
     if(!card.classList.contains('on'))card.querySelector('.mhead').click();
     card.scrollIntoView({behavior:REDUCED_MOTION?'auto':'smooth'});
   });
+})();
+/* ═══ Présence de Tchoupiz (effets « hantés », brief Copilot V1) ═══
+   Discrets et rares. Les apparitions (fichier fantôme, Tchoupiz.exe, libellés)
+   sont coupées sur mobile, en mode simple et en mouvement réduit. Textes : TZ.haunt. */
+(function(){
+  var hz=C(TZ.haunt)||{};
+  /* ?hante dans l'adresse : aperçu, tout apparaît en quelques secondes */
+  var FAST=/[?&]hante\b/.test(location.search);
+  var calmUI=function(){return REDUCED_MOTION||innerWidth<=768||document.documentElement.classList.contains('simple-mode');};
+  function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+
+  /* 1. Fichier fantôme : apparaît sur le bureau après 2 min */
+  setTimeout(function(){
+    if(calmUI())return;
+    var col=document.getElementById('icons-right');if(!col||document.getElementById('ic-ghost'))return;
+    var notes=hz.ghost||[];var txt=document.getElementById('wghost-txt');
+    if(txt&&notes.length)txt.textContent=notes[(TZ_VISITS-1)%notes.length];
+    var ref=col.querySelectorAll('.icon');ref=ref[ref.length-1];
+    var ic=document.createElement('div');
+    ic.className='icon';ic.id='ic-ghost';ic.dataset.win='wghost';ic.tabIndex=0;ic.setAttribute('role','button');
+    ic.setAttribute('aria-label',T('Ouvrir ','Open ')+(hz.ghostName||''));
+    ic.innerHTML='<div class="isym"><img alt="" src="assets/ui/bb-logo-clown.png"></div><div class="ilbl">'+esc(hz.ghostName)+'</div>';
+    /* place libre près des autres icônes (elles changent de place à chaque visite) */
+    var cr=col.getBoundingClientRect(),boxes=[].map.call(document.querySelectorAll('#icons .icon,#icons-right .icon'),function(x){return x.getBoundingClientRect();});
+    var bx=ref?parseInt(ref.style.left)||0:200,pos=null;
+    [0,118,-118,236].some(function(dx){
+      for(var y=Math.round(innerHeight*.32);y<innerHeight-180;y+=24){
+        var X=cr.left+bx+dx,Y=cr.top+y;
+        if(X<0||X+110>innerWidth)return false;
+        var hit=boxes.some(function(r){return X<r.right+8&&X+110>r.left-8&&Y<r.bottom+8&&Y+112>r.top-8;});
+        if(!hit){pos=[bx+dx,y];return true;}
+      }
+      return false;
+    });
+    if(!pos)pos=[bx,innerHeight-300];
+    ic.style.left=pos[0]+'px';ic.style.top=pos[1]+'px';
+    ic.style.opacity='0';ic.style.transition='opacity 2.5s';
+    col.appendChild(ic);
+    requestAnimationFrame(function(){ic.style.opacity='1';});
+    function go(e){if(e&&e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;if(e)e.preventDefault();openW('wghost');}
+    ic.addEventListener('click',go);ic.addEventListener('keydown',go);
+  },FAST?4000:120000);
+
+  /* 2. Tchoupiz.exe dans la barre des tâches, une fois par visite, entre 1 et 2 min 30 */
+  setTimeout(function(){
+    if(calmUI())return;
+    var bar=document.getElementById('tbar'),after=document.getElementById('tbar-wins');if(!bar||!after)return;
+    var b=document.createElement('button');
+    b.type='button';b.className='tbtn tz-ghost-tbtn';b.id='tbar-ghost';
+    b.innerHTML='<img alt="" src="assets/ui/bb-logo-clown.png" style="width:18px;height:18px;flex-shrink:0"><span>'+esc(hz.exeTitle)+'</span>';
+    after.insertAdjacentElement('afterend',b);
+    var gone=setTimeout(function(){b.remove();},40000);
+    b.addEventListener('click',function(){
+      clearTimeout(gone);
+      var d=document.createElement('div');d.className='tz-dlg';d.setAttribute('role','alertdialog');
+      d.innerHTML='<div class="tz-dlg-box"><div class="tz-dlg-tb"><span>'+esc(hz.exeTitle)+'</span><button type="button" class="tz-dlg-x" aria-label="'+T('Fermer','Close')+'">✕</button></div>'+
+        '<div class="tz-dlg-body"><img alt="" src="assets/ui/bb-logo-clown.png"><p>'+esc(hz.exeMsg).replace(/\n/g,'<br>')+'</p></div>'+
+        '<div class="tz-dlg-btns"><button type="button">'+esc(hz.exeBtn)+'</button><button type="button">'+esc(hz.exeBtn)+'</button></div></div>';
+      document.body.appendChild(d);
+      d.querySelectorAll('button').forEach(function(x){x.addEventListener('click',function(){d.remove();b.remove();});});
+      var f=d.querySelector('.tz-dlg-btns button');if(f)f.focus();
+    });
+  },FAST?2500:60000+Math.random()*90000);
+
+  /* 3. Libellés contaminés : rarement, au survol, le nom d'une icône se brouille une seconde */
+  var lastHit=0;
+  function contaminate(name){
+    var m=name.match(/^(.*)(\.[a-z0-9]+)$/i);
+    var base=m?m[1]:name,ext=m?m[2]:'';
+    var tz=base===base.toUpperCase()&&/[A-Z]/.test(base)?'TCHOUPIZ':'Tchoupiz';
+    return ext?tz+ext:tz+base.slice(Math.ceil(base.length/2));
+  }
+  document.addEventListener('mouseover',function(e){
+    var ic=e.target.closest&&e.target.closest('#icons .icon,#icons-right .icon');
+    if(!ic||calmUI())return;
+    var now=Date.now();if(now-lastHit<(FAST?3000:25000)||(!FAST&&Math.random()>0.18))return;
+    var lbl=ic.querySelector('.ilbl');if(!lbl||lbl._tz)return;
+    lastHit=now;lbl._tz=true;
+    var orig=lbl.innerHTML;lbl.textContent=contaminate(lbl.textContent.trim());lbl.classList.add('tz-contam');
+    setTimeout(function(){lbl.innerHTML=orig;lbl.classList.remove('tz-contam');lbl._tz=false;},1000);
+  });
+
+  /* 4. Il te suit : titre et icône d'onglet quand le visiteur part voir ailleurs */
+  var baseTitle=document.title,icons=[].slice.call(document.querySelectorAll('link[rel="icon"]')),baseHref=icons.map(function(l){return l.href;});
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){
+      baseTitle=document.title;document.title=hz.tabTitle||baseTitle;
+      icons.forEach(function(l){l.href='assets/ui/bb-logo-clown.png';});
+    }else{
+      document.title=baseTitle;icons.forEach(function(l,i){l.href=baseHref[i];});
+    }
+  });
+
+  /* 6. Dernière apparition signalée (onglet Profil d'About) */
+  var SIGHT_NAMES={wp:'Print',wt:'Upcycling',ws:T('Direction artistique','Art direction'),wm:'Motion',wd:'Web',wa:'About',wr:'LISEZ-MOI.txt',wc:'Contact.exe',wcv:'CV.pdf',wbin:T('Corbeille','Recycle Bin'),wghost:hz.ghostName||''};
+  var seen=new Set(),sight=null;
+  function sightTick(){
+    if(typeof open==='undefined')return;
+    open.forEach(function(id){if(!seen.has(id)&&!/^(wa|wr|wc|wcv)$/.test(id)){sight={id:id,t:Date.now()};}});
+    seen=new Set(open);
+    var el=document.getElementById('wa-sighting');if(!el||!el.offsetParent)return;
+    var where=sight?(SIGHT_NAMES[sight.id]||((PROJECTS.find(function(p){return p.id===sight.id;})||{}).title)||sight.id):(hz.sightHere||'');
+    var mins=sight?Math.floor((Date.now()-sight.t)/60000):0;
+    var when=mins<1?(hz.sightNow||''):String(hz.sightAgo||'').replace('{n}',mins);
+    el.innerHTML='<span class="tz-sight-dot"></span>'+esc(hz.sightLabel)+T(' : ',': ')+'<b>'+esc(when)+'</b> · '+esc(where);
+  }
+  setInterval(sightTick,2000);setTimeout(sightTick,300);
+
+  /* 7. Message console, pour les curieux */
+  try{
+    console.log('%c\n ┌────────────────────────┐\n │  ★  T C H O U P I Z  ★  │\n └────────────────────────┘\n','color:#E8007A;font:bold 13px monospace');
+    console.log('%c'+(hz.console||''),'color:#E8007A;font:13px monospace');
+  }catch(e){}
 })();
 function buildCatWins(){
 var cats=['wp','wt','ws','wm','wd'];

@@ -615,3 +615,22 @@ html.simple-mode .mproj-media{max-width:640px}
 #tbar-sep{height:28px}
 #tbar-mute{height:30px;width:36px;font-size:15px}
 #tbar-clock{padding:0 10px}
+
+/* Présence de Tchoupiz (effets hantés) */
+.tz-back{color:#E8007A}
+.ilbl.tz-contam{color:#E8007A!important}
+.tz-ghost-tbtn{display:flex;align-items:center;gap:6px;color:#900048}
+.tz-sight{margin-top:8px;font-family:'Courier New',monospace;font-size:11px;color:#900048;text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tz-sight b{color:#000}
+.tz-sight-dot{width:7px;height:7px;border-radius:50%;background:#E8007A;flex-shrink:0;animation:dv-blink 1.4s steps(1) infinite}
+.tz-dlg{position:fixed;inset:0;z-index:9500;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.15)}
+.tz-dlg-box{width:340px;background:#c0c0c0;border:2px solid;border-color:#fff #808080 #808080 #fff;box-shadow:4px 4px 0 rgba(0,0,0,.8);font-family:'Courier New',monospace;color:#000}
+.tz-dlg-tb{background:linear-gradient(90deg,#E8007A 0%,#9a0050 100%);color:#fff;font-weight:700;font-size:12px;padding:4px 6px;display:flex;justify-content:space-between;align-items:center}
+.tz-dlg-x{background:#c0c0c0;border:2px solid;border-color:#fff #808080 #808080 #fff;width:20px;height:18px;font-size:10px;line-height:1;padding:0;color:#000;cursor:pointer}
+.tz-dlg-body{display:flex;gap:14px;align-items:center;padding:16px 16px 10px;font-size:13px;line-height:1.5}
+.tz-dlg-body img{width:44px;height:44px;flex-shrink:0}
+.tz-dlg-body p{margin:0}
+.tz-dlg-btns{display:flex;justify-content:center;gap:10px;padding:6px 0 14px}
+.tz-dlg-btns button{min-width:84px;background:#c0c0c0;border:2px solid;border-color:#fff #808080 #808080 #fff;padding:4px 12px;font:13px 'Courier New',monospace;color:#000;cursor:pointer}
+.tz-dlg-btns button:focus-visible{outline:1px dotted #000;outline-offset:-5px}
+@media (prefers-reduced-motion:reduce){.tz-sight-dot{animation:none}}
