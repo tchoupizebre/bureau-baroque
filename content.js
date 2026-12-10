@@ -89,6 +89,46 @@ window.TZ = {
     }
   },
 
+  /* Visite guidée : Tchoupiz prend la souris (BROUILLONS à relire par Hugo) */
+  tour: {
+    fr: {
+      button: "▶ Visite",
+      label: "Visite guidée",
+      hint: "Touche ou clique pour reprendre la main",
+      start: "Tchoupiz a pris la souris. Laisse-le faire.",
+      readme: "LISEZ-MOI.txt : l'histoire du bureau.",
+      folder: "Chaque dossier rassemble des projets.",
+      folder404: "Certains dossiers sont encore en transformation.",
+      project: "Un projet s'ouvre dans sa propre fenêtre.",
+      drag: "Les fenêtres se déplacent, comme sur un vrai bureau.",
+      about: "About : qui est Hugo, et qui est Tchoupiz.",
+      contam: "Parfois, les noms changent.",
+      exe: "Parfois, Tchoupiz.exe ne répond pas.",
+      ghost: "Et parfois, un fichier apparaît.",
+      contact: "Pour un projet : Contact.exe.",
+      end: "À toi. Il te rend la souris.",
+      rotate: "Tourne ton téléphone en paysage : le bureau s'ouvre."
+    },
+    en: {
+      button: "▶ Tour",
+      label: "Guided tour",
+      hint: "Tap or click to take back control",
+      start: "Tchoupiz took the mouse. Let him drive.",
+      readme: "README.txt: the story of this desktop.",
+      folder: "Each folder holds projects.",
+      folder404: "Some folders are still being transformed.",
+      project: "Each project opens in its own window.",
+      drag: "Windows move around, like on a real desktop.",
+      about: "About: who Hugo is, and who Tchoupiz is.",
+      contam: "Sometimes, names change.",
+      exe: "Sometimes, Tchoupiz.exe stops responding.",
+      ghost: "And sometimes, a file shows up.",
+      contact: "For a project: Contact.exe.",
+      end: "Your turn. He gives the mouse back.",
+      rotate: "Turn your phone sideways: the desktop opens."
+    }
+  },
+
   /* Contact.exe */
   contact: {
     fr: {

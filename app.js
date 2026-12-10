@@ -576,6 +576,7 @@ setTimeout(function(){
   setTimeout(fadeHint,5000);
   document.addEventListener('mousedown',fadeHint,{once:true});
 },2800);
+document.dispatchEvent(new Event('tz-launched'));
 },720)
 }
 
@@ -914,6 +915,7 @@ function emptyFolderHTML(cat){
     card.scrollIntoView({behavior:REDUCED_MOTION?'auto':'smooth'});
   });
 })();
+var TZH={};
 /* ═══ Présence de Tchoupiz (effets « hantés », brief Copilot V1) ═══
    Discrets et rares. Les apparitions (fichier fantôme, Tchoupiz.exe, libellés)
    sont coupées sur mobile, en mode simple et en mouvement réduit. Textes : TZ.haunt. */
@@ -925,9 +927,9 @@ function emptyFolderHTML(cat){
   function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 
   /* 1. Fichier fantôme : apparaît sur le bureau après 2 min */
-  setTimeout(function(){
-    if(calmUI())return;
-    var col=document.getElementById('icons-right');if(!col||document.getElementById('ic-ghost'))return;
+  function spawnGhost(force){
+    if(!force&&calmUI())return;
+    var col=document.getElementById('icons-right');if(!col)return;if(document.getElementById('ic-ghost'))return document.getElementById('ic-ghost');
     var notes=hz.ghost||[];var txt=document.getElementById('wghost-txt');
     if(txt&&notes.length)txt.textContent=notes[(TZ_VISITS-1)%notes.length];
     var ref=col.querySelectorAll('.icon');ref=ref[ref.length-1];
@@ -954,11 +956,14 @@ function emptyFolderHTML(cat){
     requestAnimationFrame(function(){ic.style.opacity='1';});
     function go(e){if(e&&e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;if(e)e.preventDefault();openW('wghost');}
     ic.addEventListener('click',go);ic.addEventListener('keydown',go);
-  },FAST?4000:120000);
+    return ic;
+  }
+  setTimeout(spawnGhost,FAST?4000:120000);
 
   /* 2. Tchoupiz.exe dans la barre des tâches, une fois par visite, entre 1 et 2 min 30 */
-  setTimeout(function(){
-    if(calmUI())return;
+  function spawnExe(force){
+    if(!force&&calmUI())return;
+    if(document.getElementById('tbar-ghost'))return document.getElementById('tbar-ghost');
     var bar=document.getElementById('tbar'),after=document.getElementById('tbar-wins');if(!bar||!after)return;
     var b=document.createElement('button');
     b.type='button';b.className='tbtn tz-ghost-tbtn';b.id='tbar-ghost';
@@ -975,7 +980,10 @@ function emptyFolderHTML(cat){
       d.querySelectorAll('button').forEach(function(x){x.addEventListener('click',function(){d.remove();b.remove();});});
       var f=d.querySelector('.tz-dlg-btns button');if(f)f.focus();
     });
-  },FAST?2500:60000+Math.random()*90000);
+    return b;
+  }
+  setTimeout(spawnExe,FAST?2500:60000+Math.random()*90000);
+  TZH.spawnGhost=spawnGhost;TZH.spawnExe=spawnExe;
 
   /* 3. Libellés contaminés : rarement, au survol, le nom d'une icône se brouille une seconde */
   var lastHit=0;
@@ -989,11 +997,14 @@ function emptyFolderHTML(cat){
     var ic=e.target.closest&&e.target.closest('#icons .icon,#icons-right .icon');
     if(!ic||calmUI())return;
     var now=Date.now();if(now-lastHit<(FAST?3000:25000)||(!FAST&&Math.random()>0.18))return;
+    lastHit=now;TZH.contaminate(ic);
+  });
+  TZH.contaminate=function(ic){
     var lbl=ic.querySelector('.ilbl');if(!lbl||lbl._tz)return;
-    lastHit=now;lbl._tz=true;
+    lbl._tz=true;
     var orig=lbl.innerHTML;lbl.textContent=contaminate(lbl.textContent.trim());lbl.classList.add('tz-contam');
     setTimeout(function(){lbl.innerHTML=orig;lbl.classList.remove('tz-contam');lbl._tz=false;},1000);
-  });
+  };
 
   /* 4. Il te suit : titre et icône d'onglet quand le visiteur part voir ailleurs */
   var baseTitle=document.title,icons=[].slice.call(document.querySelectorAll('link[rel="icon"]')),baseHref=icons.map(function(l){return l.href;});
@@ -1027,6 +1038,143 @@ function emptyFolderHTML(cat){
     console.log('%c\n ┌────────────────────────┐\n │  ★  T C H O U P I Z  ★  │\n └────────────────────────┘\n','color:#E8007A;font:bold 13px monospace');
     console.log('%c'+(hz.console||''),'color:#E8007A;font:13px monospace');
   }catch(e){}
+})();
+
+/* ═══ Visite guidée : Tchoupiz prend la souris ═══
+   Un curseur fantôme se déplace et clique en direct sur le bureau.
+   Bouton « ▶ Visite » de la barre des tâches, ?visite dans l'adresse,
+   ou automatique quand un téléphone passe en paysage.
+   Le moindre geste du visiteur (clic, touche, molette, toucher) arrête la visite. */
+(function(){
+  var tt=C(TZ.tour)||{};
+  var html=document.documentElement,LAND=html.classList.contains('tz-landscape');
+  var COARSE=matchMedia&&matchMedia('(pointer:coarse)').matches;
+  var running=false,token=0,gc=null,cap=null,pos={x:innerWidth/2,y:innerHeight/2};
+  function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+  function el(sel){return typeof sel==='string'?document.querySelector(sel):sel;}
+  function center(e){var r=e.getBoundingClientRect();return {x:r.left+Math.min(r.width/2,60),y:r.top+Math.min(r.height/2,40)};}
+  function say(t){if(cap)cap.querySelector('.tz-tour-txt').textContent=t||'';}
+
+  function moveTo(x,y,dur){
+    var my=token,x0=pos.x,y0=pos.y,t0=performance.now();dur=dur||Math.min(1100,350+Math.hypot(x-x0,y-y0)*.9);
+    return new Promise(function(res){
+      (function f(now){
+        if(my!==token)return res();
+        var k=Math.min(1,(now-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+        pos.x=x0+(x-x0)*e+Math.sin(k*Math.PI)*18;pos.y=y0+(y-y0)*e;
+        gc.style.left=pos.x+'px';gc.style.top=pos.y+'px';
+        if(k<1)requestAnimationFrame(f);else{pos.x=x;pos.y=y;res();}
+      })(t0);
+    });
+  }
+  function fire(target,type,x,y){target.dispatchEvent(new MouseEvent(type,{bubbles:true,cancelable:true,clientX:x,clientY:y,view:window}));}
+  async function clickOn(sel){
+    var e=el(sel);if(!e||!running)return false;
+    var c=center(e);await moveTo(c.x,c.y);if(!running)return false;
+    fire(e,'mouseover',c.x,c.y);await sleep(220);
+    gc.classList.add('press');setTimeout(function(){gc&&gc.classList.remove('press');},180);
+    fire(e,'mousedown',c.x,c.y);fire(e,'mouseup',c.x,c.y);e.click();
+    return true;
+  }
+  async function dragWin(id,dx,dy){
+    var w=document.getElementById(id),tb=w&&w.querySelector('.wtb');if(!tb||w.classList.contains('maximized'))return;
+    var r=tb.getBoundingClientRect(),x=r.left+90,y=r.top+r.height/2;
+    await moveTo(x,y);if(!running)return;
+    fire(tb,'mousedown',x,y);
+    var my=token,t0=performance.now(),D=1300;
+    await new Promise(function(res){
+      (function f(now){
+        if(my!==token)return res();
+        var k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);
+        pos.x=x+dx*e;pos.y=y+dy*e;gc.style.left=pos.x+'px';gc.style.top=pos.y+'px';
+        fire(document,'mousemove',pos.x,pos.y);
+        if(k<1)requestAnimationFrame(f);else res();
+      })(t0);
+    });
+    fire(document,'mouseup',pos.x,pos.y);
+  }
+  function closeAll(){Array.from(open).forEach(function(id){closeW(id,{noReopen:true});});}
+
+  async function run(){
+    if(running||innerWidth<=768)return;
+    running=true;var my=++token;function ok(){return running&&my===token;}
+    html.classList.add('touring');
+    gc=document.createElement('div');gc.id='tz-tour-cur';gc.innerHTML='<img alt="" src="assets/ui/bb-cursor.webp">';
+    gc.style.left=pos.x+'px';gc.style.top=pos.y+'px';document.body.appendChild(gc);
+    cap=document.createElement('div');cap.id='tz-tour-cap';cap.setAttribute('role','status');
+    cap.innerHTML='<span class="tz-tour-dot"></span><b>'+(tt.label||'')+'</b><span class="tz-tour-txt"></span><span class="tz-tour-hint">'+(tt.hint||'')+'</span>';
+    document.body.appendChild(cap);
+    closeAll();
+    say(tt.start);await sleep(1600);if(!ok())return;
+
+    say(tt.readme);await clickOn('.icon[data-win="wr"]');await sleep(3200);if(!ok())return;
+
+    say(tt.folder);await clickOn('#icons .icon[data-win="wp"]');await sleep(1400);if(!ok())return;
+    var wp=document.getElementById('wp'),cell=wp&&wp.querySelector('[data-proj]');
+    if(cell&&!wp.querySelector('.dossier-vide')){say(tt.project);await clickOn(cell);await sleep(3800);}
+    else{say(tt.folder404);await sleep(3400);}
+    if(!ok())return;
+
+    say(tt.drag);var top=document.querySelector('.win.active');if(top)await dragWin(top.id,-160,70);await sleep(900);if(!ok())return;
+
+    say(tt.about);await clickOn('.icon[data-win="wa"]');await sleep(700);await clickOn('#wa-tab-pro');await sleep(3200);if(!ok())return;
+
+    say(tt.contam);var bin=document.querySelector('.icon[data-win="wbin"]')||document.querySelector('#icons-right .icon');
+    if(bin){var c=center(bin);await moveTo(c.x,c.y);TZH.contaminate&&TZH.contaminate(bin);}await sleep(1800);if(!ok())return;
+
+    say(tt.exe);var b=TZH.spawnExe&&TZH.spawnExe(true);await sleep(700);
+    if(b){await clickOn(b);await sleep(2200);if(!ok())return;await clickOn('.tz-dlg-btns button');}
+    await sleep(500);if(!ok())return;
+
+    say(tt.ghost);var g=TZH.spawnGhost&&TZH.spawnGhost(true);await sleep(2300);
+    if(g){await clickOn(g);await sleep(3000);}if(!ok())return;
+
+    say(tt.contact);await clickOn('.icon[data-win="wc"]');await sleep(3200);if(!ok())return;
+    say(tt.end);await sleep(2200);stop();
+  }
+  function stop(){
+    if(!running)return;running=false;token++;
+    html.classList.remove('touring');
+    try{sessionStorage.setItem('tz-tour-done','1');}catch(e){}
+    var g=gc,k=cap;gc=cap=null;
+    if(g){g.style.opacity='0';setTimeout(function(){g.remove();},400);}
+    if(k){k.style.opacity='0';setTimeout(function(){k.remove();},400);}
+  }
+  /* reprise en main : n'importe quel geste réel du visiteur */
+  ['pointerdown','keydown','wheel','touchstart'].forEach(function(ev){
+    document.addEventListener(ev,function(e){if(running&&e.isTrusted){stop();}},{capture:true,passive:true});
+  });
+  var mm0=null;
+  document.addEventListener('mousemove',function(e){
+    if(!running||!e.isTrusted||COARSE)return;
+    if(!mm0){mm0={x:e.clientX,y:e.clientY};return;}
+    if(Math.hypot(e.clientX-mm0.x,e.clientY-mm0.y)>60)stop();
+  },{capture:true,passive:true});
+
+  var btn=document.getElementById('tbar-tour');
+  if(btn){btn.textContent=tt.button||btn.textContent;btn.addEventListener('click',function(e){e.stopPropagation();mm0=null;setTimeout(run,150);});}
+  TZH.tour=run;
+
+  /* lancement automatique : ?visite, ou téléphone en paysage (une fois par session) */
+  var auto=/[?&]visite\b/.test(location.search);
+  if(LAND){try{auto=auto||sessionStorage.getItem('tz-tour-done')!=='1';}catch(e){auto=true;}}
+  document.addEventListener('tz-launched',function(){
+    if(auto)setTimeout(run,1800);
+    /* téléphone en portrait : on invite à le tourner */
+    if(COARSE&&!LAND&&innerWidth<=768){
+      setTimeout(function(){
+        var md=document.getElementById('mdesk');if(!md||document.getElementById('m-rotate'))return;
+        var d=document.createElement('div');d.id='m-rotate';d.innerHTML='<span class="m-rot-ico" aria-hidden="true">↻</span><span>'+(tt.rotate||'')+'</span>';
+        md.insertBefore(d,md.firstChild);
+      },300);
+    }
+  });
+  /* téléphone qui change d'orientation : on recharge dans la bonne version */
+  if(COARSE&&Math.min(screen.width,screen.height)<=600&&matchMedia){
+    var mq=matchMedia('(orientation:landscape)');
+    var onRot=function(){if(mq.matches!==LAND){try{sessionStorage.removeItem('tz-boot');}catch(e){}location.reload();}};
+    if(mq.addEventListener)mq.addEventListener('change',onRot);else if(mq.addListener)mq.addListener(onRot);
+  }
 })();
 function buildCatWins(){
 var cats=['wp','wt','ws','wm','wd'];
