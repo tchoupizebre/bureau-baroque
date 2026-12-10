@@ -107,6 +107,13 @@ window.TZ = {
       ghost: "Et parfois, un fichier apparaît.",
       contact: "Pour un projet : Contact.exe.",
       end: "À toi. Il te rend la souris.",
+      jeff: "Jeff surveille ton bureau.",
+      rage: "Trop de clics, et le système panique.",
+      vhs: "Double-clic sur le fond : une VHS secrète.",
+      bin: "La corbeille refuse de se vider.",
+      ctx: "Clic droit : le menu du bureau.",
+      start2: "Le menu Démarrer.",
+      idle: "Si tu t'absentes, le bureau s'agite.",
       rotate: "Tourne ton téléphone en paysage : le bureau s'ouvre."
     },
     en: {
@@ -125,6 +132,13 @@ window.TZ = {
       ghost: "And sometimes, a file shows up.",
       contact: "For a project: Contact.exe.",
       end: "Your turn. He gives the mouse back.",
+      jeff: "Jeff is watching your desktop.",
+      rage: "Too many clicks, and the system panics.",
+      vhs: "Double-click the background: a secret VHS tape.",
+      bin: "The Recycle Bin refuses to be emptied.",
+      ctx: "Right-click: the desktop menu.",
+      start2: "The Start menu.",
+      idle: "If you step away, the desktop gets restless.",
       rotate: "Turn your phone sideways: the desktop opens."
     }
   },
