@@ -719,15 +719,101 @@ function escAttr(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;'
    Format d'un projet : {id:'pw-xxx',cat:'wp|wt|ws|wm|wd',title,tagline,client,annee,disciplines,desc,
    media:[{t:'img',src:'fichier.png'},{t:'vid',src:'fichier.mp4'},{t:'sep',label:'Intercalaire'}]} */
 var PROJECTS=[];
-/* Dossier vide : affiche la page d'erreur dessinée par Hugo (assets/ui/bb-dossier-vide.png).
-   Tant que l'image n'existe pas, un message de secours s'affiche à la place. */
-function emptyFolderHTML(){
+/* Dossier vide : page d'erreur dessinée par Hugo (assets/ui/bb-dossier-vide.png, 1920×1080 :
+   cadre baroque, clown, 404). Les infos vivantes sont du HTML posé dans le cadre, en % de l'image :
+   bande haute (chemin du dossier + horloge) et bande basse (message tapé, session, liens).
+   Sans l'image, un message de secours s'affiche à la place. */
+var DV_FOLDER={wp:'PRINT',wt:'UPCYCLING',ws:T('DA','AD'),wm:'MOTION',wd:'WEB',wa:T('GALERIE','GALLERY')};
+var DV_MSGS=[
+  T('Ce dossier est vide.','This folder is empty.'),
+  T('Nouvelle sélection en cours','New selection in progress'),
+  T('Les anciens projets dorment dans la corbeille','Older projects are asleep in the Recycle Bin'),
+  T('Le clown a tout rangé. Mal.','The clown tidied up. Badly.'),
+  T('Revenez bientôt, ça va bouger','Come back soon, things will move')
+];
+var DV_T0=Date.now();
+function emptyFolderHTML(cat){
+  var folder=DV_FOLDER[cat]||'';
   return '<div class="dossier-vide">'+
-    '<img src="assets/ui/bb-dossier-vide.png" alt="'+escAttr(T('Dossier vide : nouvelle sélection en cours','Empty folder: new selection in progress'))+'" '+
-    'onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'">'+
+    '<div class="dv-frame">'+
+      '<img src="assets/ui/bb-dossier-vide.png" alt="'+escAttr(T('Erreur 404 : dossier vide, nouvelle sélection en cours','Error 404: empty folder, new selection in progress'))+'" '+
+      'onerror="this.parentNode.style.display=\'none\';this.parentNode.nextElementSibling.style.display=\'block\'">'+
+      '<div class="dv-live" aria-hidden="true">'+
+        '<div class="dv-a dv-a-l"><span class="dv-path">C:\\TCHOUPIZ\\<b>'+folder+'</b>\\<span class="dv-cur">_</span></span>'+
+          '<span class="dv-sub">0 '+T('objet','item')+' · '+T('sélection','selection')+' '+new Date().getFullYear()+' <span class="dv-dots"></span></span></div>'+
+        '<div class="dv-a dv-a-r"><span class="dv-clock">--:--:--</span>'+
+          '<span class="dv-sub dv-date"></span></div>'+
+        '<div class="dv-b">'+
+          '<div class="dv-msg">&nbsp;</div>'+
+          '<div class="dv-stats"><span>'+T('session','session')+' <b class="dv-sess">00:00</b></span>'+
+            '<span class="dv-xl">'+T('fenêtres','windows')+' <b class="dv-wins">0</b></span>'+
+            '<span class="dv-xl">'+T('écran','screen')+' <b class="dv-scr"></b></span>'+
+            '<span class="dv-xl">'+T('son','sound')+' <b class="dv-snd"></b></span></div>'+
+          '<div class="dv-links"><button type="button" class="dv-btn" data-dv-open="wc">&gt; CONTACT.EXE</button>'+
+            (binCount()?'<button type="button" class="dv-btn" data-dv-open="wbin">&gt; '+T('CORBEILLE','RECYCLE.BIN')+'</button>':'')+'</div>'+
+        '</div>'+
+      '</div>'+
+    '</div>'+
     '<div class="dossier-vide-txt" style="display:none">'+T('Ce dossier est vide.<br><span class="rm-dim">Nouvelle sélection en cours.</span>','This folder is empty.<br><span class="rm-dim">New selection in progress.</span>')+'</div>'+
   '</div>';
 }
+/* Une seule horloge pour toutes les pages d'erreur affichées. Elle s'arrête quand l'onglet est caché. */
+(function(){
+  var SCR='!<>-_\\/[]{}=+*^?#01';
+  var msgIdx=0,lastMsg=0;
+  function pad(n){return n<10?'0'+n:''+n;}
+  function scramble(el,txt){
+    if(REDUCED_MOTION){el.textContent=txt;return;}
+    var f=0,n=18;
+    (function step(){
+      if(!el.isConnected)return;
+      var out='';
+      for(var i=0;i<txt.length;i++){
+        if(i<txt.length*f/n||txt[i]===' ')out+=txt[i];
+        else out+=SCR[Math.floor(Math.random()*SCR.length)];
+      }
+      el.textContent=out;
+      if(++f<=n)setTimeout(step,35);
+    })();
+  }
+  function tick(){
+    if(document.hidden)return;
+    var boxes=document.querySelectorAll('.dossier-vide .dv-live');
+    if(!boxes.length)return;
+    var d=new Date(),s=Math.floor((Date.now()-DV_T0)/1000);
+    var clock=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+    var date=d.toLocaleDateString(LANG==='en'?'en-GB':'fr-FR',{weekday:'short',day:'numeric',month:'short'})+' · Montpellier';
+    var sess=pad(Math.floor(s/60))+':'+pad(s%60);
+    var wins=(typeof open!=='undefined'&&open.size)||0;
+    var scr=innerWidth+'×'+innerHeight;
+    var snd=MUTED?T('coupé','off'):T('on','on');
+    var dots=['','.','..','...'][s%4];
+    var newMsg=(Date.now()-lastMsg>5200);
+    if(newMsg){lastMsg=Date.now();msgIdx=(msgIdx+1)%DV_MSGS.length;}
+    boxes.forEach(function(b){
+      if(!b.offsetParent)return;
+      b.querySelector('.dv-clock').textContent=clock;
+      b.querySelector('.dv-date').textContent=date;
+      b.querySelector('.dv-sess').textContent=sess;
+      b.querySelector('.dv-wins').textContent=wins;
+      b.querySelector('.dv-scr').textContent=scr;
+      b.querySelector('.dv-snd').textContent=snd;
+      b.querySelector('.dv-dots').textContent=dots;
+      if(newMsg||b.querySelector('.dv-msg').textContent.trim()==='')scramble(b.querySelector('.dv-msg'),DV_MSGS[msgIdx]);
+    });
+  }
+  setInterval(tick,1000);
+  document.addEventListener('click',function(e){
+    var bt=e.target.closest&&e.target.closest('[data-dv-open]');
+    if(!bt)return;
+    var id=bt.getAttribute('data-dv-open');
+    if(innerWidth>768&&typeof openW==='function'){openW(id);return;}
+    var card=document.getElementById('m-'+id);
+    if(!card)return;
+    if(!card.classList.contains('on'))card.querySelector('.mhead').click();
+    card.scrollIntoView({behavior:REDUCED_MOTION?'auto':'smooth'});
+  });
+})();
 function buildCatWins(){
 var cats=['wp','wt','ws','wm','wd'];
 cats.forEach(function(cat){
@@ -736,7 +822,7 @@ cats.forEach(function(cat){
   if(!grid)return;
   var catProjs=PROJECTS.filter(function(p){return p.cat===cat&&!isArchived(p)});
   if(statusEl)statusEl.textContent=catProjs.length+T(' objet',' item')+(catProjs.length!==1?'s':'');
-  if(!catProjs.length){grid.innerHTML=emptyFolderHTML();return;}
+  if(!catProjs.length){grid.innerHTML=emptyFolderHTML(cat);return;}
   catProjs.forEach(function(proj,idx){
     var ic=document.createElement('div');
     ic.className='wcat-icon';
@@ -1043,6 +1129,10 @@ w.style.transition='';w.style.transform='';w.style.opacity='';w.style.filter='';
 if(w._origCss===undefined)w._origCss=w.getAttribute('style')||'';
 if(w.classList.contains('proj-win')&&!w.style.width){w.style.width='560px';w.style.height='460px';}
 if(!w.classList.contains('proj-win')&&!w.style.width&&w.querySelector('.wcat-explorer')){w.style.width='520px';w.style.height='540px';}
+/* dossier vide : fenêtre au format paysage de la page d'erreur (une fois, avant que l'utilisateur la redimensionne) */
+if(!w._dvSized&&!w.classList.contains('maximized')&&w.querySelector('.wcat-explorer .dossier-vide')){
+  w._dvSized=true;w.style.width=Math.min(820,innerWidth-200)+'px';w.style.height=Math.min(540,innerHeight-120)+'px';
+}
 if(!w.classList.contains('proj-win')&&!w._positioned){
   var ww=parseInt(w.style.width)||520,wh=parseInt(w.style.height)||360;
   w.style.left=Math.max(150,Math.round((innerWidth-ww)/2))+'px';
@@ -1091,7 +1181,7 @@ if(id==='wa'){
   if(logo&&!logo._wired){logo.addEventListener('click',waBubNext);logo._wired=true;}
   /* Gallery */
   var gal=document.getElementById('wa-gallery');
-  if(gal&&!gal.children.length&&!PROJECTS.length){gal.innerHTML=emptyFolderHTML();}
+  if(gal&&!gal.children.length&&!PROJECTS.length){gal.innerHTML=emptyFolderHTML('wa');}
   if(gal&&!gal.children.length){
     PROJECTS.forEach(function(proj){
       var firstImg=proj.media&&proj.media.find(function(m){return m.t==='img';});
@@ -1303,7 +1393,7 @@ function makeCard(id,iconSrc,title,bodyHTML){
   var win=document.getElementById(cat);
   var titleEl=win&&win.querySelector('.wtitle');
   var projs=PROJECTS.filter(function(p){return p.cat===cat&&!isArchived(p);});
-  var html=projs.length?projs.map(mobileProjHTML).join(''):emptyFolderHTML();
+  var html=projs.length?projs.map(mobileProjHTML).join(''):emptyFolderHTML(cat);
   makeCard(cat,CAT_ICON[cat],titleEl?titleEl.textContent.trim():cat,html);
 });
 /* About */

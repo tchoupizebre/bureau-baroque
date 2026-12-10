@@ -566,6 +566,32 @@ html.simple-mode .mproj-media{max-width:640px}
 .wiz-panel:focus-visible{outline:2px solid var(--pink);outline-offset:-2px}
 
 /* Dossier vide : page d'erreur de Hugo, ou message de secours */
-.dossier-vide{width:100%;min-height:100%;display:flex;align-items:center;justify-content:center;padding:10px;box-sizing:border-box}
-.dossier-vide img{max-width:100%;max-height:100%;object-fit:contain;display:block}
-.dossier-vide-txt{font-family:'Courier New',monospace;font-size:13px;line-height:1.6;color:#ccc;text-align:center}
+.dossier-vide{width:100%;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.wcat-explorer:has(.dossier-vide){display:block;padding:0;background:#d8d4cc url(assets/ui/bb-texture-papier.webp) center/cover}
+.mbody-in:has(.dossier-vide),#wa-gallery:has(.dossier-vide){background:#d8d4cc url(assets/ui/bb-texture-papier.webp) center/cover}
+#wa-gallery:has(.dossier-vide){display:block!important}
+.wcat-explorer .dossier-vide{height:100%;container-type:size}
+.wcat-explorer .dv-frame{width:min(100cqw,100cqh*16/9)}
+.dv-frame{position:relative;width:100%;aspect-ratio:16/9;container-type:inline-size;font-family:'Courier New',Courier,monospace;color:#111;line-height:1.25}
+.dv-frame img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dv-live{position:absolute;inset:0;pointer-events:none}
+.dv-a{position:absolute;top:22.8%;height:7.2%;display:flex;flex-direction:column;justify-content:center;white-space:nowrap}
+.dv-a-l{left:16.6%}
+.dv-a-r{right:16.6%;align-items:flex-end}
+.dv-path{font-size:max(10px,1.35cqw);font-weight:700;letter-spacing:.02em}
+.dv-path b{color:#E8007A}
+.dv-cur{color:#E8007A;animation:dv-blink 1s steps(1) infinite}
+.dv-sub{font-size:max(8px,.95cqw);color:#900048;letter-spacing:.04em;text-transform:uppercase}
+.dv-clock{font-size:max(12px,2cqw);font-weight:700;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.dv-b{position:absolute;left:15.4%;right:15.4%;top:62.5%;height:11.5%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
+.dv-msg{font-size:max(10px,1.55cqw);font-weight:700;white-space:nowrap}
+.dv-stats{display:flex;gap:2.2cqw;font-size:max(8px,.95cqw);text-transform:uppercase;letter-spacing:.04em;color:#900048}
+.dv-stats b{color:#111;font-weight:700}
+.dv-links{display:flex;gap:2cqw;pointer-events:auto}
+.dv-btn{font:700 max(9px,1.05cqw) 'Courier New',Courier,monospace;color:#E8007A;background:none;border:0;padding:.2em .4em;cursor:pointer;letter-spacing:.04em}
+.dv-btn:hover,.dv-btn:focus-visible{background:#E8007A;color:#fff;outline:none}
+@keyframes dv-blink{50%{opacity:0}}
+@container (max-width:620px){.dv-sub,.dv-xl{display:none}.dv-b{justify-content:space-around}}
+@container (max-width:420px){.dv-a,.dv-stats,.dv-links{display:none}.dv-b{top:63%;height:8%;justify-content:center}.dv-msg{font-size:9px}}
+@media (prefers-reduced-motion:reduce){.dv-cur{animation:none}}
+.dossier-vide-txt{font-family:'Courier New',monospace;font-size:13px;line-height:1.6;color:#ccc;text-align:center;padding:10px}
