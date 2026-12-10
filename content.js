@@ -14,53 +14,53 @@ window.TZ = {
      About = Tchoupiz raconte le site, Contact = l'offre, CV = le parcours. */
   readme: {
     fr: {
-      hello: "Bonjour, moi c'est Hugo — Tchoupizébré.",
-      intro: "Graphiste et directeur artistique à Montpellier.",
+      hello: "Bonjour.\nJe m'appelle Hugo.\nGraphiste et directeur artistique à Montpellier.",
+      story: "Au départ, ce site était un portfolio.\nPuis Tchoupiz a commencé à apparaître dans les projets.\nD'abord sur quelques images.\nPuis dans les affiches.\nPuis dans les fichiers.\nDepuis, le système est devenu difficile à contrôler.",
       start: "Par où commencer :",
-      about: "C'est quoi ce bureau ? Ouvre About",
-      cv: "Mon parcours ? Ouvre CV.pdf",
-      contact: "Un projet, une collab ? Ouvre Contact.exe",
-      tip: "Astuce : un clic sur une icône pour ouvrir, ← → pour feuilleter un projet."
+      about: "Tu veux comprendre ce qui se passe ? Ouvre About.",
+      cv: "Tu veux voir mon parcours ? Ouvre CV.pdf.",
+      contact: "Tu veux travailler avec moi ? Ouvre Contact.exe.",
+      tip: "Astuce : clique sur une icône pour l'ouvrir. Utilise ← → pour parcourir les projets."
     },
     en: {
-      hello: "Hi, I'm Hugo — Tchoupizébré.",
-      intro: "Graphic designer and art director based in Montpellier, France.",
+      hello: "Hello.\nMy name is Hugo.\nGraphic designer and art director based in Montpellier, France.",
+      story: "At first, this website was just a portfolio.\nThen Tchoupiz started showing up in the projects.\nFirst in a few images.\nThen in posters.\nThen in files.\nSince then, the system has become difficult to control.",
       start: "Where to start:",
-      about: "What is this desktop? Open About",
-      cv: "My background? Open CV.pdf",
-      contact: "A project, a collab? Open Contact.exe",
-      tip: "Tip: click an icon to open it, use ← → to browse a project."
+      about: "Want to understand what's happening? Open About.",
+      cv: "Want to see my background? Open CV.pdf.",
+      contact: "Want to work together? Open Contact.exe.",
+      tip: "Tip: click an icon to open it. Use ← → to browse projects."
     }
   },
 
-  /* About — onglet Profil : Tchoupiz explique le site, à sa façon.
-     BROUILLON à réécrire par Hugo. Une ligne vide = un nouveau paragraphe. */
+  /* About — onglet Profil : texte de Tchoupiz (brief Copilot V1, 2026-12-10).
+     Une ligne vide = un nouveau paragraphe. */
   about: {
-    fr: "Bienvenue dans le Monde Tchoupiz. Moi, c'est Tchoupiz : le clown qui garde le bureau.\n\nIci, c'est un vieux Windows repeint à la feuille d'or. Chaque dossier range une partie du travail d'Hugo : print, upcycling, direction artistique, motion, web. Hugo crée, moi je range. Mal.\n\nUn dossier affiche 404 ? Il se remplit encore. Les projets qu'on ne montre plus dorment dans la Corbeille : rien ne se jette vraiment ici.\n\nOuvre, déplace, fouille. Et si tu laisses traîner la souris, le bureau vit sa vie.",
-    en: "Welcome to the Monde Tchoupiz. I'm Tchoupiz: the clown who keeps this desktop.\n\nThis is an old Windows, re-gilded in gold leaf. Each folder holds part of Hugo's work: print, upcycling, art direction, motion, web. Hugo makes things, I tidy up. Badly.\n\nA folder shows 404? It's still filling up. The projects no longer on show sleep in the Recycle Bin: nothing really gets thrown away here.\n\nOpen, drag, dig around. And if you leave the mouse alone, the desktop lives its own life."
+    fr: "Bienvenue dans le Monde Tchoupiz.\n\nCertains disent que c'est le portfolio d'Hugo.\nD'autres pensent que c'est un vieux Windows abandonné.\n\nMoi, je sais juste qu'un jour, Tchoupiz est apparu.\n\nAu début, on le trouvait sur quelques t-shirts. Puis sur des affiches, dans des vidéos, des identités visuelles, des dossiers et des fichiers qui n'avaient rien demandé.\n\nDepuis, il continue d'apparaître.\n\nHugo crée. Tchoupiz s'incruste.\n\nIdentité visuelle, édition, textile, motion, web : chaque projet présent sur ce bureau porte désormais une trace de son passage.\n\nSi un dossier affiche 404, ne t'inquiète pas.\nIl est probablement encore en cours de transformation.\n\nOuvre ce que tu veux.\nFais juste attention à ce que tu emmènes avec toi en repartant.",
+    en: "Welcome to Monde Tchoupiz.\n\nSome say this is Hugo's portfolio.\nOthers think it's an abandoned Windows desktop.\n\nAs for me, I only know that one day Tchoupiz appeared.\n\nAt first, it showed up on a few T-shirts. Then on posters, videos, visual identities, folders and files that had done nothing wrong.\n\nSince then, it keeps showing up.\n\nHugo creates. Tchoupiz sneaks in.\n\nVisual identity, publishing, textile, motion, web: every project on this desktop now carries traces of its presence.\n\nIf a folder shows 404, don't worry.\nIt's probably still being transformed.\n\nOpen whatever you like.\nJust be careful what follows you back out."
   },
 
   /* Contact.exe */
   contact: {
     fr: {
-      status: "Disponible pour missions",
+      status: "Disponible pour missions.",
       servicesTitle: "Ce que je fais",
       services: ["Direction artistique", "Identité visuelle & charte", "Print & édition", "Textile & upcycling", "Motion design & vidéo", "Communication digitale", "Animation de formations"],
       forWhoTitle: "Pour qui",
       forWho: "Lieux culturels, festivals, labels, artistes, associations, marques et entreprises.",
       howTitle: "Comment ça se passe",
-      how: "Tu m'écris avec ton idée, même floue. On en parle, je te fais une proposition. Je choisis mes projets : je m'investis dans ce qui a du fond.",
+      how: "Tu arrives avec une idée.\nJe l'aide à prendre forme.\n\nIdentité visuelle, affiche, campagne, vêtement, site ou objet imprévu : chaque projet trouve son propre langage.\n\nÀ ce jour, aucun cas grave d'apparition de Tchoupiz n'a été signalé.",
       mail: "Écrire un mail",
       cv: "Voir le CV"
     },
     en: {
-      status: "Available for freelance work",
+      status: "Available for freelance work.",
       servicesTitle: "What I do",
       services: ["Art direction", "Visual identity & brand guidelines", "Print & publishing", "Textile & upcycling", "Motion design & video", "Digital communication", "Workshop facilitation"],
       forWhoTitle: "Who I work with",
       forWho: "Cultural venues, festivals, record labels, artists, non-profits, brands and companies.",
       howTitle: "How it works",
-      how: "Write to me with your idea, even a rough one. We talk it through, then I send you a proposal. I pick my projects: I commit to work that means something.",
+      how: "You bring an idea.\nI help it take shape.\n\nVisual identity, poster, campaign, garment, website or unexpected object: every project finds its own language.\n\nTo date, no serious Tchoupiz sightings have been reported.",
       mail: "Send an email",
       cv: "View my CV"
     },

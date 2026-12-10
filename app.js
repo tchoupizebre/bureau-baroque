@@ -51,7 +51,7 @@ var STATIC_EN={
  'Direction Artistique':'Art Direction','DA · Son':'Art direction · Sound','Direction Art.':'Art Direction',
  'Graphiste & directeur artistique':'Graphic designer & art director',
  'Montpellier':'Montpellier, France','Profil':'Profile',
- '"J\'utilise le graphisme comme une arme militante."':'"I use graphic design as a militant weapon."',
+ '"J\'utilise le graphisme pour construire des mondes."':'"I use graphic design to build worlds."',
  'Le monde brûle, et je dois faire un portfolio pour l\'école. Je suis en freelance — mais je choisis mes projets. Je m\'investis uniquement dans ce qui a du fond.':'The world is burning, and I have to make a portfolio for school. I work freelance — but I pick my projects. I only commit to work that means something.',
  'Prestations':'Services','DA · Graphisme · Print · Mode & Upcycling · Scéno · Web':'Art direction · Graphic design · Print · Fashion & upcycling · Set design · Web',
  'Formation':'Education','ESDAC · LISAA · ERB — Beaux-Arts royaux de Bruxelles':'ESDAC · LISAA · ERB — Royal Academy of Fine Arts, Brussels',
@@ -72,7 +72,7 @@ var STATIC_EN={
 (function(){
   var el=document.getElementById('wa-about-txt'),t=C(TZ.about);
   if(!el||!t)return;
-  el.innerHTML=t.split(/\n\s*\n/).map(function(p){return '<p style="margin:0 0 .7em">'+p.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</p>';}).join('');
+  el.innerHTML=t.split(/\n\s*\n/).map(function(p){return '<p style="margin:0 0 .7em">'+p.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</p>';}).join('');
 })();
 function translateStatic(root){
   if(LANG!=='en')return;
@@ -137,7 +137,7 @@ function readmeHTML(){
     return p?'<a href="#" class="rm-link" data-proj="'+p.id+'">→ '+L(p,'title')+'</a> <span class="rm-dim">— '+L(p,'tagline')+'</span>':'';
   }).filter(Boolean).join('\n');
   function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');}
-  return '<pre class="notepad">'+esc(r.hello)+'\n\n'+esc(r.intro)+'\n\n'+(feat?esc(r.start)+'\n'+feat+'\n\n':'')+
+  return '<pre class="notepad">'+esc(r.hello)+'\n\n'+(r.story?esc(r.story)+'\n\n':'')+(feat?esc(r.start)+'\n'+feat+'\n\n':'')+
     (r.about?'<a href="#" class="rm-link" data-win="wa">'+esc(r.about)+'</a>\n':'')+
     (r.cv?'<a href="#" class="rm-link" data-win="wcv">'+esc(r.cv)+'</a>\n':'')+
     '<a href="#" class="rm-link" data-win="wc">'+esc(r.contact)+'</a>\n\n<span class="rm-dim">'+esc(r.tip)+'</span></pre>';
@@ -148,7 +148,7 @@ function contactHTML(){
     '<div class="ct-status"><span class="ct-dot"></span>'+(c.status||'')+'</div>'+
     '<div class="ct-h">'+(c.servicesTitle||'')+'</div><div class="ct-tags">'+(c.services||[]).map(function(s){return '<span class="ct-tag">'+s+'</span>';}).join('')+'</div>'+
     '<div class="ct-h">'+(c.forWhoTitle||'')+'</div><p>'+(c.forWho||'')+'</p>'+
-    '<div class="ct-h">'+(c.howTitle||'')+'</div><p>'+(c.how||'')+'</p>'+
+    '<div class="ct-h">'+(c.howTitle||'')+'</div>'+String(c.how||'').split(/\n\s*\n/).map(function(t){return '<p>'+t.replace(/\n/g,'<br>')+'</p>';}).join('')+
     '<div class="ct-btns">'+
       '<a class="ct-btn ct-main" href="'+mailHref(T('Projet — via le portfolio','Project — via your portfolio'))+'">✉ '+(c.mail||'Mail')+'</a>'+
       (k.instagram?'<a class="ct-btn" href="'+k.instagram+'" target="_blank" rel="noopener">↗ Instagram</a>':'')+
@@ -214,7 +214,7 @@ function placeSysIcons(){
 }
 function buildSysWins(){
   if(document.getElementById('wr'))return;
-  sysWin('wr','assets/ui/bb-icone-lisezmoi.png',T('LISEZ-MOI.txt — Bloc-notes','README.txt — Notepad'),460,340,readmeHTML(),T('Ligne 1, col 1','Ln 1, Col 1'));
+  sysWin('wr','assets/ui/bb-icone-lisezmoi.png',T('LISEZ-MOI.txt — Bloc-notes','README.txt — Notepad'),500,Math.min(500,innerHeight-120),readmeHTML(),T('Ligne 1, col 1','Ln 1, Col 1'));
   sysWin('wc','assets/ui/bb-icone-contact.png','Contact.exe',480,470,contactHTML());
   sysWin('wcv','assets/ui/bb-icone-cv.png','CV.pdf',cvUrl()?620:420,cvUrl()?Math.min(760,innerHeight-110):240,cvHTML());
   var nb=binCount();
@@ -1265,7 +1265,7 @@ if(id==='wa'){
     logo._dvdStop=dvdStop;
   }
   /* Speech bubble */
-  var WA_QUOTES=LANG==='en'?['The world is burning.','I use graphic design\nas a militant weapon.','Baroque or nothing.','We don\'t ask\nfor permission.','Pick a side.','Identity\nis something you build.']:['Le monde brûle.','J\'utilise le graphisme\ncomme une arme militante.','Baroque ou rien.','On ne demande pas\nla permission.','Choisis ton camp.','L\'identité,\nça se construit.'];
+  var WA_QUOTES=LANG==='en'?['The world is burning.','I use graphic design\nto build worlds.','Baroque or nothing.','We don\'t ask\nfor permission.','Pick a side.','Identity\nis something you build.']:['Le monde brûle.','J\'utilise le graphisme\npour construire des mondes.','Baroque ou rien.','On ne demande pas\nla permission.','Choisis ton camp.','L\'identité,\nça se construit.'];
   if(!window._waQIdx)window._waQIdx=Math.floor(Math.random()*WA_QUOTES.length);
   var bubtxt=document.getElementById('wa-bubble-txt');
   var bub=document.getElementById('wa-bubble');
