@@ -11,11 +11,15 @@ if(REDUCED_MOTION)document.documentElement.classList.add('native-cursor');
 var TZ=window.TZ||{};
 var LANG=(navigator.language||'fr').toLowerCase().indexOf('fr')===0?'fr':'en';
 try{var _sl=localStorage.getItem('tz-lang');if(_sl==='fr'||_sl==='en')LANG=_sl;}catch(e){}
+/* ?lang=en ou ?lang=fr dans l'adresse : prioritaire (liens partagés, moteurs de recherche) */
+var _ql=(location.search.match(/[?&]lang=(fr|en)\b/)||[])[1];
+if(_ql){LANG=_ql;try{localStorage.setItem('tz-lang',_ql);}catch(e){}}
 document.documentElement.lang=LANG;
 function T(fr,en){return LANG==='en'?en:fr;}
 function C(obj){return obj?(obj[LANG]||obj.fr):null;}
 function setLang(l){
   try{localStorage.setItem('tz-lang',l);sessionStorage.setItem('tz-boot','1');}catch(e){}
+  if(/[?&]lang=/.test(location.search)){location.search=location.search.replace(/([?&]lang=)(fr|en)/,'$1'+l);return;}
   location.reload();
 }
 /* Textes des projets en anglais (les champs absents restent en français) */
@@ -86,7 +90,16 @@ function translateStatic(root){
   });
 }
 translateStatic(document.body);
-if(LANG==='en')document.title="Hugo Galtier d'Auriac — Graphic designer & art director, Montpellier · Le Monde Tchoupiz";
+if(LANG==='en'){
+  document.title="Hugo Galtier d'Auriac — Graphic designer & art director, Montpellier · Le Monde Tchoupiz";
+  var _m=function(sel,v){var e=document.querySelector(sel);if(e)e.setAttribute('content',v);};
+  var _d="Hugo Galtier d'Auriac, graphic designer and art director based in Montpellier, France: visual identity, posters, textile and upcycling, motion, web. A portfolio shaped like a desktop, haunted by Tchoupiz.";
+  _m('meta[name="description"]',_d);_m('meta[property="og:description"]',_d);
+  _m('meta[property="og:title"]',"Le Monde Tchoupiz — Hugo Galtier d'Auriac, graphic designer & art director");
+  _m('meta[property="og:locale"]','en_GB');
+  /* la version anglaise est sa propre page canonique (sinon Google l'ignore) */
+  if(/[?&]lang=en\b/.test(location.search)){var _c=document.querySelector('link[rel="canonical"]');if(_c)_c.href='https://tchoupizebre.github.io/bureau-baroque/?lang=en';_m('meta[property="og:url"]','https://tchoupizebre.github.io/bureau-baroque/?lang=en');}
+}
 (function(){
   var other=LANG==='en'?'fr':'en';
   ['tbar-lang','mb-lang'].forEach(function(id){
@@ -447,15 +460,6 @@ g.gain.exponentialRampToValueAtTime(.001,t+.15);
 o.start(t);o.stop(t+.18)
 }catch(e){}}
 
-function sndClick(){
-try{var ac=getAC(),t=ac.currentTime;
-var o=ac.createOscillator(),g=ac.createGain();
-o.connect(g);g.connect(ac.destination);
-o.type='sine';o.frequency.value=1200;
-g.gain.setValueAtTime(.025,t);
-g.gain.exponentialRampToValueAtTime(.001,t+.04);
-o.start(t);o.stop(t+.05)
-}catch(e){}}
 
 function playBip(){try{var ac=getAC();var o=ac.createOscillator();var g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=880;o.type='square';g.gain.setValueAtTime(0.06,ac.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+0.08);o.start();o.stop(ac.currentTime+0.08);}catch(e){}}
 
@@ -679,7 +683,6 @@ function initRageClick(){
     {ttl:'ALERTE SÉCURITÉ',sym:'🚨',msg:'Activité suspecte détectée.<br>Les autorités ont été prévenues.'},
     {ttl:'LE MONDE TCHOUPIZ',sym:'!',msg:"C'est votre faute.<br>C'est vous qui avez fait ça."},
   ];
-  function checkDone(){if(!document.querySelector('.rage-win'))rageActive=false;}
   function makeDraggable(d){
     var tb=d.querySelector('.rage-tb');
     var ox=0,oy=0,drag=false;
@@ -719,22 +722,6 @@ function initRageClick(){
   });
 }
 
-function initGrain(){
-var c=document.getElementById('grain');
-var ctx=c.getContext('2d');
-var tw=128,th=128;
-c.width=tw;c.height=th;
-c.style.width='100%';c.style.height='100%';
-ctx.imageSmoothingEnabled=false;
-var id=ctx.createImageData(tw,th);
-var d=id.data;
-function draw(){
-for(var i=0;i<d.length;i+=4){var v=Math.random()*255|0;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}
-ctx.putImageData(id,0,0);
-setTimeout(function(){requestAnimationFrame(draw)},90)
-}
-draw()
-}
 
 var zTop=100;
 var open=new Set();
@@ -1514,6 +1501,7 @@ if(proj.media.length>0){
   setSlide(firstReal>0?firstReal:0);
 }
 
+labelWinBtns(w);
 w.querySelector('.wclose').addEventListener('click',function(){playBip();closeW(projId);});
 w.querySelector('.wmax').addEventListener('click',function(){
   if(w.classList.contains('maximized')){w.classList.remove('maximized');w.style.width=w._prevW||'';w.style.height=w._prevH||'';}
@@ -1914,6 +1902,32 @@ var smOpen=false;
 function smToggle(){smOpen=!smOpen;smEl.classList.toggle('open',smOpen);}
 function smClose(){smOpen=false;smEl.classList.remove('open');}
 document.getElementById('tbar-logo').addEventListener('click',function(e){e.stopPropagation();smToggle();});
+/* Clavier : Entrée/Espace ouvre le menu, flèches pour choisir, Échap pour fermer */
+(function(){
+  var logo=document.getElementById('tbar-logo');
+  logo.setAttribute('role','button');logo.tabIndex=0;logo.setAttribute('aria-haspopup','menu');
+  logo.setAttribute('aria-controls','start-menu');logo.setAttribute('aria-expanded','false');
+  logo.setAttribute('aria-label',T('Menu Démarrer','Start menu'));
+  smEl.setAttribute('role','menu');smEl.setAttribute('aria-label',T('Menu Démarrer','Start menu'));
+  var items=[].slice.call(smEl.querySelectorAll('.sm-item'));
+  items.forEach(function(it){it.setAttribute('role','menuitem');it.tabIndex=-1;});
+  new MutationObserver(function(){logo.setAttribute('aria-expanded',smEl.classList.contains('open')?'true':'false');}).observe(smEl,{attributes:true,attributeFilter:['class']});
+  function vis(){return items.filter(function(it){return it.offsetParent!==null;});}
+  function focusAt(i){var v=vis();if(!v.length)return;v[(i+v.length)%v.length].focus();}
+  logo.addEventListener('keydown',function(e){
+    if(e.key==='Enter'||e.key===' '||e.key==='ArrowUp'){e.preventDefault();if(!smOpen)smToggle();focusAt(e.key==='ArrowUp'?-1:0);}
+  });
+  smEl.addEventListener('keydown',function(e){
+    var v=vis(),i=v.indexOf(document.activeElement);
+    if(e.key==='ArrowDown'){e.preventDefault();focusAt(i+1);}
+    else if(e.key==='ArrowUp'){e.preventDefault();focusAt(i-1);}
+    else if(e.key==='Home'){e.preventDefault();focusAt(0);}
+    else if(e.key==='End'){e.preventDefault();focusAt(-1);}
+    else if(e.key==='Enter'||e.key===' '){e.preventDefault();if(document.activeElement&&document.activeElement.classList.contains('sm-item'))document.activeElement.click();}
+    else if(e.key==='Escape'){e.preventDefault();smClose();logo.focus();}
+    else if(e.key==='Tab'){smClose();}
+  });
+})();
 smEl.querySelectorAll('.sm-item[data-w]').forEach(function(it){
   it.addEventListener('click',function(){smClose();openW(it.dataset.w);});
 });
@@ -1943,6 +1957,12 @@ document.querySelectorAll('.win').forEach(function(w){drag(w);resize(w);w.addEve
 
 /* 6+7 — sons UI (playBip défini plus haut avant openProject) */
 
+/* boutons de fenêtre : nom lisible par les lecteurs d'écran */
+function labelWinBtns(root){
+  (root||document).querySelectorAll('.wclose').forEach(function(b){if(!b.getAttribute('aria-label'))b.setAttribute('aria-label',T('Fermer','Close'));});
+  (root||document).querySelectorAll('.wmax').forEach(function(b){if(!b.getAttribute('aria-label'))b.setAttribute('aria-label',T('Agrandir','Maximize'));});
+}
+labelWinBtns();
 document.querySelectorAll('.wclose').forEach(function(b){
 b.addEventListener('click',function(){playBip();closeW(b.dataset.w)})
 });
