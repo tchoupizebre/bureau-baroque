@@ -651,3 +651,17 @@ html.touring,html.touring *{cursor:none!important}
 .m-rot-ico{font-size:26px;color:#E8007A;display:inline-block;animation:m-rot 2.4s ease-in-out infinite}
 @keyframes m-rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
 @media (prefers-reduced-motion:reduce){.m-rot-ico,.tz-tour-dot{animation:none}}
+
+/* Téléphone : LISEZ-MOI replié et bouton Contact */
+.rm-story{margin:0 14px 4px;font-family:'Courier New',monospace;font-size:13px}
+.rm-story summary{cursor:pointer;color:#900048;text-decoration:underline;padding:4px 0;list-style:none}
+.rm-story summary::-webkit-details-marker{display:none}
+.rm-story summary::before{content:'▸ '}
+.rm-story[open] summary::before{content:'▾ '}
+.rm-story .notepad{padding:6px 0 0}
+#m-fab{display:none}
+@media (max-width:768px){
+  #m-fab{display:block;position:fixed;right:14px;bottom:52px;z-index:600;font:700 14px 'Courier New',monospace;color:#fff;background:linear-gradient(90deg,#9a0050,#E8007A);border:2px solid;border-color:#ff5aa8 #6a0035 #6a0035 #ff5aa8;box-shadow:3px 3px 0 #000;padding:12px 16px;min-height:44px}
+  html.tz-landscape #m-fab{display:none}
+}
+html.simple-mode #m-fab{display:block;position:fixed;right:14px;bottom:52px;z-index:600;font:700 14px 'Courier New',monospace;color:#fff;background:linear-gradient(90deg,#9a0050,#E8007A);border:2px solid;border-color:#ff5aa8 #6a0035 #6a0035 #ff5aa8;box-shadow:3px 3px 0 #000;padding:12px 16px;min-height:44px}

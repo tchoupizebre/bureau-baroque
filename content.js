@@ -20,7 +20,10 @@ window.TZ = {
       about: "Tu veux comprendre ce qui se passe ? Ouvre About.",
       cv: "Tu veux voir mon parcours ? Ouvre CV.pdf.",
       contact: "Tu veux travailler avec moi ? Ouvre Contact.exe.",
-      tip: "Astuce : clique sur une icône pour l'ouvrir. Utilise ← → pour parcourir les projets."
+      tip: "Astuce : clique sur une icône pour l'ouvrir. Utilise ← → pour parcourir les projets.",
+      tipMobile: "Astuce : touche un dossier pour l'ouvrir. Tourne ton téléphone pour voir le bureau.",
+      more: "Lire l'histoire",
+      contactBtn: "✉ Contact"
     },
     en: {
       hello: "Hello.\nMy name is Hugo.\nGraphic designer and art director based in Montpellier, France.",
@@ -29,7 +32,10 @@ window.TZ = {
       about: "Want to understand what's happening? Open About.",
       cv: "Want to see my background? Open CV.pdf.",
       contact: "Want to work together? Open Contact.exe.",
-      tip: "Tip: click an icon to open it. Use ← → to browse projects."
+      tip: "Tip: click an icon to open it. Use ← → to browse projects.",
+      tipMobile: "Tip: tap a folder to open it. Turn your phone sideways to see the desktop.",
+      more: "Read the story",
+      contactBtn: "✉ Contact"
     }
   },
 

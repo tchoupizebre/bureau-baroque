@@ -146,6 +146,18 @@ function readmeHTML(){
     (TZ_VISITS>1&&hz.back?'<span class="tz-back">'+esc(hz.back)+'</span>\n\n':'')+
     '<span class="rm-dim">'+esc(r.tip)+'</span></pre>';
 }
+/* LISEZ-MOI version téléphone : présentation et liens d'abord, histoire repliée */
+function readmeMobileHTML(){
+  var r=C(TZ.readme)||{};var hz=C(TZ.haunt)||{};
+  function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  return '<pre class="notepad">'+esc(r.hello)+'\n\n'+
+    (r.about?'<a href="#" class="rm-link" data-win="wa">'+esc(r.about)+'</a>\n':'')+
+    (r.cv?'<a href="#" class="rm-link" data-win="wcv">'+esc(r.cv)+'</a>\n':'')+
+    '<a href="#" class="rm-link" data-win="wc">'+esc(r.contact)+'</a>'+
+    (TZ_VISITS>1&&hz.back?'\n\n<span class="tz-back">'+esc(hz.back)+'</span>':'')+'</pre>'+
+    (r.story?'<details class="rm-story"><summary>'+esc(r.more||'')+'</summary><pre class="notepad">'+esc(r.story)+'</pre></details>':'')+
+    '<pre class="notepad rm-dim">'+esc(r.tipMobile||r.tip)+'</pre>';
+}
 function contactHTML(){
   var c=C(TZ.contact)||{};var k=TZ.contact||{};
   return '<div class="ct-wrap">'+
@@ -537,6 +549,8 @@ document.addEventListener('keydown',function k(){document.removeEventListener('k
 setTimeout(function(){
 document.getElementById('boot-flicker').style.display='none';
 if(seenBoot||REDUCED_MOTION){skipBoot();return;}
+/* téléphone : démarrage écourté (1 s), on vient souvent d'Instagram */
+if(window.innerWidth<=768)setTimeout(skipBoot,1000);
 bootChime();
 nextMsg()
 },380);
@@ -567,6 +581,7 @@ initScramble();
 if(!calm)initSpotlight();
 /* Onboarding hint — disparaît après 5s ou au premier clic */
 setTimeout(function(){
+  if(window.innerWidth<=768||document.documentElement.classList.contains('simple-mode'))return;
   var hint=document.createElement('div');
   hint.id='hint-boot';
   hint.innerHTML=T('CLIC <span style="opacity:.5">→</span> ouvrir &nbsp;·&nbsp; <span style="opacity:.5">←→</span> naviguer &nbsp;·&nbsp; <span style="opacity:.5">↑↓</span> changer de catégorie','CLICK <span style="opacity:.5">→</span> open &nbsp;·&nbsp; <span style="opacity:.5">←→</span> browse &nbsp;·&nbsp; <span style="opacity:.5">↑↓</span> switch category');
@@ -1839,7 +1854,7 @@ var aboutHTML='<div class="mabout-name">Hugo Galtier d\'Auriac</div><div class="
   (links?'<div class="mabout-links">'+links.innerHTML.replace(/\sid="[^"]*"/g,'')+'</div>':'');
 makeCard('wa','assets/ui/bb-icone-2.webp','About — Tchoupizébré',aboutHTML);
 /* cartes « système » : LISEZ-MOI en tête, puis contact, CV, corbeille */
-var rmCard=makeCard('wr','assets/ui/bb-icone-lisezmoi.png',T('LISEZ-MOI.txt','README.txt'),readmeHTML());
+var rmCard=makeCard('wr','assets/ui/bb-icone-lisezmoi.png',T('LISEZ-MOI.txt','README.txt'),readmeMobileHTML());
 md.insertBefore(rmCard,md.firstChild);rmCard.classList.add('on');rmCard.querySelector('.mhead').setAttribute('aria-expanded','true');
 makeCard('wc','assets/ui/bb-icone-contact.png','Contact.exe',contactHTML());
 makeCard('wcv','assets/ui/bb-icone-cv.png','CV.pdf',cvHTML().replace(/<object[\s\S]*?<\/object>/,''));
@@ -1867,6 +1882,12 @@ if(h){
   if(c){c.classList.add('on');c.querySelector('.mhead').setAttribute('aria-expanded','true');
     var target=proj?document.getElementById('m-'+proj.id):c;
     setTimeout(function(){target.scrollIntoView({block:'start'});},100);}
+}
+/* bouton Contact toujours visible sur téléphone */
+if(!document.getElementById('m-fab')){
+  var fab=document.createElement('button');fab.type='button';fab.id='m-fab';fab.textContent=(C(TZ.readme)||{}).contactBtn||'✉ Contact';
+  fab.addEventListener('click',function(){var c=document.getElementById('m-wc');if(!c)return;c.classList.add('on');c.querySelector('.mhead').setAttribute('aria-expanded','true');setTimeout(function(){c.scrollIntoView({block:'start',behavior:'smooth'});},60);});
+  document.body.appendChild(fab);
 }
 var mclk=document.getElementById('mb-clock');
 function mtick(){var n=new Date();mclk.textContent=('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2)}
