@@ -24,24 +24,7 @@ function setLang(l){
 }
 /* Textes des projets en anglais (les champs absents restent en français) */
 var PROJECTS_EN={
- 'pw-affiches':{title:'Free posters',tagline:'Event posters & artwork',client:'Various',disciplines:'Poster · Typography · Print',desc:'Decorative posters and artwork for the Montpellier cultural scene.'},
- 'pw-paradigmes':{tagline:'Poster series',disciplines:'Poster · Print',desc:'Project made for the Royal Academy of Fine Arts, Brussels.'},
- 'pw-flower-power':{tagline:'Series inspired by the oleander',disciplines:'Illustration · Print',desc:'A series inspired by the oleander flower.'},
- 'pw-ugly-knitp':{tagline:'Exploring how to depict texture',disciplines:'Illustration · Print',desc:'A study in depicting material and texture.'},
- 'pw-petite-robe-noir':{title:'Little Black Dress',tagline:'A reinterpretation of Édith Piaf\'s little black dress',disciplines:'Illustration · Print',desc:'A reinterpretation of Édith Piaf\'s little black dress.'},
- 'pw-mlq':{tagline:'Visual identity & posters',disciplines:'Art direction · Poster · Identity',desc:'Visual identity and posters for La Moustiquaire.'},
- 'pw-shipment':{tagline:'Full event identity',disciplines:'Poster · Social media · Ticketing',desc:'Complete art direction for the SHIPMENT festival — posters, stories, posts.'},
- 'pw-lcdi':{tagline:'Music residency · cultural venues',disciplines:'Poster · Print · Social · Photo editing',desc:'Print identity, social media and posters for Fait Maison, LCDI and La Ruche.'},
- 'pw-fabre':{title:'Musée Fabre',tagline:'Museum visual communication',disciplines:'Print · Cultural outreach',desc:'Communication visuals for the Musée Fabre in Montpellier.'},
- 'pw-carrousel-macabre':{tagline:'Surrealist film, 1’46',disciplines:'Film · Motion',desc:'Surrealist film, 2026. Lost work.'},
- 'pw-motion-001':{tagline:'First motion design project',disciplines:'Motion · After Effects',desc:'My first motion design project.'},
- 'pw-2030':{tagline:'Poster & Instagram posts · Rap day',disciplines:'Poster · Print · Social media',desc:'Commissioned poster and Instagram posts for the rap day of 2030 Festival.'},
- 'pw-five-pub':{tagline:'Streaming covers for a sync label',disciplines:'Music art direction · Covers · Streaming',desc:'Covers made for the music sync label Five Publishing.'},
- 'pw-backstabbers':{tagline:'4 screen-printed vintage pieces',client:'Personal project',disciplines:'Upcycling · Screen printing · Fashion',desc:'4-piece capsule. Grade A vintage blanks, screen-printed. €30 per piece, S—XL.'},
- 'pw-five':{tagline:'Visual identity & streaming covers',disciplines:'Art direction · Covers · Spotify · Logo',desc:'Complete art direction — logo, music covers, Spotify streaming visuals.'},
- 'pw-portraits':{title:'Portraits & Editorial',tagline:'Photo direction · artists & musicians',client:'Fait Maison / Various',disciplines:'Art direction · Photo direction · Editorial',desc:'Art direction and retouching for artist portraits — Montpellier music scene.'},
- 'pw-shipreel':{tagline:'Motion design · event reel',disciplines:'Motion · AE · Editing',desc:'Motion design reel for the SHIPMENT festival.'},
- 'pw-bb':{tagline:'Interactive portfolio — desktop experience',client:'Personal project',disciplines:'HTML · CSS · JS · WordPress',desc:'Cinematic boot, draggable/resizable windows, custom cursor, mobile fallback.'}
+ 'pw-carrousel-macabre':{tagline:'Surrealist film, 1’46',disciplines:'Film · Motion',desc:'Surrealist film, 2026. Lost work.'}
 };
 var SEP_EN={'Affiches':'Posters','Affiche':'Poster','Bibliothèques':'Libraries','Billetterie':'Ticketing','Réseaux sociaux':'Social media'};
 function sepLabel(l){return LANG==='en'&&SEP_EN[l]?SEP_EN[l]:l;}
@@ -728,7 +711,7 @@ var open=new Set();
 var BASE='assets/motion/';
 /* Images allégées : vignettes (assets/thumbs, 360px) et versions web (assets/web, 1800px max)
    pour les originaux trop lourds. Les originaux restent dans assets/motion. */
-var WEB_IMG={'affiche-divers1.jpg':'affiche-divers1.jpg','five-logo.png':'five-logo.png','illus-fp2.png':'illus-fp2.jpg','illus-fp3.png':'illus-fp3.jpg','illus-fp5.png':'illus-fp5.jpg','illus-prn2.png':'illus-prn2.jpg','illus-uk1.png':'illus-uk1.jpg','paradigmes1.jpg':'paradigmes1.jpg','paradigmes2.jpg':'paradigmes2.jpg','paradigmes3.jpg':'paradigmes3.jpg','paradigmes4.jpg':'paradigmes4.jpg','rapac-1.png':'rapac-1.jpg','rapac-Plan-de-travail-4.png':'rapac-Plan-de-travail-4.jpg','ship-1.1.png':'ship-1.1.jpg','ship-1.png':'ship-1.jpg','ship-SHIPMENT-REEL-MOTION.mp4':'ship-SHIPMENT-REEL-MOTION.mp4','affiche-motion.mp4':'affiche-motion.mp4'};
+var WEB_IMG={};
 function mediaUrl(src){return WEB_IMG[src]?'assets/web/'+WEB_IMG[src]:BASE+src;}
 function thumbUrl(src){return 'assets/thumbs/'+src.replace(/\.[^.]+$/,'')+'.jpg';}
 /* boutons de fenêtre : nom lisible par les lecteurs d'écran */
@@ -739,7 +722,8 @@ function labelWinBtns(root){
 function escAttr(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
 
 /* Projets du portfolio. Vidé le 2026-12-09 : Hugo prépare une nouvelle sélection.
-   L'ancienne liste (18 projets, textes et médias) est dans l'historique git, commit 38f7b4e.
+   L'ancienne liste (18 projets, textes et médias) est dans l'historique git, commit 38f7b4e ;
+   leurs fichiers ont été retirés le 2026-12-15 (dernière version complète : commit ffa131d).
    Format d'un projet : {id:'pw-xxx',cat:'wp|wt|ws|wm|wd',title,tagline,client,annee,disciplines,desc,
    media:[{t:'img',src:'fichier.png'},{t:'vid',src:'fichier.mp4'},{t:'sep',label:'Intercalaire'}]} */
 var PROJECTS=[
