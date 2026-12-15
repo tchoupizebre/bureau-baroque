@@ -1294,9 +1294,9 @@ if(document.getElementById(projId)){openW(projId);return}
 var w=document.createElement('div');
 w.className='win proj-win';
 w.id=projId;
-/* fiche à ~80 % de l'écran (entre 560×460 et 1280×860) pour que le travail se voie */
-var PW=Math.round(Math.min(Math.max(innerWidth*0.8,560),1280,innerWidth-40));
-var PH=Math.round(Math.min(Math.max(innerHeight*0.8,460),860,innerHeight-60));
+/* fiche à ~92 % de l'écran (retour testeur 2026-12-15 : plus grande, sans passer en plein écran) */
+var PW=Math.round(Math.min(Math.max(innerWidth*0.92,560),1600,innerWidth-40));
+var PH=Math.round(Math.min(Math.max(innerHeight*0.9,460),1000,innerHeight-42-24));
 var topOff=Math.max(20,Math.round((innerHeight-42-PH)/2));
 var leftOff=Math.max(20,Math.round((innerWidth-PW)/2));
 w.style.cssText='width:'+PW+'px;height:'+PH+'px;top:'+topOff+'px;left:'+leftOff+'px';
@@ -1508,8 +1508,6 @@ var wclBtn=w.querySelector('#wcl-'+projId);
 if(wclBtn)wclBtn.addEventListener('click',function(){playBip();closeW(projId);});
 
 drag(w);resize(w);w.addEventListener('mousedown',function(e){if(!e.target.closest('button')){w.style.zIndex=++zTop;setActive(w.id);}});
-/* retour testeur (2026-12-15) : la fiche s'ouvre en plein écran pour bien voir le travail ; □ la remet en fenêtre */
-w._prevW=w.style.width;w._prevH=w.style.height;w.classList.add('maximized');
 /* FLIP depuis la fenêtre catégorie parente */
 var catWin=open.has(projHome(proj))?document.getElementById(projHome(proj)):null;
 if(catWin){
