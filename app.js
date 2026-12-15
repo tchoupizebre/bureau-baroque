@@ -1522,13 +1522,16 @@ drag(w);resize(w);w.addEventListener('mousedown',function(e){if(!e.target.closes
     var hid=!w.offsetWidth;if(hid){w.style.visibility='hidden';w.classList.add('open');}
     var chW=w.offsetWidth-wrap.offsetWidth,chH=w.offsetHeight-wrap.offsetHeight;
     if(hid){w.classList.remove('open');w.style.visibility='';}
-    var maxW=innerWidth-40,maxH=innerHeight-42-24;
+    /* cascade : chaque fiche déjà ouverte décale la suivante de 28 px (comme Windows 98) */
+    if(w._casc===undefined)w._casc=([].filter.call(document.querySelectorAll('.proj-win.open'),function(x){return x!==w;}).length%6)*28;
+    var off=w._casc;
+    var maxW=innerWidth-40-off,maxH=innerHeight-42-24-off;
     var mh=Math.min(maxH-chH,(maxW-chW)/r),mw=mh*r;
     var W=Math.round(Math.max(560,mw+chW)),H=Math.round(Math.max(360,mh+chH));
     if(anim){w.style.transition='width .35s ease,height .35s ease,left .35s ease,top .35s ease';setTimeout(function(){w.style.transition='';},400);}
     w.style.width=W+'px';w.style.height=H+'px';
-    w.style.left=Math.max(20,Math.round((innerWidth-W)/2))+'px';
-    w.style.top=Math.max(12,Math.round((innerHeight-42-H)/2))+'px';
+    w.style.left=Math.max(20,Math.round((innerWidth-off-W)/2))+off+'px';
+    w.style.top=Math.max(12,Math.round((innerHeight-42-off-H)/2))+off+'px';
     w._fitW=w.style.width;
   }
   var r0=parseR(m0.ratio);
@@ -1595,15 +1598,29 @@ w.style.transition='';w.style.transform='';w.style.opacity='';w.style.filter='';
 /* style d'origine, pour la remettre à sa taille et au centre quand on la rouvre */
 if(w._origCss===undefined)w._origCss=w.getAttribute('style')||'';
 if(w.classList.contains('proj-win')&&!w.style.width){w.style.width='560px';w.style.height='460px';}
-if(!w.classList.contains('proj-win')&&!w.style.width&&w.querySelector('.wcat-explorer')){w.style.width='520px';w.style.height='540px';}
-/* dossier vide : fenêtre au format paysage de la page d'erreur (une fois, avant que l'utilisateur la redimensionne) */
-if(!w._dvSized&&!w.classList.contains('maximized')&&w.querySelector('.wcat-explorer .dossier-vide')){
-  w._dvSized=true;w.style.width=Math.min(820,innerWidth-200)+'px';w.style.height=Math.min(540,innerHeight-120)+'px';
+/* Taille à l'ouverture (retours testeur 2026-12-15), sauf fiches projets (taillées au format du média) :
+   - dossier vide : format paysage de la page 404 ;
+   - dossier avec projets : calé sur le nombre d'icônes (3 à 6 colonnes) ;
+   - autres fenêtres : taille d'origine × échelle de l'écran (réf. 1440×900, entre ×0,85 et ×1,35). */
+if(!w.classList.contains('proj-win')&&!w._positioned&&!w.classList.contains('maximized')){
+  var sc=Math.min(1.35,Math.max(.85,Math.min(innerWidth/1440,innerHeight/900)));
+  var capW=innerWidth-40,capH=innerHeight-42-24,nw,nh;
+  var exp=w.querySelector('.wcat-explorer');
+  if(exp&&exp.querySelector('.dossier-vide')){nw=820*sc;nh=540*sc;}
+  else if(exp){
+    var n=exp.querySelectorAll('.wcat-icon').length||1,cols=Math.min(6,Math.max(3,n)),rows=Math.ceil(n/cols);
+    nw=cols*94+40;nh=Math.min(rows,4)*100+90;
+  }else{
+    var o=document.createElement('div');o.style.cssText=w._origCss;
+    nw=(parseInt(o.style.width)||parseInt(w.style.width)||520)*sc;
+    nh=(parseInt(o.style.height)||parseInt(w.style.height)||360)*sc;
+  }
+  w.style.width=Math.round(Math.min(capW,nw))+'px';w.style.height=Math.round(Math.min(capH,nh))+'px';
 }
 if(!w.classList.contains('proj-win')&&!w._positioned){
   var ww=parseInt(w.style.width)||520,wh=parseInt(w.style.height)||360;
-  w.style.left=Math.max(150,Math.round((innerWidth-ww)/2))+'px';
-  w.style.top=Math.max(70,Math.round((innerHeight-wh)/2))+'px';
+  w.style.left=Math.max(20,Math.round((innerWidth-ww)/2))+'px';
+  w.style.top=Math.max(12,Math.round((innerHeight-42-wh)/2))+'px';
   w._positioned=true;
 }
 sndOpen();
