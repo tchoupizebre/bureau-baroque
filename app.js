@@ -1525,7 +1525,8 @@ drag(w);resize(w);w.addEventListener('mousedown',function(e){if(!e.target.closes
     /* cascade : chaque fiche déjà ouverte décale la suivante de 28 px (comme Windows 98) */
     if(w._casc===undefined)w._casc=([].filter.call(document.querySelectorAll('.proj-win.open'),function(x){return x!==w;}).length%6)*28;
     var off=w._casc;
-    var maxW=innerWidth-40-off,maxH=innerHeight-42-24-off;
+    /* au plus ~78 % de la largeur et ~84 % de la hauteur utile : on garde du bureau autour */
+    var maxW=Math.round(innerWidth*.78)-off,maxH=Math.round((innerHeight-42)*.84)-off;
     var mh=Math.min(maxH-chH,(maxW-chW)/r),mw=mh*r;
     var W=Math.round(Math.max(560,mw+chW)),H=Math.round(Math.max(360,mh+chH));
     if(anim){w.style.transition='width .35s ease,height .35s ease,left .35s ease,top .35s ease';setTimeout(function(){w.style.transition='';},400);}
@@ -1609,7 +1610,8 @@ if(!w.classList.contains('proj-win')&&!w._positioned&&!w.classList.contains('max
   if(exp&&exp.querySelector('.dossier-vide')){nw=820*sc;nh=540*sc;}
   else if(exp){
     var n=exp.querySelectorAll('.wcat-icon').length||1,cols=Math.min(6,Math.max(3,n)),rows=Math.ceil(n/cols);
-    nw=cols*94+40;nh=Math.min(rows,4)*100+90;
+    /* taille d'origine (520×360 à l'échelle de l'écran) au minimum, plus grand s'il y a beaucoup de projets */
+    nw=Math.max(520*sc,cols*94+40);nh=Math.max(360*sc,Math.min(rows,4)*100+90);
   }else{
     var o=document.createElement('div');o.style.cssText=w._origCss;
     nw=(parseInt(o.style.width)||parseInt(w.style.width)||520)*sc;
