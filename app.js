@@ -304,8 +304,8 @@ requestAnimationFrame(trail);
 }
 
 document.querySelectorAll('.icon,.tbtn,.wclose,.ci,.wrz,.ilbl a').forEach(function(el){
-el.addEventListener('mouseenter',function(){cur.style.transform='translate(-50%,-50%) scale(1.4)'});
-el.addEventListener('mouseleave',function(){cur.style.transform='translate(-50%,-50%) scale(1)'})
+el.addEventListener('mouseenter',function(){cur.style.transform='translate(-51.3%,-23.7%) scale(1.4)'});
+el.addEventListener('mouseleave',function(){cur.style.transform='translate(-51.3%,-23.7%) scale(1)'})
 });
 
 var _ac=null;
@@ -1383,9 +1383,9 @@ w.innerHTML=
     '</div>'
   :'')+
   '<div class="win-footer-wiz" id="wfoot-'+projId+'">'+
-    (hasMedia?'<button class="win-fbtn" id="wcp-'+projId+'">'+T('◀ Préc','◀ Prev')+'</button>':'')+
+    (nMedia>1?'<button class="win-fbtn" id="wcp-'+projId+'">'+T('◀ Préc','◀ Prev')+'</button>':'')+
     (nMedia>1?'<span class="wiz-nav-count" id="wcc-'+projId+'">1 / '+nMedia+'</span>':'')+
-    (hasMedia?'<button class="win-fbtn" id="wcn-'+projId+'">'+T('Suiv ▶','Next ▶')+'</button>':'')+
+    (nMedia>1?'<button class="win-fbtn" id="wcn-'+projId+'">'+T('Suiv ▶','Next ▶')+'</button>':'')+
     '<span style="flex:1"></span>'+
     '<button class="win-fbtn def" id="wcl-'+projId+'">'+T('Fermer','Close')+'</button>'+
   '</div>'+
@@ -1488,8 +1488,9 @@ if(proj.media.length>0){
   }
 
   if(proj.media.length>1){
-    document.getElementById('wcp-'+projId).addEventListener('click',function(){setSlide(mediaIdx-1)});
-    document.getElementById('wcn-'+projId).addEventListener('click',function(){setSlide(mediaIdx+1)});
+    var _wcp=document.getElementById('wcp-'+projId),_wcn=document.getElementById('wcn-'+projId);
+    if(_wcp)_wcp.addEventListener('click',function(){setSlide(mediaIdx-1)});
+    if(_wcn)_wcn.addEventListener('click',function(){setSlide(mediaIdx+1)});
   }
   /* on ouvre sur la première image (pas sur un intercalaire noir) */
   var firstReal=proj.media.findIndex(function(m){return m.t!=='sep';});
@@ -1507,6 +1508,8 @@ var wclBtn=w.querySelector('#wcl-'+projId);
 if(wclBtn)wclBtn.addEventListener('click',function(){playBip();closeW(projId);});
 
 drag(w);resize(w);w.addEventListener('mousedown',function(e){if(!e.target.closest('button')){w.style.zIndex=++zTop;setActive(w.id);}});
+/* retour testeur (2026-12-15) : la fiche s'ouvre en plein écran pour bien voir le travail ; □ la remet en fenêtre */
+w._prevW=w.style.width;w._prevH=w.style.height;w.classList.add('maximized');
 /* FLIP depuis la fenêtre catégorie parente */
 var catWin=open.has(projHome(proj))?document.getElementById(projHome(proj)):null;
 if(catWin){

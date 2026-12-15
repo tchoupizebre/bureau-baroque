@@ -3,9 +3,10 @@
 html,body{width:100%;height:100%;background:var(--bg);overflow:hidden;cursor:none;font-family:'ltr-ncnd-variable',sans-serif;font-size:10px;font-variation-settings:'wght' 450}
 *,*::before,*::after,a,button,input,select,textarea,label,[role="button"]{cursor:none!important}
 
-#cur{position:fixed;width:80px;height:80px;pointer-events:none;z-index:999999;transform:translate(-50%,-50%);transition:transform .08s}
+/* le bout du doigt (51 % / 24 % de l'image) est placé pile sur le point de clic */
+#cur{position:fixed;width:80px;height:80px;pointer-events:none;z-index:999999;transform:translate(-51.3%,-23.7%);transform-origin:51.3% 23.7%;transition:transform .08s}
 #cur.loading #cur-img{display:none}
-#cur.loading::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:22px;height:28px;background:var(--pink);clip-path:polygon(0% 0%,100% 0%,100% 5%,55% 50%,100% 95%,100% 100%,0% 100%,0% 95%,45% 50%,0% 5%);filter:drop-shadow(0 0 6px var(--pink))}
+#cur.loading::after{content:'';position:absolute;top:23.7%;left:50%;transform:translate(-50%,-50%);width:22px;height:28px;background:var(--pink);clip-path:polygon(0% 0%,100% 0%,100% 5%,55% 50%,100% 95%,100% 100%,0% 100%,0% 95%,45% 50%,0% 5%);filter:drop-shadow(0 0 6px var(--pink))}
 
 
 
@@ -178,7 +179,7 @@ html,body{cursor:auto}
 /* Menubar Win98 */
 .win .wmenu{height:18px;background:#c0c0c0;border-bottom:1px solid #808080;display:flex;align-items:center;padding:0 2px;font-size:11px;font-family:'Courier New',monospace;flex-shrink:0;user-select:none}
 .win .wmenu-item{padding:2px 7px;color:#000;cursor:default;white-space:nowrap}
-.win .wmenu-item:hover{background:var(--pink);color:#fff}
+/* menus Fichier / Édition / Aide décoratifs : pas de survol, pour ne pas faire croire à un bouton cassé */
 /* Explorer category window body */
 .wcat-explorer{flex:1;background:#0c0c0c;overflow-y:auto;overflow-x:hidden;padding:8px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;scrollbar-width:auto}
 .wcat-explorer::-webkit-scrollbar{width:16px;background:#1a1a1a}
@@ -627,9 +628,9 @@ html.simple-mode .mproj-media{max-width:640px}
 /* Visite guidée */
 html.touring #cur{display:none!important}
 html.touring,html.touring *{cursor:none!important}
-#tz-tour-cur{position:fixed;width:80px;height:80px;pointer-events:none;z-index:1000000;transform:translate(-50%,-50%);transition:opacity .4s}
+#tz-tour-cur{position:fixed;width:80px;height:80px;pointer-events:none;z-index:1000000;transform:translate(-51.3%,-23.7%);transition:opacity .4s}
 #tz-tour-cur img{width:100%;height:100%;display:block}
-#tz-tour-cur::after{content:'';position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid #E8007A;opacity:0}
+#tz-tour-cur::after{content:'';position:absolute;left:51.3%;top:23.7%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid #E8007A;opacity:0}
 #tz-tour-cur.press::after{animation:tz-ripple .45s ease-out}
 @keyframes tz-ripple{from{opacity:1;transform:scale(.4)}to{opacity:0;transform:scale(3.2)}}
 #tz-tour-cap{position:fixed;left:50%;bottom:56px;transform:translateX(-50%);z-index:999998;display:flex;align-items:center;gap:12px;max-width:min(92vw,900px);padding:9px 16px;background:rgba(8,8,8,.92);border:1px solid #E8007A;box-shadow:4px 4px 0 rgba(0,0,0,.6);font-family:'Courier New',monospace;font-size:14px;color:#fff;transition:opacity .4s;pointer-events:none}
@@ -691,3 +692,23 @@ html.tz-landscape .tbtn,html.tz-landscape .tbar-sysbtn,html.tz-landscape #tbar-l
 #tz-inapp .tzi-arrow span{margin-top:18px}
 @keyframes tzi-bob{0%,100%{transform:translate(0,0)}50%{transform:translate(4px,-6px)}}
 @media (prefers-reduced-motion:reduce){#tz-inapp .tzi-arrow{animation:none}}
+
+/* ── Lisibilité (retour testeur, 2026-12-15) : les textes de lecture passent de 10-11 px à 12-14 px.
+   Le « chrome » Windows 98 (barres de titre, menus, barre des tâches) garde sa taille d'origine. ── */
+#wa [style*="font-size:10px"],#wa [style*="font-size:11px"]{font-size:12px!important}
+#wa [style*="font-size:13px"]{font-size:14px!important}
+.wiz-desc{font-size:15px}
+.wiz-meta-key{font-size:11px}
+.wiz-meta-val{font-size:14px}
+.wiz-sub{font-size:12px}
+.wiz-bubble .wiz-sub{font-size:13px}
+.wiz-welcome-sub,.wiz-welcome-hint{font-size:12px}
+.win-footer-wiz .win-fbtn{font-size:12px}
+.wcat-icon,.wcat-icon span{font-size:12px}
+.wcat-hint{font-size:12px}
+.wcat-pane .wstat-line,.wcar-count{font-size:11px}
+.ct-status,.ct-h,.ct-tag{font-size:12px}
+#wc-body p{font-size:14px}
+.rage-msg,#win98-alert-msg{font-size:12px}
+.vcard-lbl,.tag,.mproj-meta{font-size:11px}
+.ci{font-size:12px}
