@@ -204,9 +204,9 @@ function binHTML(){
   var items=TZ.bin||[],arch=archivedProjects();
   if(!items.length&&!arch.length)return '<div class="bin-empty">'+T('La corbeille est vide.<br><span class="rm-dim">(Pour l\'instant.)</span>','The recycle bin is empty.<br><span class="rm-dim">(For now.)</span>')+'</div>';
   return '<div class="wcat-explorer bin-grid">'+arch.map(function(p){
-    var fi=p.media&&p.media.find(function(m){return m.t==='img';});
+    var fi=p.media&&p.media.find(function(m){return m.t==='img'||m.poster;});
     return '<div class="wcat-icon bin-proj" tabindex="0" role="button" data-proj="'+p.id+'" aria-label="'+escAttr(T('Ouvrir le projet ','Open project ')+L(p,'title'))+'">'+
-      (fi?'<img alt="" loading="lazy" src="'+thumbUrl(fi.src)+'" style="width:72px;height:auto;object-fit:contain;display:block;margin:0 auto 4px">':'')+
+      (fi?'<img alt="" loading="lazy" src="'+thumbUrl(fi.poster||fi.src)+'" style="width:72px;height:auto;object-fit:contain;display:block;margin:0 auto 4px">':'')+
       '<span>'+L(p,'title')+'</span></div>';
   }).join('')+items.map(function(it){
     var lbl=C(it)||'';
@@ -731,13 +731,21 @@ var BASE='assets/motion/';
 var WEB_IMG={'affiche-divers1.jpg':'affiche-divers1.jpg','five-logo.png':'five-logo.png','illus-fp2.png':'illus-fp2.jpg','illus-fp3.png':'illus-fp3.jpg','illus-fp5.png':'illus-fp5.jpg','illus-prn2.png':'illus-prn2.jpg','illus-uk1.png':'illus-uk1.jpg','paradigmes1.jpg':'paradigmes1.jpg','paradigmes2.jpg':'paradigmes2.jpg','paradigmes3.jpg':'paradigmes3.jpg','paradigmes4.jpg':'paradigmes4.jpg','rapac-1.png':'rapac-1.jpg','rapac-Plan-de-travail-4.png':'rapac-Plan-de-travail-4.jpg','ship-1.1.png':'ship-1.1.jpg','ship-1.png':'ship-1.jpg','ship-SHIPMENT-REEL-MOTION.mp4':'ship-SHIPMENT-REEL-MOTION.mp4','affiche-motion.mp4':'affiche-motion.mp4'};
 function mediaUrl(src){return WEB_IMG[src]?'assets/web/'+WEB_IMG[src]:BASE+src;}
 function thumbUrl(src){return 'assets/thumbs/'+src.replace(/\.[^.]+$/,'')+'.jpg';}
+/* boutons de fenêtre : nom lisible par les lecteurs d'écran */
+function labelWinBtns(root){
+  (root||document).querySelectorAll('.wclose').forEach(function(b){if(!b.getAttribute('aria-label'))b.setAttribute('aria-label',T('Fermer','Close'));});
+  (root||document).querySelectorAll('.wmax').forEach(function(b){if(!b.getAttribute('aria-label'))b.setAttribute('aria-label',T('Agrandir','Maximize'));});
+}
 function escAttr(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
 
 /* Projets du portfolio. Vidé le 2026-12-09 : Hugo prépare une nouvelle sélection.
    L'ancienne liste (18 projets, textes et médias) est dans l'historique git, commit 38f7b4e.
    Format d'un projet : {id:'pw-xxx',cat:'wp|wt|ws|wm|wd',title,tagline,client,annee,disciplines,desc,
    media:[{t:'img',src:'fichier.png'},{t:'vid',src:'fichier.mp4'},{t:'sep',label:'Intercalaire'}]} */
-var PROJECTS=[];
+var PROJECTS=[
+{id:'pw-carrousel-macabre',cat:'wm',title:'Carrousel macabre',tagline:'Film surréaliste, 1’46',client:'Tchoupizébré',annee:'2026',disciplines:'Film · Motion',desc:'Film surréaliste, 2026. Œuvre perdue.',
+ media:[{t:'vid',src:'carrousel-macabre.mp4',poster:'carrousel-macabre-poster.jpg'}]}
+];
 /* Dossier vide : page d'erreur dessinée par Hugo (assets/ui/bb-dossier-vide.png, 1920×1080 :
    cadre baroque, clown, 404). Autour du 404, une vingtaine de petites infos vivantes en HTML,
    placées en % de l'image (esprit fiche technique, cf. inspi Toormix). Après quelques secondes
@@ -1112,7 +1120,9 @@ var TZH={};
   var SCENES={
     readme:async function(){say(tt.readme);await clickOn('.icon[data-win="wr"]');await sleep(3000);},
     folder:async function(){
-      var id=FOLDERS[Math.floor(Math.random()*FOLDERS.length)];
+      var full=FOLDERS.filter(function(f){return PROJECTS.some(function(p){return p.cat===f&&!isArchived(p);});});
+      var pool=full.length&&Math.random()<.7?full:FOLDERS;
+      var id=pool[Math.floor(Math.random()*pool.length)];
       say(tt.folder);await clickOn('#icons .icon[data-win="'+id+'"]');await sleep(1300);
       var w=document.getElementById(id),cell=w&&w.querySelector('[data-proj]');
       if(cell&&!w.querySelector('.dossier-vide')){say(tt.project);await clickOn(cell);await sleep(3600);}
@@ -1266,10 +1276,10 @@ cats.forEach(function(cat){
     ic.style.animationDelay=(idx*35)+'ms';
     ic.style.animation='icon-in .25s ease both';
     var CAT_CLR={wp:'#E8007A',wt:'#CC1111',ws:'#1F28CC',wm:'#7B00E8',wd:'#00A89D'};
-    var firstImg=proj.media&&proj.media.find(function(m){return m.t==='img';});
+    var firstImg=proj.media&&proj.media.find(function(m){return m.t==='img'||m.poster;});
     var thumbHTML;
     if(firstImg){
-      thumbHTML='<img src="'+thumbUrl(firstImg.src)+'" alt="'+escAttr(L(proj,'title'))+'" loading="lazy" style="width:72px;height:auto;object-fit:contain;display:block;margin:0 auto 4px">';
+      thumbHTML='<img src="'+thumbUrl(firstImg.poster||firstImg.src)+'" alt="'+escAttr(L(proj,'title'))+'" loading="lazy" style="width:72px;height:auto;object-fit:contain;display:block;margin:0 auto 4px">';
     }else{
       var clr=CAT_CLR[cat]||'#444';
       thumbHTML='<div style="width:72px;height:72px;background:'+clr+';display:flex;align-items:center;justify-content:center;margin:0 auto 4px;border:1px solid rgba(255,255,255,.08);opacity:0.55"><span style="font-size:10px;color:rgba(255,255,255,.6);font-family:IBM Plex Mono,monospace;letter-spacing:.06em;text-transform:uppercase">—</span></div>';
@@ -1280,6 +1290,7 @@ cats.forEach(function(cat){
       ic.classList.add('sel');
       if(statusEl)statusEl.textContent=L(proj,'title');
     });
+    ic.dataset.proj=proj.id;
     ic.addEventListener('dblclick',function(){openProject(proj.id);});
     ic.addEventListener('click',function(){openProject(proj.id);});
     /* clavier : Tab pour atteindre, Entrée / Espace pour ouvrir */
@@ -1310,7 +1321,7 @@ var mediaIdx=0;
 
 function mediaHTML(m){
   if(m.t==='sep')return '<div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0a0a0a;gap:14px"><div style="font-family:\'jetsam-collection-basilea\',sans-serif;font-size:62px;color:#fff;letter-spacing:.04em;text-align:center;line-height:1">'+sepLabel(m.label)+'</div><div style="width:80px;height:2px;background:#E8007A"></div></div>';
-  if(m.t==='vid')return '<video style="max-width:100%;max-height:100%;display:block;width:100%;height:100%;object-fit:contain;background:#000" src="'+mediaUrl(m.src)+'" controls playsinline></video>';
+  if(m.t==='vid')return '<video style="max-width:100%;max-height:100%;display:block;width:100%;height:100%;object-fit:contain;background:#000" src="'+mediaUrl(m.src)+'"'+(m.poster?' poster="'+mediaUrl(m.poster)+'"':'')+' controls playsinline preload="metadata"></video>';
   return '<img style="max-width:100%;max-height:100%;display:block;width:100%;height:100%;object-fit:contain" src="'+mediaUrl(m.src)+'" alt="'+escAttr(L(proj,'title'))+'">';
 }
 
@@ -1451,7 +1462,7 @@ if(proj.media.length>0){
       var loader=carWrap.querySelector('.wcar-loader');
       var vel=document.createElement('video');
       vel.style.cssText='max-width:100%;max-height:100%;display:block;width:100%;height:100%;object-fit:contain;background:#000';
-      vel.src=mediaUrl(m.src);vel.setAttribute('playsinline','');
+      vel.src=mediaUrl(m.src);vel.setAttribute('playsinline','');if(m.poster)vel.poster=mediaUrl(m.poster);vel.preload='metadata';
       vel.addEventListener('canplay',function(){if(loader&&loader.parentNode)loader.remove()},{once:true});
       carWrap.insertBefore(vel,carWrap.firstChild);
       /* show custom controls */
@@ -1621,13 +1632,13 @@ if(id==='wa'){
   if(gal&&!gal.children.length&&!PROJECTS.length){gal.innerHTML=emptyFolderHTML('wa');}
   if(gal&&!gal.children.length){
     PROJECTS.forEach(function(proj){
-      var firstImg=proj.media&&proj.media.find(function(m){return m.t==='img';});
+      var firstImg=proj.media&&proj.media.find(function(m){return m.t==='img'||m.poster;});
       var cell=document.createElement('div');
       cell.style.cssText='cursor:pointer;border:2px solid;border-color:#fff #808080 #808080 #fff;overflow:hidden;background:#0a0a0a;box-shadow:1px 1px 0 #000';
       cell.title=L(proj,'title');
       if(firstImg){
         var img=document.createElement('img');
-        img.src=thumbUrl(firstImg.src);img.alt=L(proj,'title');img.loading='lazy';
+        img.src=thumbUrl(firstImg.poster||firstImg.src);img.alt=L(proj,'title');img.loading='lazy';
         img.style.cssText='width:100%;height:auto;object-fit:contain;display:block;background:#0a0a0a';
         img.onerror=function(){this.style.display='none'};
         cell.appendChild(img);
@@ -1773,8 +1784,8 @@ b.id='tbtn-'+id;
 var proj=PROJECTS.find(function(p){return p.id===id;});
 var imgTag='';
 if(proj){
-  var firstImg=proj.media&&proj.media.find(function(m){return m.t==='img';});
-  if(firstImg)imgTag='<img src="'+thumbUrl(firstImg.src)+'" alt="" style="width:18px;height:18px;object-fit:cover;flex-shrink:0;border:1px solid rgba(255,255,255,.15)">';
+  var firstImg=proj.media&&proj.media.find(function(m){return m.t==='img'||m.poster;});
+  if(firstImg)imgTag='<img src="'+thumbUrl(firstImg.poster||firstImg.src)+'" alt="" style="width:18px;height:18px;object-fit:cover;flex-shrink:0;border:1px solid rgba(255,255,255,.15)">';
 }
 b.innerHTML=imgTag+'<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:120px">'+(titleEl?titleEl.textContent.trim().slice(0,22):id)+'</span>';
 b.style.display='flex';b.style.alignItems='center';b.style.gap='4px';
@@ -1790,7 +1801,7 @@ function syncCol(w){/* colonnes gérées par CSS ::before sur .win.active */}
 function mobileProjHTML(p){
     var media=p.media.map(function(m){
       if(m.t==='sep')return '<div class="mproj-sep">'+sepLabel(m.label)+'</div>';
-      if(m.t==='vid')return '<video class="mproj-media" src="'+mediaUrl(m.src)+'" controls playsinline preload="metadata"></video>';
+      if(m.t==='vid')return '<video class="mproj-media" src="'+mediaUrl(m.src)+'"'+(m.poster?' poster="'+mediaUrl(m.poster)+'"':'')+' controls playsinline preload="metadata"></video>';
       return '<img class="mproj-media" src="'+mediaUrl(m.src)+'" alt="'+escAttr(L(p,'title'))+'" loading="lazy" decoding="async">';
     }).join('');
     return '<article class="mproj" id="m-'+p.id+'">'+
@@ -1957,11 +1968,6 @@ document.querySelectorAll('.win').forEach(function(w){drag(w);resize(w);w.addEve
 
 /* 6+7 — sons UI (playBip défini plus haut avant openProject) */
 
-/* boutons de fenêtre : nom lisible par les lecteurs d'écran */
-function labelWinBtns(root){
-  (root||document).querySelectorAll('.wclose').forEach(function(b){if(!b.getAttribute('aria-label'))b.setAttribute('aria-label',T('Fermer','Close'));});
-  (root||document).querySelectorAll('.wmax').forEach(function(b){if(!b.getAttribute('aria-label'))b.setAttribute('aria-label',T('Agrandir','Maximize'));});
-}
 labelWinBtns();
 document.querySelectorAll('.wclose').forEach(function(b){
 b.addEventListener('click',function(){playBip();closeW(b.dataset.w)})
