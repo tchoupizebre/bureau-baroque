@@ -33,7 +33,7 @@ var PROJECTS_EN={
  'pw-shipment':{tagline:'Full event identity',disciplines:'Poster · Social media · Ticketing',desc:'Complete art direction for the SHIPMENT festival — posters, stories, posts.'},
  'pw-lcdi':{tagline:'Music residency · cultural venues',disciplines:'Poster · Print · Social · Photo editing',desc:'Print identity, social media and posters for Fait Maison, LCDI and La Ruche.'},
  'pw-fabre':{title:'Musée Fabre',tagline:'Museum visual communication',disciplines:'Print · Cultural outreach',desc:'Communication visuals for the Musée Fabre in Montpellier.'},
- 'pw-carrousel-macabre':{tagline:'Animated short film',disciplines:'Motion · Animation · After Effects',desc:'Frame-by-frame animated short film made in After Effects.'},
+ 'pw-carrousel-macabre':{tagline:'Surrealist film, 1’46',disciplines:'Film · Motion',desc:'Surrealist film, 2026. Lost work.'},
  'pw-motion-001':{tagline:'First motion design project',disciplines:'Motion · After Effects',desc:'My first motion design project.'},
  'pw-2030':{tagline:'Poster & Instagram posts · Rap day',disciplines:'Poster · Print · Social media',desc:'Commissioned poster and Instagram posts for the rap day of 2030 Festival.'},
  'pw-five-pub':{tagline:'Streaming covers for a sync label',disciplines:'Music art direction · Covers · Streaming',desc:'Covers made for the music sync label Five Publishing.'},
