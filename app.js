@@ -1350,11 +1350,11 @@ w.innerHTML=
   '<span class="wmenu-item">'+T('Aide','Help')+'</span>'+
 '</div>'+
 '<div class="wbody-split" style="padding:0;gap:0;flex:1;overflow:hidden">'+
-  '<div style="flex:0 0 68%;display:flex;flex-direction:column;background:#000;overflow:hidden">'+
+  '<div class="pw-mcol" style="flex:1 1 auto;min-width:0;display:flex;flex-direction:column;background:#000;overflow:hidden">'+
     leftHTML+
     (nMedia>1?dotsHTML:'')+
   '</div>'+
-  '<div class="wiz-panel" tabindex="0">'+
+  '<div class="wiz-panel" tabindex="0" style="flex:0 0 '+(innerWidth<1100?300:340)+'px">'+
     '<div class="wiz-bubble">'+
       '<div class="wiz-title">'+L(proj,'title')+'</div>'+
       '<div class="wiz-sub">'+L(proj,'disciplines')+'</div>'+
@@ -1394,6 +1394,7 @@ w.innerHTML=
 '<div class="wrz"></div>';
 
 document.getElementById('desk').appendChild(w);
+
 
 if(proj.media.length>0){
   var carWrap=document.getElementById('wcar-'+projId);
@@ -1508,6 +1509,39 @@ var wclBtn=w.querySelector('#wcl-'+projId);
 if(wclBtn)wclBtn.addEventListener('click',function(){playBip();closeW(projId);});
 
 drag(w);resize(w);w.addEventListener('mousedown',function(e){if(!e.target.closest('button')){w.style.zIndex=++zTop;setActive(w.id);}});
+/* (après la construction du lecteur et des points : la mesure du cadre doit être complète) */
+/* Taille de la fiche selon le format du 1er média (16:9, 9:16, carré, affiche A, 4:5…) :
+   la zone média prend exactement ce format, le panneau d'infos garde sa largeur, le tout centré.
+   Format lu dans m.ratio ('16:9', 1.5…) s'il est donné, sinon sur la vignette (même proportions). */
+(function(){
+  var m0=proj.media[0];if(!m0)return;
+  function parseR(r){if(typeof r==='number')return r;if(typeof r==='string'){var p=r.split(/[:x×\/]/);if(p.length===2&&+p[1])return (+p[0])/(+p[1]);}return 0;}
+  function fit(r,anim){
+    var wrap=w.querySelector('.wcar-wrap')||w.querySelector('.pw-mcol');if(!wrap||!r)return;
+    /* la fenêtre est encore masquée avant l'animation d'ouverture : on la mesure invisible */
+    var hid=!w.offsetWidth;if(hid){w.style.visibility='hidden';w.classList.add('open');}
+    var chW=w.offsetWidth-wrap.offsetWidth,chH=w.offsetHeight-wrap.offsetHeight;
+    if(hid){w.classList.remove('open');w.style.visibility='';}
+    var maxW=innerWidth-40,maxH=innerHeight-42-24;
+    var mh=Math.min(maxH-chH,(maxW-chW)/r),mw=mh*r;
+    var W=Math.round(Math.max(560,mw+chW)),H=Math.round(Math.max(360,mh+chH));
+    if(anim){w.style.transition='width .35s ease,height .35s ease,left .35s ease,top .35s ease';setTimeout(function(){w.style.transition='';},400);}
+    w.style.width=W+'px';w.style.height=H+'px';
+    w.style.left=Math.max(20,Math.round((innerWidth-W)/2))+'px';
+    w.style.top=Math.max(12,Math.round((innerHeight-42-H)/2))+'px';
+    w._fitW=w.style.width;
+  }
+  var r0=parseR(m0.ratio);
+  if(r0){fit(r0);return;}
+  var th=new Image();th.src=thumbUrl(m0.poster||m0.src);
+  if(th.complete&&th.naturalWidth){fit(th.naturalWidth/th.naturalHeight);return;}
+  fit(m0.t==='vid'?16/9:4/5);
+  th.onload=function(){
+    /* on ne bouge plus la fenêtre si l'utilisateur l'a déjà agrandie, redimensionnée ou fermée */
+    if(!open.has(projId)||w.classList.contains('maximized')||w.style.width!==w._fitW)return;
+    fit(th.naturalWidth/th.naturalHeight,true);
+  };
+})();
 /* FLIP depuis la fenêtre catégorie parente */
 var catWin=open.has(projHome(proj))?document.getElementById(projHome(proj)):null;
 if(catWin){
