@@ -322,29 +322,34 @@ if(t&&l&&m<=600){document.querySelector('meta[name=viewport]').setAttribute('con
   var lang=(navigator.language||'fr').toLowerCase().indexOf('fr')===0?'fr':'en';
   try{var sl=localStorage.getItem('tz-lang');if(sl==='fr'||sl==='en')lang=sl;}catch(e){}
   var ql=(location.search.match(/[?&]lang=(fr|en)\b/)||[])[1];if(ql)lang=ql;
-  var ios=/iPhone|iPad|iPod/i.test(ua),android=/Android/i.test(ua);
+  /* ?inapp=ios : aperçu de la version iPhone */
+  var ios=/iPhone|iPad|iPod/i.test(ua)||/[?&]inapp=ios\b/.test(location.search),android=!ios&&/Android/i.test(ua);
   var t=lang==='en'?{
     ttl:'Tchoupiz.exe — Error',
     msg:'Tchoupiz.exe refuses to open inside '+app+'.<br>It wants a real browser.',
-    hint:ios?'Otherwise: ⋯ top right → Open in external browser.':(android?'Otherwise: ⋮ top right → Open in Chrome.':'Otherwise: open this address in your browser.'),
-    open:'Open outside',copy:'Copy address',copied:'Address copied',stay:'stay here anyway'
+    hint:ios?'Tap ⋯ top right, then “Open in external browser”.':(android?'Otherwise: ⋮ top right → Open in Chrome.':'Otherwise: open this address in your browser.'),
+    open:'Open outside',copy:'Copy address',copied:'Address copied',stay:'stay here anyway',here:'here'
   }:{
     ttl:'Tchoupiz.exe — Erreur',
     msg:'Tchoupiz.exe refuse de s’ouvrir dans '+app+'.<br>Il veut un vrai navigateur.',
-    hint:ios?'Sinon : ⋯ en haut à droite → Ouvrir dans le navigateur externe.':(android?'Sinon : ⋮ en haut à droite → Ouvrir dans Chrome.':'Sinon : ouvre cette adresse dans ton navigateur.'),
-    open:'Ouvrir dehors',copy:'Copier l’adresse',copied:'Adresse copiée',stay:'rester ici quand même'
+    hint:ios?'Touche ⋯ en haut à droite, puis « Ouvrir dans le navigateur externe ».':(android?'Sinon : ⋮ en haut à droite → Ouvrir dans Chrome.':'Sinon : ouvre cette adresse dans ton navigateur.'),
+    open:'Ouvrir dehors',copy:'Copier l’adresse',copied:'Adresse copiée',stay:'rester ici quand même',here:'ici'
   };
   var q=location.search.replace(/([?&])inapp(=[^&]*)?(&|$)/,'$1').replace(/[?&]$/,'');
   var rest=location.host+location.pathname+q+location.hash,url=location.protocol+'//'+rest;
-  var out=android?'intent://'+rest+'#Intent;scheme=https;action=android.intent.action.VIEW;S.browser_fallback_url='+encodeURIComponent(url)+';end'
-         :(ios?'x-safari-https://'+rest:url);
+  /* Android : intent:// ouvre le navigateur. iPhone : Instagram bloque toute sortie automatique
+     (x-safari-https:// testé le 2026-12-15, sans effet), donc on montre le menu ⋯ du doigt. */
+  var out=android?'intent://'+rest+'#Intent;scheme=https;action=android.intent.action.VIEW;S.browser_fallback_url='+encodeURIComponent(url)+';end':url;
   function show(){
     if(document.getElementById('tz-inapp'))return;
     var d=document.createElement('div');d.id='tz-inapp';d.setAttribute('role','alertdialog');d.setAttribute('aria-labelledby','tz-inapp-ttl');
     d.innerHTML='<div class="tzi-box"><div class="tzi-tb"><span aria-hidden="true">⚠</span><span id="tz-inapp-ttl">'+t.ttl+'</span></div>'
       +'<div class="tzi-body"><div class="tzi-sym" aria-hidden="true">!</div><div><p class="tzi-msg">'+t.msg+'</p><p class="tzi-hint">'+t.hint+'</p></div></div>'
-      +'<div class="tzi-btns"><a class="tzi-btn tzi-main" href="'+out+'">'+t.open+'</a><button type="button" class="tzi-btn" id="tzi-copy">'+t.copy+'</button></div>'
-      +'<button type="button" class="tzi-stay" id="tzi-stay">'+t.stay+'</button></div>';
+      +'<div class="tzi-btns">'+(ios?'':'<a class="tzi-btn tzi-main" href="'+out+'">'+t.open+'</a>')
+      +'<button type="button" class="tzi-btn'+(ios?' tzi-main':'')+'" id="tzi-copy">'+t.copy+'</button></div>'
+      +'<button type="button" class="tzi-stay" id="tzi-stay">'+t.stay+'</button></div>'
+      +(ios?'<div class="tzi-arrow" aria-hidden="true"><span>⋯ '+t.here+'</span><b>↗</b></div>':'');
+    if(ios)d.className='tzi-ios';
     document.body.appendChild(d);
     document.getElementById('tzi-copy').addEventListener('click',function(){
       var b=this,done=function(){b.textContent=t.copied;};

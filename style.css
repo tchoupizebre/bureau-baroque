@@ -684,3 +684,10 @@ html.tz-landscape .tbtn,html.tz-landscape .tbar-sysbtn,html.tz-landscape #tbar-l
 #tz-inapp .tzi-btn:active{border-color:#808080 #fff #fff #808080}
 #tz-inapp .tzi-main{background:#E8007A;color:#fff;font-weight:700}
 #tz-inapp .tzi-stay{display:block;margin:8px auto 16px;background:none;border:0;color:rgba(255,255,255,.45);font:inherit;font-size:11px;text-decoration:underline;cursor:pointer}
+/* iPhone : flèche vers le menu ⋯ d'Instagram (en haut à droite) */
+#tz-inapp.tzi-ios .tzi-hint{font-size:14px;color:#fff;margin-top:4px}
+#tz-inapp .tzi-arrow{position:fixed;top:10px;right:14px;display:flex;align-items:flex-start;gap:6px;color:#E8007A;font-size:15px;font-weight:700;letter-spacing:.08em;animation:tzi-bob 1s ease-in-out infinite}
+#tz-inapp .tzi-arrow b{font-size:34px;line-height:1}
+#tz-inapp .tzi-arrow span{margin-top:18px}
+@keyframes tzi-bob{0%,100%{transform:translate(0,0)}50%{transform:translate(4px,-6px)}}
+@media (prefers-reduced-motion:reduce){#tz-inapp .tzi-arrow{animation:none}}
