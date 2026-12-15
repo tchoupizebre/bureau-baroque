@@ -1,5 +1,9 @@
 (function(){
 
+/* Rose des icônes : filtre SVG qui remplit la silhouette en #E8007A (les détails intérieurs sont
+   transparents, ils restent). Remplace la chaîne invert/sepia/hue-rotate, rendue rouge par Safari iOS. */
+document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="tz-pink" color-interpolation-filters="sRGB"><feFlood flood-color="#E8007A"/><feComposite in2="SourceAlpha" operator="in"/></filter></svg>');
+
 var cur=document.getElementById('cur');
 var REDUCED_MOTION=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* « réduire les animations » activé : on rend aussi le curseur natif (taille système respectée) */
@@ -220,8 +224,28 @@ function placeSysIcons(){
     /* garde l'icône dans l'écran, à droite de la colonne d'icônes de gauche (118px)
        et au-dessus de la barre des tâches et du bandeau. Sur un écran 4:3, le fond est
        rogné sur les côtés : la colonne vient alors se ranger juste à côté. */
-    x=Math.min(Math.max(x,182),W-60);y=Math.min(Math.max(y,50),H-120);
-    ic.style.left=Math.round(x-55)+'px';ic.style.top=Math.round(y-46)+'px';
+    var lc=document.getElementById('icons'),minX=lc&&lc.offsetWidth?lc.getBoundingClientRect().right+64:182;
+    x=Math.min(Math.max(x,minX),W-60);
+    ic._x=x;ic._y=y;
+  });
+  /* écran bas (iPhone en paysage, petite fenêtre) : si la colonne déborde, on la resserre ;
+     si elle ne tient toujours pas, elle passe sur deux colonnes */
+  var ics=[].slice.call(document.querySelectorAll('#icons-right .icon')).filter(function(ic){return ic._y!==undefined&&ic.offsetHeight;});
+  ics.sort(function(a,b){return a._y-b._y;});
+  var n=ics.length,h=n?Math.max.apply(null,ics.map(function(ic){return ic.offsetHeight;})):0,T=8+h/2,B=H-52-6-h/2;
+  if(n&&(ics[0]._y<T||ics[n-1]._y>B)){
+    var step=n>1?(ics[n-1]._y-ics[0]._y)/(n-1):0,fit=n>1?(B-T)/(n-1):0;
+    if(n===1||fit>=h+2){
+      step=Math.min(Math.max(step,h+2),fit);
+      var y0=Math.min(Math.max(ics[0]._y,T),B-(n-1)*step);
+      ics.forEach(function(ic,k){ic._y=y0+k*step;});
+    }else{
+      var rows=Math.ceil(n/2),st=rows>1?Math.min(h+12,(B-T)/(rows-1)):0;
+      ics.forEach(function(ic,k){var r=Math.floor(k/2);ic._y=T+r*st;if(k%2)ic._x+=ic.offsetWidth+6;});
+    }
+  }
+  ics.forEach(function(ic){
+    ic.style.left=Math.round(Math.min(ic._x,W-ic.offsetWidth/2-4)-ic.offsetWidth/2)+'px';ic.style.top=Math.round(ic._y-ic.offsetHeight/2)+'px';
   });
 }
 function buildSysWins(){
@@ -1526,7 +1550,7 @@ drag(w);resize(w);w.addEventListener('mousedown',function(e){if(!e.target.closes
     if(w._casc===undefined)w._casc=cascOff(w);
     var off=w._casc;
     /* au plus ~78 % de la largeur et ~84 % de la hauteur utile : on garde du bureau autour */
-    var maxW=Math.round(innerWidth*.78)-off,maxH=Math.round((innerHeight-42)*.84)-off;
+    var lowH=innerHeight<620,maxW=Math.round(innerWidth*(lowH?.9:.78))-off,maxH=Math.round((innerHeight-42)*(lowH?.95:.84))-off;
     var mh=Math.min(maxH-chH,(maxW-chW)/r),mw=mh*r;
     var W=Math.round(Math.max(560,mw+chW)),H=Math.round(Math.max(360,mh+chH));
     if(anim){w.style.transition='width .35s ease,height .35s ease,left .35s ease,top .35s ease';setTimeout(function(){w.style.transition='';},400);}
@@ -1606,7 +1630,8 @@ if(w.classList.contains('proj-win')&&!w.style.width){w.style.width='560px';w.sty
    - dossier avec projets : calé sur le nombre d'icônes (3 à 6 colonnes) ;
    - autres fenêtres : taille d'origine × échelle de l'écran (réf. 1440×900, entre ×0,85 et ×1,35). */
 if(!w.classList.contains('proj-win')&&!w._positioned&&!w.classList.contains('maximized')){
-  var sc=Math.min(1.35,Math.max(.85,Math.min(innerWidth/1440,innerHeight/900)));
+  /* écran bas (iPhone en paysage) : on garde la largeur, seule la hauteur est plafonnée par capH */
+  var sc=Math.min(1.35,Math.max(.85,innerHeight<620?innerWidth/1440:Math.min(innerWidth/1440,innerHeight/900)));
   var capW=innerWidth-40,capH=innerHeight-42-24,nw,nh;
   var exp=w.querySelector('.wcat-explorer');
   if(exp&&exp.querySelector('.dossier-vide')){nw=820*sc;nh=540*sc;}

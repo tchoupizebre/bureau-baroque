@@ -53,7 +53,7 @@ html,body{width:100%;height:100%;background:var(--bg);overflow:hidden;cursor:non
 .icon{opacity:0}
 .icon.booted{animation:icon-boot .38s cubic-bezier(.34,1.4,.64,1) forwards}
 .isym{line-height:1;transition:filter .18s}
-.isym img{width:72px;height:72px;object-fit:contain;display:block;filter:invert(14%) sepia(100%) saturate(6000%) hue-rotate(310deg) brightness(.85) contrast(1.1)}
+.isym img{width:72px;height:72px;object-fit:contain;display:block;filter:url(#tz-pink)}
 .ilbl{font-family:'ltr-ncnd-variable',sans-serif;font-variation-settings:'wght' 650;font-size:12px;letter-spacing:.04em;text-align:center;color:var(--pink);transition:color .18s;line-height:1.3}
 
 .win{position:absolute;min-width:300px;min-height:180px;height:500px;background:#0f0f0f;border:2px solid;border-color:#444 #111 #111 #444;outline:1px solid #222;display:none;flex-direction:column;transform:scale(.92) translateY(6px);opacity:0;filter:blur(8px);transition:transform .25s cubic-bezier(.34,1.4,.64,1),opacity .2s ease,filter .25s ease;box-shadow:4px 4px 0 rgba(0,0,0,.9),0 24px 80px rgba(0,0,0,.8);overflow:hidden}
@@ -193,7 +193,7 @@ html,body{cursor:auto}
 .wcat-icon.sel{background:var(--pink);color:#fff}
 .wcat-icon:hover{background:rgba(232,0,122,.18)}
 .wcat-icon.sel{background:var(--pink);color:#fff}
-.wcat-icon img{width:32px;height:32px;object-fit:contain;display:block;margin:0 auto 3px;filter:invert(14%) sepia(100%) saturate(6000%) hue-rotate(310deg) brightness(.85) contrast(1.1)}
+.wcat-icon img{width:32px;height:32px;object-fit:contain;display:block;margin:0 auto 3px;filter:url(#tz-pink)}
 .wcat-icon.sel img{filter:brightness(10)}
 .wcat-icon span{display:block;line-height:1.2;word-break:break-word;font-size:10px;max-height:2.6em;overflow:hidden}
 /* Win98 statusbar explorer */
@@ -712,3 +712,14 @@ html.tz-landscape .tbtn,html.tz-landscape .tbar-sysbtn,html.tz-landscape #tbar-l
 .rage-msg,#win98-alert-msg{font-size:12px}
 .vcard-lbl,.tag,.mproj-meta{font-size:11px}
 .ci{font-size:12px}
+
+/* ── Écran bas : iPhone en paysage (bureau en 1280 px de large, ~480 px de haut) ou petite fenêtre.
+   Les icônes rapetissent pour que les deux colonnes tiennent au-dessus de la barre des tâches ;
+   à gauche, la colonne passe sur deux colonnes si elle ne tient toujours pas. ── */
+@media (min-width:769px) and (max-height:620px){
+  #icons{justify-content:flex-start;flex-wrap:wrap;align-content:flex-start;width:auto;max-width:240px;top:4px;gap:0 4px}
+  #icons .icon{width:112px;padding:4px;gap:3px}
+  .isym img,#icons-right .isym img{width:42px;height:42px}
+  .ilbl,#icons-right .ilbl{font-size:11px}
+  #icons-right .icon{width:104px;padding:4px}
+}
