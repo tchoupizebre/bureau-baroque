@@ -31,8 +31,13 @@ if(t&&l&&m<=600){document.querySelector('meta[name=viewport]').setAttribute('con
 <link rel="apple-touch-icon" href="assets/ui/bb-favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="https://use.typekit.net/evz6yjz.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&display=swap"></noscript>
+<!-- Polices Adobe chargées sans bloquer le premier affichage : la page s'affiche avec une police de secours, puis les polices arrivent -->
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="preload" as="style" href="https://use.typekit.net/evz6yjz.css">
+<link rel="stylesheet" href="https://use.typekit.net/evz6yjz.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://use.typekit.net/evz6yjz.css"></noscript>
 <noscript><style>body::after{content:"JavaScript est requis pour accéder à ce portfolio.";position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-family:monospace;color:#E8007A;background:#0a0a0a;font-size:14px;letter-spacing:.1em}</style></noscript>
 <link rel="stylesheet" href="style.css">
 

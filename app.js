@@ -2411,6 +2411,8 @@ function draw(){
 window.addEventListener('resize',resize);
 resize();
 document.fonts.ready.then(function(){resize();draw()});
+/* les polices arrivent maintenant après le premier affichage : on remesure le bandeau quand elles sont là */
+if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',resize);
 }
 
 function drag(w){
