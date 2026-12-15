@@ -1839,6 +1839,25 @@ makeCard('wa','assets/ui/bb-icone-2.webp','About — Tchoupizébré',aboutHTML);
 /* cartes « système » : LISEZ-MOI en tête, puis contact, CV, corbeille */
 var rmCard=makeCard('wr','assets/ui/bb-icone-lisezmoi.png',T('LISEZ-MOI.txt','README.txt'),readmeMobileHTML());
 md.insertBefore(rmCard,md.firstChild);rmCard.classList.add('on');rmCard.querySelector('.mhead').setAttribute('aria-expanded','true');
+/* À la une : le projet marqué une:true (sinon le premier de la liste) en grande carte, juste sous LISEZ-MOI */
+var une=PROJECTS.filter(function(p){return !isArchived(p);});
+une=une.filter(function(p){return p.une;})[0]||une[0];
+if(une){
+  var um=(une.media||[]).filter(function(m){return m.t!=='sep';})[0];
+  var umedia=!um?'':um.t==='vid'
+    ?'<video class="mproj-media mune-media" src="'+mediaUrl(um.src)+'"'+(um.poster?' poster="'+mediaUrl(um.poster)+'"':'')+' controls playsinline preload="none"></video>'
+    :'<img class="mproj-media mune-media" src="'+mediaUrl(um.src)+'" alt="'+escAttr(L(une,'title'))+'" decoding="async">';
+  var unCard=makeCard('une',CAT_ICON[une.cat],T('À la une','Featured')+' — '+L(une,'title'),
+    '<div class="mune">'+umedia+
+    '<h3 class="mproj-title">'+L(une,'title')+'</h3>'+
+    '<div class="mproj-meta">'+L(une,'disciplines')+' · '+une.annee+'</div>'+
+    '<p class="mproj-desc">'+L(une,'desc')+'</p>'+
+    '<a href="#" class="mune-more" data-win="'+une.cat+'">→ '+T('Tous les projets ','All projects: ')+((document.querySelector('#'+une.cat+' .wtitle')||{}).textContent||'').trim()+'</a></div>');
+  unCard.classList.add('mcard-une','on');unCard.querySelector('.mhead').setAttribute('aria-expanded','true');
+  md.insertBefore(unCard,rmCard.nextSibling);
+  /* une seule vidéo joue à la fois entre la carte À la une et la carte de la catégorie */
+  md.addEventListener('play',function(e){md.querySelectorAll('video').forEach(function(v){if(v!==e.target&&!v.paused)v.pause();});},true);
+}
 makeCard('wc','assets/ui/bb-icone-contact.png','Contact.exe',contactHTML());
 makeCard('wcv','assets/ui/bb-icone-cv.png','CV.pdf',cvHTML().replace(/<object[\s\S]*?<\/object>/,''));
 if(binCount())makeCard('wbin','assets/ui/bb-icone-corbeille.png',T('Corbeille','Recycle Bin'),

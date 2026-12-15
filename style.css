@@ -664,3 +664,9 @@ html.simple-mode #m-fab{display:block;position:fixed;right:14px;bottom:52px;z-in
 .win .wbtn{width:22px!important;height:20px!important;font-size:11px!important;line-height:1!important}
 html.tz-landscape .win .wbtn{width:34px!important;height:30px!important;font-size:15px!important}
 html.tz-landscape .tbtn,html.tz-landscape .tbar-sysbtn,html.tz-landscape #tbar-logo{min-height:34px}
+
+/* Mobile : projet À la une sous LISEZ-MOI */
+.mcard-une .mbody-in{padding-top:12px}
+.mune-media{width:100%;aspect-ratio:16/9;object-fit:cover;margin:0 0 12px;border:2px solid;border-color:#808080 #fff #fff #808080}
+.mune .mproj-title{font-size:26px}
+.mune-more{display:inline-block;margin-top:2px;color:var(--pink);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(232,0,122,.5)}
