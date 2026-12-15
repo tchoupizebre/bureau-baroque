@@ -670,3 +670,17 @@ html.tz-landscape .tbtn,html.tz-landscape .tbar-sysbtn,html.tz-landscape #tbar-l
 .mune-media{width:100%;aspect-ratio:16/9;object-fit:cover;margin:0 0 12px;border:2px solid;border-color:#808080 #fff #fff #808080}
 .mune .mproj-title{font-size:26px}
 .mune-more{display:inline-block;margin-top:2px;color:var(--pink);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(232,0,122,.5)}
+
+/* Navigateur intégré d'Instagram / Facebook : invitation à sortir (script dans index.html) */
+#tz-inapp{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.82);font-family:'ltr-ncnd-variable','IBM Plex Mono',monospace;cursor:auto}
+#tz-inapp .tzi-box{width:min(360px,100%);background:#0c0c0c;border:1px solid #333;box-shadow:4px 4px 0 rgba(0,0,0,.8)}
+#tz-inapp .tzi-tb{background:linear-gradient(90deg,#E8007A 0%,#9a0050 100%);padding:6px 10px;display:flex;gap:8px;align-items:center;color:#fff;font-size:12px;font-weight:700;letter-spacing:.12em}
+#tz-inapp .tzi-body{padding:22px 20px 8px;display:flex;gap:16px;align-items:flex-start}
+#tz-inapp .tzi-sym{font-size:34px;color:#E8007A;line-height:1;flex-shrink:0}
+#tz-inapp .tzi-msg{margin:0 0 12px;font-size:15px;line-height:1.5;color:#fff;letter-spacing:.02em}
+#tz-inapp .tzi-hint{margin:0;font-size:12px;line-height:1.5;color:rgba(255,255,255,.6)}
+#tz-inapp .tzi-btns{padding:14px 20px 6px;display:flex;gap:10px;flex-wrap:wrap}
+#tz-inapp .tzi-btn{flex:1 1 140px;display:block;text-align:center;text-decoration:none;background:#c0c0c0;border:2px solid;border-color:#fff #808080 #808080 #fff;padding:10px 12px;font:inherit;font-size:13px;color:#000;letter-spacing:.06em;cursor:pointer}
+#tz-inapp .tzi-btn:active{border-color:#808080 #fff #fff #808080}
+#tz-inapp .tzi-main{background:#E8007A;color:#fff;font-weight:700}
+#tz-inapp .tzi-stay{display:block;margin:8px auto 16px;background:none;border:0;color:rgba(255,255,255,.45);font:inherit;font-size:11px;text-decoration:underline;cursor:pointer}

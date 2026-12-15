@@ -309,6 +309,56 @@ if(t&&l&&m<=600){document.querySelector('meta[name=viewport]').setAttribute('con
 
 <div id="cur"><img alt="" id="cur-img" src='assets/ui/bb-cursor.webp' style='width:100%;height:100%;display:block'></div>
 
+<!-- Navigateur intégré d'Instagram ou de Facebook : le site y marche mal (portrait bloqué).
+     On propose d'ouvrir le site dans le vrai navigateur, à la façon d'une erreur Windows. -->
+<script>
+(function(){
+  var ua=navigator.userAgent||'';
+  var app=/Instagram/i.test(ua)?'Instagram':(/FBAN|FBAV|FB_IAB|FBIOS/.test(ua)?'Facebook':'');
+  var test=/[?&]inapp\b/.test(location.search);  /* ?inapp : aperçu de l'écran, pour vérifier */
+  if(test)app=app||'Instagram';
+  if(!app)return;
+  if(!test)try{if(sessionStorage.getItem('tz-inapp-stay')==='1')return;}catch(e){}
+  var lang=(navigator.language||'fr').toLowerCase().indexOf('fr')===0?'fr':'en';
+  try{var sl=localStorage.getItem('tz-lang');if(sl==='fr'||sl==='en')lang=sl;}catch(e){}
+  var ql=(location.search.match(/[?&]lang=(fr|en)\b/)||[])[1];if(ql)lang=ql;
+  var ios=/iPhone|iPad|iPod/i.test(ua),android=/Android/i.test(ua);
+  var t=lang==='en'?{
+    ttl:'Tchoupiz.exe — Error',
+    msg:'Tchoupiz.exe refuses to open inside '+app+'.<br>It wants a real browser.',
+    hint:ios?'Otherwise: ⋯ top right → Open in external browser.':(android?'Otherwise: ⋮ top right → Open in Chrome.':'Otherwise: open this address in your browser.'),
+    open:'Open outside',copy:'Copy address',copied:'Address copied',stay:'stay here anyway'
+  }:{
+    ttl:'Tchoupiz.exe — Erreur',
+    msg:'Tchoupiz.exe refuse de s’ouvrir dans '+app+'.<br>Il veut un vrai navigateur.',
+    hint:ios?'Sinon : ⋯ en haut à droite → Ouvrir dans le navigateur externe.':(android?'Sinon : ⋮ en haut à droite → Ouvrir dans Chrome.':'Sinon : ouvre cette adresse dans ton navigateur.'),
+    open:'Ouvrir dehors',copy:'Copier l’adresse',copied:'Adresse copiée',stay:'rester ici quand même'
+  };
+  var q=location.search.replace(/([?&])inapp(=[^&]*)?(&|$)/,'$1').replace(/[?&]$/,'');
+  var rest=location.host+location.pathname+q+location.hash,url=location.protocol+'//'+rest;
+  var out=android?'intent://'+rest+'#Intent;scheme=https;action=android.intent.action.VIEW;S.browser_fallback_url='+encodeURIComponent(url)+';end'
+         :(ios?'x-safari-https://'+rest:url);
+  function show(){
+    if(document.getElementById('tz-inapp'))return;
+    var d=document.createElement('div');d.id='tz-inapp';d.setAttribute('role','alertdialog');d.setAttribute('aria-labelledby','tz-inapp-ttl');
+    d.innerHTML='<div class="tzi-box"><div class="tzi-tb"><span aria-hidden="true">⚠</span><span id="tz-inapp-ttl">'+t.ttl+'</span></div>'
+      +'<div class="tzi-body"><div class="tzi-sym" aria-hidden="true">!</div><div><p class="tzi-msg">'+t.msg+'</p><p class="tzi-hint">'+t.hint+'</p></div></div>'
+      +'<div class="tzi-btns"><a class="tzi-btn tzi-main" href="'+out+'">'+t.open+'</a><button type="button" class="tzi-btn" id="tzi-copy">'+t.copy+'</button></div>'
+      +'<button type="button" class="tzi-stay" id="tzi-stay">'+t.stay+'</button></div>';
+    document.body.appendChild(d);
+    document.getElementById('tzi-copy').addEventListener('click',function(){
+      var b=this,done=function(){b.textContent=t.copied;};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){prompt('',url);});}
+      else{prompt('',url);}
+    });
+    document.getElementById('tzi-stay').addEventListener('click',function(){
+      try{sessionStorage.setItem('tz-inapp-stay','1');}catch(e){}
+      d.parentNode.removeChild(d);
+    });
+  }
+  if(document.body)show();else document.addEventListener('DOMContentLoaded',show);
+})();
+</script>
 <script src="content.js"></script>
 <script src="app.js"></script>
 
