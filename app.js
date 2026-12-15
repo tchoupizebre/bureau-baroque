@@ -1522,8 +1522,8 @@ drag(w);resize(w);w.addEventListener('mousedown',function(e){if(!e.target.closes
     var hid=!w.offsetWidth;if(hid){w.style.visibility='hidden';w.classList.add('open');}
     var chW=w.offsetWidth-wrap.offsetWidth,chH=w.offsetHeight-wrap.offsetHeight;
     if(hid){w.classList.remove('open');w.style.visibility='';}
-    /* cascade : chaque fiche déjà ouverte décale la suivante de 28 px (comme Windows 98) */
-    if(w._casc===undefined)w._casc=([].filter.call(document.querySelectorAll('.proj-win.open'),function(x){return x!==w;}).length%6)*28;
+    /* cascade : chaque fenêtre déjà ouverte (dossier, fiche, À propos…) décale la nouvelle de 28 px, comme Windows 98 */
+    if(w._casc===undefined)w._casc=cascOff(w);
     var off=w._casc;
     /* au plus ~78 % de la largeur et ~84 % de la hauteur utile : on garde du bureau autour */
     var maxW=Math.round(innerWidth*.78)-off,maxH=Math.round((innerHeight-42)*.84)-off;
@@ -1590,6 +1590,8 @@ function focusWin(w,opener){
   if(opener&&opener!==document.body&&!w.contains(opener))w._opener=opener;
   setTimeout(function(){try{w.focus({preventScroll:true});}catch(e){}},60);
 }
+/* décalage en cascade : 28 px par fenêtre déjà ouverte (6 crans, puis on repart du centre) */
+function cascOff(w){return ([].filter.call(document.querySelectorAll('#desk .win.open'),function(x){return x!==w&&x.offsetWidth;}).length%6)*28;}
 function openW(id){
 var w=document.getElementById(id);
 if(!w)return;
@@ -1620,9 +1622,9 @@ if(!w.classList.contains('proj-win')&&!w._positioned&&!w.classList.contains('max
   w.style.width=Math.round(Math.min(capW,nw))+'px';w.style.height=Math.round(Math.min(capH,nh))+'px';
 }
 if(!w.classList.contains('proj-win')&&!w._positioned){
-  var ww=parseInt(w.style.width)||520,wh=parseInt(w.style.height)||360;
-  w.style.left=Math.max(20,Math.round((innerWidth-ww)/2))+'px';
-  w.style.top=Math.max(12,Math.round((innerHeight-42-wh)/2))+'px';
+  var ww=parseInt(w.style.width)||520,wh=parseInt(w.style.height)||360,co=cascOff(w);
+  w.style.left=Math.min(innerWidth-ww-4,Math.max(20,Math.round((innerWidth-ww)/2))+co)+'px';
+  w.style.top=Math.min(innerHeight-42-wh-4,Math.max(12,Math.round((innerHeight-42-wh)/2))+co)+'px';
   w._positioned=true;
 }
 sndOpen();
