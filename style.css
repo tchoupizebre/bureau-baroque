@@ -745,13 +745,13 @@ html.tz-freeze #desk,html.tz-freeze .rage-win{animation:tz-shake .11s steps(2) i
 #tz-bsod .bsod-cur{animation:tz-blink 1s steps(1) infinite}
 @keyframes tz-blink{50%{opacity:0}}
 #tz-black{position:fixed;inset:0;z-index:1000003;background:#000}
-#tz-logo{position:fixed;inset:0;z-index:1000004;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .45s}
-#tz-logo img{height:min(80vh,calc(100vh - 90px));width:auto;max-width:90vw;object-fit:contain;animation:tz-logo-in .7s steps(7) both}
+#tz-logo{position:fixed;inset:0;z-index:1000004;background:#E8007A;display:flex;align-items:center;justify-content:center;transition:opacity .45s}
+#tz-logo img{height:min(80vh,calc(100vh - 90px));width:auto;max-width:90vw;object-fit:contain;mix-blend-mode:multiply;animation:tz-logo-in .7s steps(7) both}
 #tz-logo.rm img{animation:tz-fade 1s ease both}
 @keyframes tz-logo-in{0%{opacity:0;clip-path:inset(40% 0 45% 0);translate:-30px 0}
-  20%{opacity:1;clip-path:inset(0 0 70% 0);translate:24px 0;filter:drop-shadow(8px 0 0 #E8007A)}
+  20%{opacity:1;clip-path:inset(0 0 70% 0);translate:24px 0;filter:drop-shadow(8px 0 0 #00BEFF)}
   40%{clip-path:inset(55% 0 0 0);translate:-14px 0}
-  60%{clip-path:inset(10% 0 20% 0);translate:8px 0;filter:drop-shadow(-6px 0 0 #E8007A)}
+  60%{clip-path:inset(10% 0 20% 0);translate:8px 0;filter:drop-shadow(-6px 0 0 #000)}
   80%{clip-path:inset(0);translate:-3px 0}
   100%{opacity:1;clip-path:inset(0);translate:0 0;filter:none}}
 @keyframes tz-fade{from{opacity:0}to{opacity:1}}
