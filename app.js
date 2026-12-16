@@ -682,11 +682,18 @@ function chaosDelay(i,n,start,end){
   return Math.round(base*(.35+Math.random()*1.3));
 }
 function errEsc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-/* o : {ttl, msg, ico:'x'|'warn'|'info'|'ask', x, y, z, btn, onOk, cls} → l'élément .rage-win ajouté */
+/* o : {ttl, msg, ico:'x'|'warn'|'info'|'ask', x, y, z, btn, onOk, cls, move} → l'élément .rage-win ajouté */
 function errWin(o){
   var d=document.createElement('div');
   d.className='rage-win'+(o.cls?' '+o.cls:'');
   d.style.cssText='left:'+Math.round(o.x||0)+'px;top:'+Math.round(o.y||0)+'px;z-index:'+(o.z||99990);
+  if(o.move){
+    var R=function(a){return (Math.random()*2-1)*a;};
+    d.classList.add('rage-move');
+    d.style.setProperty('--fx',Math.round(R(260))+'px');d.style.setProperty('--fy',Math.round(R(200))+'px');d.style.setProperty('--fr',R(14).toFixed(1)+'deg');
+    d.style.setProperty('--dx',Math.round(R(34))+'px');d.style.setProperty('--dy',Math.round(R(26))+'px');d.style.setProperty('--dr',R(3).toFixed(1)+'deg');
+    d.style.setProperty('--in',(.18+Math.random()*.25).toFixed(2)+'s');d.style.setProperty('--dur',(1.4+Math.random()*2.2).toFixed(2)+'s');
+  }
   d.innerHTML='<div class="rage-tb"><span class="rage-tb-ttl">'+errEsc(o.ttl)+'</span><button class="rage-tb-x" aria-label="Fermer">✕</button></div>'+
     '<div class="rage-body">'+errIconHTML(o.ico)+'<div class="rage-msg">'+errEsc(o.msg)+'</div></div>'+
     '<div class="rage-foot"><button class="rage-btn">'+errEsc(o.btn||'OK')+'</button></div>';
@@ -715,7 +722,7 @@ function initRageClick(){
       setTimeout(function(){
         if(!window._rageActive)return;
         var m=M[Math.floor(Math.random()*M.length)]||{};
-        errWin({ttl:m.ttl,msg:m.msg,ico:m.ico,x:Math.max(0,Math.min(W-ww,k.x)),y:Math.max(0,Math.min(H-wh,k.y)),z:99990+i});
+        errWin({ttl:m.ttl,msg:m.msg,ico:m.ico,x:Math.max(0,Math.min(W-ww,k.x)),y:Math.max(0,Math.min(H-wh,k.y)),z:99990+i,move:true});
         if(i<3||Math.random()<.35)playBip(500+Math.random()*900);
       },t);
       t+=chaosDelay(i,cells.length,55,12);
@@ -1212,7 +1219,7 @@ var TZH={};
     var L=tt.crash||[],W=innerWidth,H=innerHeight-52;
     for(var i=0;i<L.length;i++){
       var x=i===0?(W-285)/2:Math.random()*(W-285),y=i===0?(H-140)/2:Math.random()*(H-140);
-      errWin({ttl:L[i].ttl,msg:L[i].msg,ico:L[i].ico,x:Math.max(0,x),y:Math.max(0,y),z:99990+i});
+      errWin({ttl:L[i].ttl,msg:L[i].msg,ico:L[i].ico,x:Math.max(0,x),y:Math.max(0,y),z:99990+i,move:true});
       if(i<4||Math.random()<.5)bip(300+Math.random()*1100);
       var d=chaosDelay(i,L.length,420,40);
       if(d){await sleep(d);if(!ok())return;}

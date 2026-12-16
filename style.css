@@ -744,7 +744,7 @@ html.tz-freeze #desk,html.tz-freeze .rage-win{animation:tz-shake .11s steps(2) i
 @keyframes tz-blink{50%{opacity:0}}
 #tz-black{position:fixed;inset:0;z-index:1000003;background:#000}
 #tz-logo{position:fixed;inset:0;z-index:1000004;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .45s}
-#tz-logo img{height:min(80vh,calc(100vh - 90px));width:auto;max-width:90vw;object-fit:contain;animation:tz-logo-in .7s steps(7) both}
+#tz-logo img{width:100vw;height:100vh;object-fit:contain;animation:tz-logo-in .7s steps(7) both}
 #tz-logo.rm img{animation:tz-fade 1s ease both}
 @keyframes tz-logo-in{0%{opacity:0;clip-path:inset(40% 0 45% 0);translate:-30px 0}
   20%{opacity:1;clip-path:inset(0 0 70% 0);translate:24px 0;filter:drop-shadow(8px 0 0 #E8007A)}
@@ -753,7 +753,13 @@ html.tz-freeze #desk,html.tz-freeze .rage-win{animation:tz-shake .11s steps(2) i
   80%{clip-path:inset(0);translate:-3px 0}
   100%{opacity:1;clip-path:inset(0);translate:0 0;filter:none}}
 @keyframes tz-fade{from{opacity:0}to{opacity:1}}
-#tz-logo .tz-logo-hint{position:absolute;bottom:22px;left:0;right:0;text-align:center;margin:0;color:rgba(255,255,255,.55);font-size:12px;letter-spacing:.06em;line-height:1.6;opacity:0;transition:opacity 1.2s}
+#tz-logo .tz-logo-hint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;padding:6px 14px;background:rgba(0,0,0,.78);text-align:center;margin:0;color:rgba(255,255,255,.7);font-size:12px;letter-spacing:.06em;line-height:1.6;opacity:0;transition:opacity 1.2s}
 #tz-logo.hint .tz-logo-hint{opacity:1}
 #tz-logo.out{opacity:0}
 @media (prefers-reduced-motion:reduce){.win.tz-wob,html.tz-freeze #desk,html.tz-freeze .rage-win{animation:none;filter:none}}
+
+/* fenêtres d'erreur qui bougent : arrivée projetée puis dérive lente, chacune à son rythme */
+.rage-win.rage-move{animation:rage-in var(--in,.28s) cubic-bezier(.2,1.6,.4,1) both,rage-drift var(--dur,2.4s) ease-in-out var(--in,.28s) infinite alternate}
+@keyframes rage-in{from{transform:translate(var(--fx,0),var(--fy,0)) rotate(var(--fr,0deg)) scale(.7);opacity:0}to{transform:none;opacity:1}}
+@keyframes rage-drift{from{transform:none}to{transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--dr,0deg))}}
+@media (prefers-reduced-motion:reduce){.rage-win.rage-move{animation:none}}
