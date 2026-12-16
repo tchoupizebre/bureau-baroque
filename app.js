@@ -461,7 +461,7 @@ o.start(t);o.stop(t+.18)
 }catch(e){}}
 
 
-function playBip(){try{var ac=getAC();var o=ac.createOscillator();var g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=880;o.type='square';g.gain.setValueAtTime(0.06,ac.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+0.08);o.start();o.stop(ac.currentTime+0.08);}catch(e){}}
+function playBip(f){try{var ac=getAC();var o=ac.createOscillator();var g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=(typeof f==='number')?f:880;o.type='square';g.gain.setValueAtTime(0.06,ac.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+0.08);o.start();o.stop(ac.currentTime+0.08);}catch(e){}}
 
 function bootChime(){
 try{
@@ -674,6 +674,13 @@ function errIconHTML(ico){
   ico=ERR_ICO[ico]?ico:'x';
   return '<img class="rage-ico" alt="" width="40" height="40" draggable="false" src="assets/ui/err/'+ico+'.png">';
 }
+/* rythme « humain » : délais irréguliers, rafales de fenêtres qui tombent ensemble.
+   start = premier délai (ms), end = délai minimal, n = nombre de fenêtres */
+function chaosDelay(i,n,start,end){
+  if(i>1&&Math.random()<.3)return 0;
+  var base=start*Math.pow(end/start,i/Math.max(1,n-1));
+  return Math.round(base*(.35+Math.random()*1.3));
+}
 function errEsc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 /* o : {ttl, msg, ico:'x'|'warn'|'info'|'ask', x, y, z, btn, onOk, cls} → l'élément .rage-win ajouté */
 function errWin(o){
@@ -709,9 +716,9 @@ function initRageClick(){
         if(!window._rageActive)return;
         var m=M[Math.floor(Math.random()*M.length)]||{};
         errWin({ttl:m.ttl,msg:m.msg,ico:m.ico,x:Math.max(0,Math.min(W-ww,k.x)),y:Math.max(0,Math.min(H-wh,k.y)),z:99990+i});
-        playBip();
+        if(i<3||Math.random()<.35)playBip(500+Math.random()*900);
       },t);
-      t+=Math.max(25,130*Math.pow(.93,i));
+      t+=chaosDelay(i,cells.length,55,12);
     });
     setTimeout(function(){
       if(!window._rageActive)return;
@@ -1202,12 +1209,13 @@ var TZH={};
     if(TZH.jeff)TZH.jeff();await sleep(3000);if(!ok())return;
     var j=document.getElementById('jeff-overlay');if(j)j.style.display='none';
     /* avalanche d'erreurs, de plus en plus rapide */
-    var L=tt.crash||[],W=innerWidth,H=innerHeight-52,x0=Math.round(W*.06),y0=Math.round(H*.05),x=x0,y=y0,col=0;
+    var L=tt.crash||[],W=innerWidth,H=innerHeight-52;
     for(var i=0;i<L.length;i++){
-      if(y+140>H){col++;x=x0+col*190;y=y0+col*14;}
-      errWin({ttl:L[i].ttl,msg:L[i].msg,ico:L[i].ico,x:Math.min(x,W-285),y:y,z:99990+i});
-      bip(440+i*37);x+=30;y+=26;
-      await sleep(Math.round(400-310*i/(L.length-1)));if(!ok())return;
+      var x=i===0?(W-285)/2:Math.random()*(W-285),y=i===0?(H-140)/2:Math.random()*(H-140);
+      errWin({ttl:L[i].ttl,msg:L[i].msg,ico:L[i].ico,x:Math.max(0,x),y:Math.max(0,y),z:99990+i});
+      if(i<4||Math.random()<.5)bip(300+Math.random()*1100);
+      var d=chaosDelay(i,L.length,420,40);
+      if(d){await sleep(d);if(!ok())return;}
     }
     /* l'écran se fige */
     await sleep(700);if(!ok())return;
