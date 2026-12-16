@@ -95,6 +95,12 @@ window.TZ = {
     }
   },
 
+  /* Fenêtres d'erreur : punition du clic frénétique (textes de Hugo, 15/12) */
+  errors: {
+    fr: {punish: [{"ico": "x", "ttl": "TROP DE CLICS", "msg": "Tchoupiz souffre. Continue."}, {"ico": "warn", "ttl": "STOP", "msg": "Tu cliques comme tu vis. Mal."}, {"ico": "info", "ttl": "SOURIS", "msg": "Elle n'a rien demandé."}, {"ico": "x", "ttl": "ERREUR CRITIQUE", "msg": "Encore un clic et j'appelle ta mère."}, {"ico": "warn", "ttl": "ALERTE SÉCURITÉ", "msg": "Ton comportement a été signalé."}, {"ico": "x", "ttl": "FATAL ERROR", "msg": "Tu as tout cassé. Félicitations."}, {"ico": "ask", "ttl": "QUESTION", "msg": "C'est un appel à l'aide ?"}, {"ico": "info", "ttl": "LE MONDE TCHOUPIZ", "msg": "Tout ça, c'est de ta faute."}, {"ico": "warn", "ttl": "CALME-TOI", "msg": "Respire. Consulte quelqu'un."}, {"ico": "x", "ttl": "DÉFAITE", "msg": "Même le site a honte de toi."}], pardon: {ico: "info", ttl: "PARDON ACCORDÉ", msg: "Tchoupiz te pardonne. Pas moi.", btn: "J'AI COMPRIS"}},
+    en: {punish: [{"ico": "x", "ttl": "TOO MANY CLICKS", "msg": "Tchoupiz is suffering. Keep going."}, {"ico": "warn", "ttl": "STOP", "msg": "You click like you live. Badly."}, {"ico": "info", "ttl": "MOUSE", "msg": "It didn't ask for any of this."}, {"ico": "x", "ttl": "CRITICAL ERROR", "msg": "One more click and I'm calling your mother."}, {"ico": "warn", "ttl": "SECURITY ALERT", "msg": "Your behaviour has been reported."}, {"ico": "x", "ttl": "FATAL ERROR", "msg": "You broke everything. Congratulations."}, {"ico": "ask", "ttl": "QUESTION", "msg": "Is this a cry for help?"}, {"ico": "info", "ttl": "LE MONDE TCHOUPIZ", "msg": "This is all your fault."}, {"ico": "warn", "ttl": "CALM DOWN", "msg": "Breathe. Talk to someone."}, {"ico": "x", "ttl": "DEFEAT", "msg": "Even the site is ashamed of you."}], pardon: {ico: "info", ttl: "FORGIVENESS GRANTED", msg: "Tchoupiz forgives you. I don't.", btn: "I GET IT"}}
+  },
+
   /* Visite guidée : Tchoupiz prend la souris (BROUILLONS à relire par Hugo) */
   tour: {
     fr: {
@@ -120,7 +126,21 @@ window.TZ = {
       ctx: "Clic droit. L'illusion du libre arbitre.",
       start2: "Démarrer. Comme si ça valait le coup.",
       idle: "Tu l'as laissé seul. Grave erreur.",
-      rotate: "Tourne ton téléphone. Ce site déteste le portrait."
+      rotate: "Tourne ton téléphone. Ce site déteste le portrait.",
+      l1: "Tchoupiz prend le contrôle. Droits révoqués.",
+      l2: "Tout est normal. C'est rarement bon signe.",
+      l3: "Le portfolio. Dernière activité cérébrale connue.",
+      l4: "Tout est normal. Tout est normal. Tout est normal.",
+      l5: "Les fenêtres se multiplient. C'est contagieux.",
+      l6: "Les icônes ont muté. Évite de les toucher.",
+      l7: "ne_pas_ouvrir.txt. Il s'est ouvert tout seul.",
+      l8: "Erreur système. Aucune intervention nécessaire.",
+      l9: "Tchoupiz.exe a cessé de faire semblant.",
+      bsodTtl: "TCHOUPIZ.EXE",
+      bsodMsg: ["Vos fichiers sont en sécurité.", "Vous, non."],
+      bsodKey: "Appuyez sur une touche pour accepter votre sort",
+      endHint: ["Clique pour reprendre la main.", "Enfin, ce qu'il en reste."],
+      crash: [{"ico": "x", "ttl": "ERREUR CRITIQUE", "msg": "Utilisateur remplacé avec succès."}, {"ico": "warn", "ttl": "FICHIER INTROUVABLE", "msg": "portfolio.exe a été dévoré."}, {"ico": "x", "ttl": "ERREUR 666", "msg": "Présence démoniaque détectée."}, {"ico": "info", "ttl": "BUREAU", "msg": "Le bureau refuse de coopérer."}, {"ico": "x", "ttl": "MÉMOIRE", "msg": "Trop de Tchoupiz. Pas assez de RAM."}, {"ico": "ask", "ttl": "QUESTION", "msg": "Souhaitez-vous continuer d'exister ?"}, {"ico": "warn", "ttl": "ALERTE", "msg": "La direction artistique est décédée."}, {"ico": "x", "ttl": "FATAL ERROR", "msg": "Exception baroque non maîtrisée."}, {"ico": "info", "ttl": "TCHOUPIZ.EXE", "msg": "Ce bureau est à moi."}, {"ico": "warn", "ttl": "AVERTISSEMENT", "msg": "Les icônes ont quitté leur poste."}, {"ico": "x", "ttl": "ERREUR SYSTÈME", "msg": "Le clown a les pleins pouvoirs."}, {"ico": "ask", "ttl": "CONFIRMATION", "msg": "Supprimer la réalité ? Oui / Oui"}, {"ico": "warn", "ttl": "DISQUE", "msg": "Des cris proviennent du disque C:."}, {"ico": "x", "ttl": "ERREUR", "msg": "Quelque chose a mal tourné. Bien."}, {"ico": "info", "ttl": "MISE À JOUR", "msg": "Tchoupiz 2.0 installé. Résistance inutile."}, {"ico": "x", "ttl": "VIOLATION D'ACCÈS", "msg": "Intrusion réussie. Merci."}, {"ico": "warn", "ttl": "SURCHAUFFE", "msg": "Le processeur demande pardon."}, {"ico": "x", "ttl": "ÉCRAN", "msg": "Affichage impossible. Trop de souffrance."}, {"ico": "info", "ttl": "SYSTÈME", "msg": "Plus rien ne répond. C'est voulu."}, {"ico": "x", "ttl": "FIN", "msg": "Tchoupiz.exe a cessé de faire semblant."}]
     },
     en: {
       button: "▶ Tour",
@@ -145,7 +165,21 @@ window.TZ = {
       ctx: "Right-click. The illusion of free will.",
       start2: "Start. As if it were worth it.",
       idle: "You left it alone. Big mistake.",
-      rotate: "Turn your phone. This site hates portrait."
+      rotate: "Turn your phone. This site hates portrait.",
+      l1: "Tchoupiz takes control. Permissions revoked.",
+      l2: "Everything is normal. Rarely a good sign.",
+      l3: "The portfolio. Last known brain activity.",
+      l4: "All is normal. All is normal. All is normal.",
+      l5: "The windows are multiplying. It's contagious.",
+      l6: "The icons have mutated. Avoid touching them.",
+      l7: "do_not_open.txt. It opened by itself.",
+      l8: "System error. No action required.",
+      l9: "Tchoupiz.exe has stopped pretending.",
+      bsodTtl: "TCHOUPIZ.EXE",
+      bsodMsg: ["Your files are safe.", "You are not."],
+      bsodKey: "Press any key to accept your fate",
+      endHint: ["Click to take back control.", "Well, what's left of it."],
+      crash: [{"ico": "x", "ttl": "CRITICAL ERROR", "msg": "User successfully replaced."}, {"ico": "warn", "ttl": "FILE NOT FOUND", "msg": "portfolio.exe has been devoured."}, {"ico": "x", "ttl": "ERROR 666", "msg": "Demonic presence detected."}, {"ico": "info", "ttl": "DESKTOP", "msg": "The desktop refuses to cooperate."}, {"ico": "x", "ttl": "MEMORY", "msg": "Too much Tchoupiz. Not enough RAM."}, {"ico": "ask", "ttl": "QUESTION", "msg": "Do you wish to keep existing?"}, {"ico": "warn", "ttl": "ALERT", "msg": "The art direction has passed away."}, {"ico": "x", "ttl": "FATAL ERROR", "msg": "Unhandled baroque exception."}, {"ico": "info", "ttl": "TCHOUPIZ.EXE", "msg": "This desktop is mine."}, {"ico": "warn", "ttl": "WARNING", "msg": "The icons have left their posts."}, {"ico": "x", "ttl": "SYSTEM ERROR", "msg": "The clown has full powers."}, {"ico": "ask", "ttl": "CONFIRM", "msg": "Delete reality? Yes / Yes"}, {"ico": "warn", "ttl": "DISK", "msg": "Screams are coming from drive C:."}, {"ico": "x", "ttl": "ERROR", "msg": "Something went wrong. Good."}, {"ico": "info", "ttl": "UPDATE", "msg": "Tchoupiz 2.0 installed. Resistance is futile."}, {"ico": "x", "ttl": "ACCESS VIOLATION", "msg": "Intrusion successful. Thank you."}, {"ico": "warn", "ttl": "OVERHEATING", "msg": "The processor begs for forgiveness."}, {"ico": "x", "ttl": "DISPLAY", "msg": "Cannot display. Too much suffering."}, {"ico": "info", "ttl": "SYSTEM", "msg": "Nothing responds anymore. As intended."}, {"ico": "x", "ttl": "END", "msg": "Tchoupiz.exe has stopped pretending."}]
     }
   },
 
