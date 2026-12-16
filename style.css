@@ -723,3 +723,10 @@ html.tz-landscape .tbtn,html.tz-landscape .tbar-sysbtn,html.tz-landscape #tbar-l
   .ilbl,#icons-right .ilbl{font-size:11px}
   #icons-right .icon{width:104px;padding:4px}
 }
+
+/* ══ Fenêtres d'erreur : icône pixel magenta (remplace les émojis) ══ */
+.rage-ico{width:32px;height:32px;flex-shrink:0;image-rendering:pixelated}
+.rage-msg{font-size:12px}
+.rage-tb-ttl{font-size:11px}
+.rage-btn{font-size:11px}
+.rage-pardon{width:300px;box-shadow:4px 4px 0 #000,0 0 0 3px #E8007A}

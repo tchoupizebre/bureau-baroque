@@ -271,14 +271,7 @@ function buildSysWins(){
   });
   var eb=document.getElementById('bin-empty-btn');
   if(eb)eb.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();
-    var d=document.createElement('div');
-    d.className='rage-win';
-    d.style.cssText='left:'+(innerWidth/2-140)+'px;top:'+(innerHeight/2-80)+'px;z-index:99990';
-    d.innerHTML='<div class="rage-tb"><span class="rage-tb-ttl">'+T('Corbeille','Recycle Bin')+'</span><button class="rage-tb-x">✕</button></div>'+
-      '<div class="rage-body"><div class="rage-sym">🗑</div><div class="rage-msg">'+T('Impossible de vider la corbeille :<br>ces fichiers ont une valeur sentimentale.','Cannot empty the Recycle Bin:<br>these files have sentimental value.')+'</div></div>'+
-      '<div class="rage-foot"><button class="rage-btn">OK</button></div>';
-    d.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(ev){ev.stopPropagation();d.remove();});});
-    document.body.appendChild(d);
+    errWin({ttl:T('Corbeille','Recycle Bin'),msg:T('Impossible de vider la corbeille : ces fichiers ont une valeur sentimentale.','Cannot empty the Recycle Bin: these files have sentimental value.'),ico:'warn',x:innerWidth/2-140,y:innerHeight/2-80});
   });
 }
 
@@ -675,60 +668,78 @@ function initSpotlight(){
   update();
 }
 
-function initRageClick(){
-  var clicks=[],rageActive=false;
-  var MSGS=LANG==='en'?[
-    {ttl:'CRITICAL ERROR',sym:'💀',msg:'Too many clicks detected.<br>The system is about to explode.'},
-    {ttl:'STOP !!',sym:'⚠',msg:'You broke something.<br>Please contact support.'},
-    {ttl:'FATAL ERROR',sym:'⛔',msg:'Unhandled exception<br>in main module.'},
-    {ttl:'SECURITY ALERT',sym:'🚨',msg:'Suspicious activity detected.<br>The authorities have been notified.'},
-    {ttl:'LE MONDE TCHOUPIZ',sym:'!',msg:"It's your fault.<br>You did this."},
-  ]:[
-    {ttl:'ERREUR CRITIQUE',sym:'💀',msg:'Trop de clics détectés.<br>Le système va exploser.'},
-    {ttl:'STOP !!',sym:'⚠',msg:'Vous avez cassé quelque chose.<br>Contactez le support.'},
-    {ttl:'FATAL ERROR',sym:'⛔',msg:'Exception non gérée<br>dans le module principal.'},
-    {ttl:'ALERTE SÉCURITÉ',sym:'🚨',msg:'Activité suspecte détectée.<br>Les autorités ont été prévenues.'},
-    {ttl:'LE MONDE TCHOUPIZ',sym:'!',msg:"C'est votre faute.<br>C'est vous qui avez fait ça."},
-  ];
-  function makeDraggable(d){
-    var tb=d.querySelector('.rage-tb');
-    var ox=0,oy=0,drag=false;
-    tb.addEventListener('mousedown',function(e){if(e.target.classList.contains('rage-tb-x'))return;drag=true;ox=e.clientX-d.offsetLeft;oy=e.clientY-d.offsetTop;e.preventDefault();});
-    var ac=new AbortController();
-    document.addEventListener('mousemove',function(e){if(!d.isConnected){ac.abort();return;}if(drag){d.style.left=(e.clientX-ox)+'px';d.style.top=(e.clientY-oy)+'px';}},{signal:ac.signal});
-    document.addEventListener('mouseup',function(){if(!d.isConnected){ac.abort();return;}drag=false;},{signal:ac.signal});
+/* ══ Fenêtres d'erreur Windows 98 (icônes pixel magenta) ══════════════════ */
+var ERR_PIX={
+  x:['.....KKKKKK.....','...KKMMMMMMKK...','..KMMMMMMMMMMK..','.KMMWMMMMMMWMMK.','.KMWWWMMMMWWWMK.','KMMMWWWMMWWWMMMK','KMMMMWWWWWWMMMMK','KMMMMMWWWWMMMMMK','KMMMMMWWWWMMMMMK','KMMMMWWWWWWMMMMK','KMMMWWWMMWWWMMMK','.KMWWWMMMMWWWMK.','.KMMWMMMMMMWMMK.','..KMMMMMMMMMMK..','...KKMMMMMMKK...','.....KKKKKK.....'],
+  warn:['.......KK.......','......KMMK......','......KMMK......','.....KMMMMK.....','.....KMKKMK.....','....KMMKKMMK....','....KMMKKMMK....','...KMMMKKMMMK...','...KMMMKKMMMK...','..KMMMMKKMMMMK..','..KMMMMMMMMMMK..','.KMMMMMKKMMMMMK.','.KMMMMMKKMMMMMK.','KMMMMMMMMMMMMMMK','KKKKKKKKKKKKKKKK','................'],
+  info:['....KKKKKKKK....','..KKMMMMMMMMKK..','.KMMMMMWWMMMMMK.','KMMMMMMWWMMMMMMK','KMMMMMMMMMMMMMMK','KMMMMMWWWMMMMMMK','KMMMMMMWWMMMMMMK','KMMMMMMWWMMMMMMK','KMMMMMMWWMMMMMMK','KMMMMMWWWWMMMMMK','.KMMMMMMMMMMMMK.','..KKMMMMMMMMKK..','....KKKMMKKK....','.......KMK......','........KK......','................'],
+  ask:['....KKKKKKKK....','..KKMMMMMMMMKK..','.KMMMMWWWWMMMMK.','KMMMMWWMMWWMMMMK','KMMMMMMMMWWMMMMK','KMMMMMMMWWMMMMMK','KMMMMMMWWMMMMMMK','KMMMMMMWWMMMMMMK','KMMMMMMMMMMMMMMK','KMMMMMMWWMMMMMMK','.KMMMMMMMMMMMMK.','..KKMMMMMMMMKK..','....KKKMMKKK....','.......KMK......','........KK......','................']
+};
+var _errIco={};
+function errIconHTML(ico){
+  ico=ERR_PIX[ico]?ico:'x';
+  if(!_errIco[ico]){
+    var col={K:'#000',M:'#E8007A',W:'#fff'},r='';
+    ERR_PIX[ico].forEach(function(row,y){for(var x=0;x<16;x++){var c=col[row[x]];if(c)r+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+c+'"/>';}});
+    _errIco[ico]='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">'+r+'</svg>');
   }
-  function spawnRage(){
-    rageActive=true;
-    var cx=window.innerWidth/2,cy=window.innerHeight/2;
-    MSGS.forEach(function(m,i){
+  return '<img class="rage-ico" alt="" width="32" height="32" src="'+_errIco[ico]+'">';
+}
+function errEsc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+/* o : {ttl, msg, ico:'x'|'warn'|'info'|'ask', x, y, z, btn, onOk, cls} → l'élément .rage-win ajouté */
+function errWin(o){
+  var d=document.createElement('div');
+  d.className='rage-win'+(o.cls?' '+o.cls:'');
+  d.style.cssText='left:'+Math.round(o.x||0)+'px;top:'+Math.round(o.y||0)+'px;z-index:'+(o.z||99990);
+  d.innerHTML='<div class="rage-tb"><span class="rage-tb-ttl">'+errEsc(o.ttl)+'</span><button class="rage-tb-x" aria-label="Fermer">✕</button></div>'+
+    '<div class="rage-body">'+errIconHTML(o.ico)+'<div class="rage-msg">'+errEsc(o.msg)+'</div></div>'+
+    '<div class="rage-foot"><button class="rage-btn">'+errEsc(o.btn||'OK')+'</button></div>';
+  d.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(ev){ev.stopPropagation();if(o.onOk&&b.classList.contains('rage-btn'))o.onOk();else d.remove();});});
+  var tb=d.querySelector('.rage-tb'),ox=0,oy=0,dr=false,ac=new AbortController();
+  tb.addEventListener('mousedown',function(e){if(e.target.closest('button'))return;dr=true;ox=e.clientX-d.offsetLeft;oy=e.clientY-d.offsetTop;e.preventDefault();});
+  document.addEventListener('mousemove',function(e){if(!d.isConnected){ac.abort();return;}if(dr){d.style.left=(e.clientX-ox)+'px';d.style.top=(e.clientY-oy)+'px';}},{signal:ac.signal});
+  document.addEventListener('mouseup',function(){dr=false;},{signal:ac.signal});
+  document.body.appendChild(d);
+  return d;
+}
+function clearErrWins(){[].forEach.call(document.querySelectorAll('.rage-win'),function(d){d.remove();});}
+
+/* Punition du clic frénétique : la cascade remplit tout l'écran, une fois par session */
+function initRageClick(){
+  var clicks=[];
+  function punish(){
+    var E=C(TZ.errors)||{},M=E.punish||[],W=innerWidth,H=innerHeight-52,ww=280,wh=140;
+    var cols=7,rows=6,cells=[];
+    for(var r=0;r<rows;r++)for(var c=0;c<cols;c++)cells.push({r:r,c:c});
+    cells.sort(function(a,b){return (a.r+a.c)-(b.r+b.c)||a.r-b.r;});
+    cells.forEach(function(k,i){
       setTimeout(function(){
-        var d=document.createElement('div');
-        d.className='rage-win';
-        d.style.cssText='left:'+(cx-140+i*26)+'px;top:'+(cy-90+i*22)+'px;z-index:'+(99990+i);
-        d.innerHTML=
-          '<div class="rage-tb"><span class="rage-tb-ttl">'+m.ttl+'</span>'+
-          '<button class="rage-tb-x" onclick="this.closest(\'.rage-win\').remove();(function(){if(!document.querySelector(\'.rage-win\'))window._rageActive=false;})()">✕</button></div>'+
-          '<div class="rage-body"><div class="rage-sym">'+m.sym+'</div><div class="rage-msg">'+m.msg+'</div></div>'+
-          '<div class="rage-foot"><button class="rage-btn" onclick="this.closest(\'.rage-win\').remove();(function(){if(!document.querySelector(\'.rage-win\'))window._rageActive=false;})()">OK</button></div>';
-        document.body.appendChild(d);
-        makeDraggable(d);
-      },i*110);
+        if(!window._rageActive)return;
+        var m=M[i%M.length]||{};
+        var x=8+k.c*Math.max(0,(W-ww-16)/(cols-1))+(Math.random()*16-8),y=8+k.r*Math.max(0,(H-wh-16)/(rows-1))+(Math.random()*12-6);
+        errWin({ttl:m.ttl,msg:m.msg,ico:m.ico,x:Math.max(0,Math.min(W-ww,x)),y:Math.max(0,Math.min(H-wh,y)),z:99990+i});
+        playBip();
+      },i*60);
     });
+    setTimeout(function(){
+      if(!window._rageActive)return;
+      var p=E.pardon||{};
+      errWin({ttl:p.ttl,msg:p.msg,ico:p.ico,btn:p.btn,x:W/2-150,y:H/2-70,z:99990+cells.length+5,cls:'rage-pardon',onOk:function(){clearErrWins();window._rageActive=false;}});
+    },cells.length*60+500);
   }
   window._rageActive=false;
   document.addEventListener('click',function(e){
-    if(window._rageActive)return;
+    if(window._rageActive||document.documentElement.classList.contains('touring'))return;
     /* seuls les clics « dans le vide » du bureau comptent : naviguer dans une galerie,
        la barre des tâches ou les menus ne doit jamais déclencher les fausses erreurs */
-    if(e.target.closest('#mdesk,#tbar-m,.win,.icon,#tbar,#start-menu,#ctx,#lb,#lightbox,#vmodal,#vhs-modal,#win98-alert,.rage-win,button,a'))return;
+    if(e.target.closest('#mdesk,#tbar-m,.win,.icon,#tbar,#start-menu,#ctx,#lb,#lightbox,#vmodal,#vhs-modal,#win98-alert,.rage-win,button,a,#tz-logo,#tz-bsod'))return;
+    try{if(sessionStorage.getItem('tz-punish')==='1')return;}catch(_){}
     var now=Date.now();
     clicks.push(now);
     clicks=clicks.filter(function(t){return now-t<1500;});
-    if(clicks.length>=5){clicks=[];window._rageActive=true;spawnRage();}
+    if(clicks.length>=5){clicks=[];window._rageActive=true;try{sessionStorage.setItem('tz-punish','1');}catch(_){}punish();}
   });
 }
-
 
 var zTop=100;
 var open=new Set();
