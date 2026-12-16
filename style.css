@@ -732,36 +732,22 @@ html.tz-landscape .tbtn,html.tz-landscape .tbar-sysbtn,html.tz-landscape #tbar-l
 .rage-pardon{width:300px;box-shadow:4px 4px 0 #000,0 0 0 3px #E8007A}
 
 /* ══ Visite folle : dérapage, gel, écran magenta, logo ══ */
-.win.tz-wob{animation:tz-wob .22s steps(2) infinite}
-.win.tz-drift{animation:tz-drift var(--dur,2s) ease-in-out infinite alternate}
-@keyframes tz-drift{from{translate:0 0;rotate:0deg}to{translate:var(--dx,0) var(--dy,0);rotate:var(--dr,0deg)}}
-@keyframes tz-wob{0%{translate:0 0}50%{translate:2px -1px}100%{translate:-2px 1px}}
-html.tz-freeze #desk,html.tz-freeze .rage-win{animation:tz-shake .11s steps(2) infinite;filter:drop-shadow(4px 0 0 rgba(232,0,122,.75)) drop-shadow(-4px 0 0 rgba(0,190,255,.6))}
-@keyframes tz-shake{0%{translate:0 0}50%{translate:-6px 3px}100%{translate:5px -4px}}
+html.tz-freeze #desk,html.tz-freeze .rage-win{animation:glitch .3s infinite;filter:drop-shadow(4px 0 0 rgba(232,0,122,.75)) drop-shadow(-4px 0 0 rgba(0,190,255,.6))}
 #tz-bsod{position:fixed;inset:0;z-index:1000002;background:#E8007A;color:#fff;font-family:'Courier New',Courier,monospace;display:flex;align-items:center;justify-content:center;cursor:none}
 #tz-bsod .bsod-in{max-width:min(760px,86vw);font-size:clamp(15px,1.6vw,22px);line-height:1.7;text-align:center}
 #tz-bsod .bsod-ttl{display:inline-block;background:#fff;color:#E8007A;padding:0 10px;margin-bottom:28px;font-weight:700}
 #tz-bsod p{margin:0 0 24px}
-#tz-bsod .bsod-cur{animation:tz-blink 1s steps(1) infinite}
-@keyframes tz-blink{50%{opacity:0}}
+#tz-bsod .bsod-cur{animation:dv-blink 1s steps(1) infinite}
 #tz-black{position:fixed;inset:0;z-index:1000003;background:#000}
 #tz-logo{position:fixed;inset:0;z-index:1000004;background:#E8007A;display:flex;align-items:center;justify-content:center;transition:opacity .45s}
-#tz-logo img{width:100vw;height:100vh;object-fit:contain;mix-blend-mode:multiply;animation:tz-logo-in .7s steps(7) both}
-#tz-logo.rm img{animation:tz-fade 1s ease both}
-@keyframes tz-logo-in{0%{opacity:0;clip-path:inset(40% 0 45% 0);translate:-30px 0}
-  20%{opacity:1;clip-path:inset(0 0 70% 0);translate:24px 0;filter:drop-shadow(8px 0 0 #00BEFF)}
-  40%{clip-path:inset(55% 0 0 0);translate:-14px 0}
-  60%{clip-path:inset(10% 0 20% 0);translate:8px 0;filter:drop-shadow(-6px 0 0 #000)}
-  80%{clip-path:inset(0);translate:-3px 0}
-  100%{opacity:1;clip-path:inset(0);translate:0 0;filter:none}}
-@keyframes tz-fade{from{opacity:0}to{opacity:1}}
+#tz-logo img{width:100vw;height:100vh;object-fit:contain;mix-blend-mode:multiply;animation:glitch-in .65s steps(1) both}
+#tz-logo.rm img{animation:none}
 #tz-logo .tz-logo-hint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;padding:6px 14px;background:rgba(0,0,0,.78);text-align:center;margin:0;color:rgba(255,255,255,.7);font-size:12px;letter-spacing:.06em;line-height:1.6;opacity:0;transition:opacity 1.2s}
 #tz-logo.hint .tz-logo-hint{opacity:1}
 #tz-logo.out{opacity:0}
-@media (prefers-reduced-motion:reduce){.win.tz-wob,.win.tz-drift,html.tz-freeze #desk,html.tz-freeze .rage-win{animation:none;filter:none}}
+@media (prefers-reduced-motion:reduce){#tz-bsod .bsod-cur,html.tz-freeze #desk,html.tz-freeze .rage-win{animation:none;filter:none}}
 
-/* fenêtres d'erreur qui bougent : arrivée projetée puis dérive lente, chacune à son rythme */
-.rage-win.rage-move{animation:rage-in var(--in,.28s) cubic-bezier(.2,1.6,.4,1) both,rage-drift var(--dur,2.4s) ease-in-out var(--in,.28s) infinite alternate}
-@keyframes rage-in{from{transform:translate(var(--fx,0),var(--fy,0)) rotate(var(--fr,0deg)) scale(.7);opacity:0}to{transform:none;opacity:1}}
-@keyframes rage-drift{from{transform:none}to{transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--dr,0deg))}}
+/* fenêtres d'erreur en mouvement, avec les animations du site seulement :
+   arrivée comme les icônes au démarrage (icon-boot), puis le glitch du logo de démarrage */
+.rage-win.rage-move{animation:icon-boot .38s cubic-bezier(.34,1.4,.64,1) both,glitch var(--dur,2s) var(--del,.38s) infinite}
 @media (prefers-reduced-motion:reduce){.rage-win.rage-move{animation:none}}
