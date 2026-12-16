@@ -694,7 +694,7 @@ function errWin(o){
   d.innerHTML='<div class="rage-tb"><span class="rage-tb-ttl">'+errEsc(o.ttl)+'</span><button class="rage-tb-x" aria-label="Fermer">✕</button></div>'+
     '<div class="rage-body">'+errIconHTML(o.ico)+'<div class="rage-msg">'+errEsc(o.msg)+'</div></div>'+
     '<div class="rage-foot"><button class="rage-btn">'+errEsc(o.btn||'OK')+'</button></div>';
-  d.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(ev){ev.stopPropagation();if(o.onOk&&b.classList.contains('rage-btn'))o.onOk();else d.remove();});});
+  d.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(ev){ev.stopPropagation();if(o.onOk)o.onOk();else d.remove();});});
   var tb=d.querySelector('.rage-tb'),ox=0,oy=0,dr=false,ac=new AbortController();
   tb.addEventListener('mousedown',function(e){if(e.target.closest('button'))return;dr=true;ox=e.clientX-d.offsetLeft;oy=e.clientY-d.offsetTop;e.preventDefault();});
   document.addEventListener('mousemove',function(e){if(!d.isConnected){ac.abort();return;}if(dr){d.style.left=(e.clientX-ox)+'px';d.style.top=(e.clientY-oy)+'px';}},{signal:ac.signal});
@@ -1147,7 +1147,11 @@ var TZH={};
     ic.classList.add('tz-infected');
   }
   /* tout ce que la visite a créé disparaît : le bureau revient comme avant */
+  var madeGhost=false,madeExe=false;
   function restoreDesk(){
+    if(madeGhost){var gi=document.getElementById('ic-ghost');if(gi)gi.remove();madeGhost=false;}
+    if(madeExe){var ge=document.getElementById('tbar-ghost');if(ge)ge.remove();madeExe=false;}
+    if(window._jeffAudio){try{window._jeffAudio.pause();window._jeffAudio.currentTime=0;}catch(e){}}
     clearInterval(corruptT);clearInterval(jitT);droneStop();
     [].forEach.call(document.querySelectorAll('.icon.tz-infected'),function(ic){var l=ic.querySelector('.ilbl');if(l&&l._tzo!=null){l.innerHTML=l._tzo;l._tzo=null;l.classList.remove('tz-contam');}ic.style.translate='';ic.classList.remove('tz-infected');});
     clearErrWins();
@@ -1167,7 +1171,7 @@ var TZH={};
     if(cell){await clickOn(cell);}else openProject('pw-carrousel-macabre');
     await sleep(700);if(!ok())return;
     var v=document.querySelector('.win.open.active video')||document.querySelector('.win.open video');
-    if(v){try{var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}}
+    if(v){try{v.muted=MUTED;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}}
     await sleep(5400);
   }
   async function actSlip(ok){
@@ -1175,7 +1179,7 @@ var TZH={};
     /* le premier raté : il vise une icône et tombe à côté */
     sayCorrupt(tt.l4,1);
     var t=document.querySelector('.icon[data-win="wa"]');
-    if(t){var c=center(t);await moveTo(c.x+70,c.y+40);gc.classList.add('press');setTimeout(function(){gc&&gc.classList.remove('press');},180);bip(220);}
+    if(t){var c=center(t);await moveTo(c.x+70,c.y+40);if(!ok())return;gc.classList.add('press');setTimeout(function(){gc&&gc.classList.remove('press');},180);bip(220);}
     await sleep(1300);if(!ok())return;
     /* les fenêtres s'ouvrent en cascade, de plus en plus vite */
     sayCorrupt(tt.l5,1);jitter(3);
@@ -1193,8 +1197,10 @@ var TZH={};
     await sleep(500);if(!ok())return;
     /* le fichier interdit s'ouvre tout seul, Tchoupiz.exe arrive */
     sayCorrupt(tt.l7,2);jitter(5);
+    if(!document.getElementById('ic-ghost'))madeGhost=true;
     var g=TZH.spawnGhost&&TZH.spawnGhost(true);await sleep(1400);if(!ok())return;
     if(g)await clickOn(g,300);await sleep(900);if(!ok())return;
+    if(!document.getElementById('tbar-ghost'))madeExe=true;
     var b=TZH.spawnExe&&TZH.spawnExe(true);await sleep(500);
     if(b)await clickOn(b,300);
     for(var q=0;q<12&&ok();q++){bip(500+Math.random()*900);await sleep(330);}
@@ -1244,7 +1250,7 @@ var TZH={};
   }
 
   async function run(){
-    if(running||innerWidth<=768||document.getElementById('tz-logo'))return;
+    if(running||innerWidth<=768||document.getElementById('tz-logo')||window._rageActive)return;
     running=true;var my=++token;function ok(){return running&&my===token;}
     html.classList.add('touring');
     gc=document.createElement('div');gc.id='tz-tour-cur';gc.innerHTML='<img alt="" src="assets/ui/bb-cursor.webp">';
@@ -2406,7 +2412,7 @@ function jeffScream(force){
   if(el.parentNode!==document.body)document.body.appendChild(el);
   if(MUTED){setTimeout(function(){el.style.display='none';},2500);return;}
   try{
-    var sa=new Audio('assets/ui/bb-screamer.mp3');sa.volume=0.4;
+    var sa=new Audio('assets/ui/bb-screamer.mp3');sa.volume=0.4;window._jeffAudio=sa;
     sa.addEventListener('ended',function(){el.style.display='none';});
     sa.play().catch(function(){setTimeout(function(){el.style.display='none';},3500);});
   }catch(e){setTimeout(function(){el.style.display='none';},3500);}
