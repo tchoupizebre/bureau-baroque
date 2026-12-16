@@ -668,22 +668,11 @@ function initSpotlight(){
   update();
 }
 
-/* ══ Fenêtres d'erreur Windows 98 (icônes pixel magenta) ══════════════════ */
-var ERR_PIX={
-  x:['.....KKKKKK.....','...KKMMMMMMKK...','..KMMMMMMMMMMK..','.KMMWMMMMMMWMMK.','.KMWWWMMMMWWWMK.','KMMMWWWMMWWWMMMK','KMMMMWWWWWWMMMMK','KMMMMMWWWWMMMMMK','KMMMMMWWWWMMMMMK','KMMMMWWWWWWMMMMK','KMMMWWWMMWWWMMMK','.KMWWWMMMMWWWMK.','.KMMWMMMMMMWMMK.','..KMMMMMMMMMMK..','...KKMMMMMMKK...','.....KKKKKK.....'],
-  warn:['.......KK.......','......KMMK......','......KMMK......','.....KMMMMK.....','.....KMKKMK.....','....KMMKKMMK....','....KMMKKMMK....','...KMMMKKMMMK...','...KMMMKKMMMK...','..KMMMMKKMMMMK..','..KMMMMMMMMMMK..','.KMMMMMKKMMMMMK.','.KMMMMMKKMMMMMK.','KMMMMMMMMMMMMMMK','KKKKKKKKKKKKKKKK','................'],
-  info:['....KKKKKKKK....','..KKMMMMMMMMKK..','.KMMMMMWWMMMMMK.','KMMMMMMWWMMMMMMK','KMMMMMMMMMMMMMMK','KMMMMMWWWMMMMMMK','KMMMMMMWWMMMMMMK','KMMMMMMWWMMMMMMK','KMMMMMMWWMMMMMMK','KMMMMMWWWWMMMMMK','.KMMMMMMMMMMMMK.','..KKMMMMMMMMKK..','....KKKMMKKK....','.......KMK......','........KK......','................'],
-  ask:['....KKKKKKKK....','..KKMMMMMMMMKK..','.KMMMMWWWWMMMMK.','KMMMMWWMMWWMMMMK','KMMMMMMMMWWMMMMK','KMMMMMMMWWMMMMMK','KMMMMMMWWMMMMMMK','KMMMMMMWWMMMMMMK','KMMMMMMMMMMMMMMK','KMMMMMMWWMMMMMMK','.KMMMMMMMMMMMMK.','..KKMMMMMMMMKK..','....KKKMMKKK....','.......KMK......','........KK......','................']
-};
-var _errIco={};
+/* ══ Fenêtres d'erreur Windows 98 (icônes Tchoupiz magenta, assets/ui/err/) ══ */
+var ERR_ICO={x:1,warn:1,info:1,ask:1};
 function errIconHTML(ico){
-  ico=ERR_PIX[ico]?ico:'x';
-  if(!_errIco[ico]){
-    var col={K:'#000',M:'#E8007A',W:'#fff'},r='';
-    ERR_PIX[ico].forEach(function(row,y){for(var x=0;x<16;x++){var c=col[row[x]];if(c)r+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+c+'"/>';}});
-    _errIco[ico]='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">'+r+'</svg>');
-  }
-  return '<img class="rage-ico" alt="" width="32" height="32" src="'+_errIco[ico]+'">';
+  ico=ERR_ICO[ico]?ico:'x';
+  return '<img class="rage-ico" alt="" width="40" height="40" draggable="false" src="assets/ui/err/'+ico+'.png">';
 }
 function errEsc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 /* o : {ttl, msg, ico:'x'|'warn'|'info'|'ask', x, y, z, btn, onOk, cls} → l'élément .rage-win ajouté */

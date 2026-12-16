@@ -725,7 +725,7 @@ html.tz-landscape .tbtn,html.tz-landscape .tbar-sysbtn,html.tz-landscape #tbar-l
 }
 
 /* ══ Fenêtres d'erreur : icône pixel magenta (remplace les émojis) ══ */
-.rage-ico{width:32px;height:32px;flex-shrink:0;image-rendering:pixelated}
+.rage-ico{width:40px;height:40px;flex-shrink:0;object-fit:contain;pointer-events:none}
 .rage-msg{font-size:12px}
 .rage-tb-ttl{font-size:11px}
 .rage-btn{font-size:11px}
