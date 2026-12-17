@@ -1100,7 +1100,9 @@ var TZH={};
   }
 
   function moveTo(x,y,dur){
-    var my=token,x0=pos.x,y0=pos.y,t0=performance.now();dur=dur||Math.min(1100,350+Math.hypot(x-x0,y-y0)*.9);if(slowCur)dur*=1.35;
+    var my=token,x0=pos.x,y0=pos.y,t0=performance.now();dur=dur||Math.min(1100,350+Math.hypot(x-x0,y-y0)*.9);
+    /* pendant le calme, chaque geste a sa vitesse : il bondit, puis il rampe */
+    if(slowCur)dur*=[.35,.6,1,1.6,2.4][Math.floor(Math.random()*5)];
     return new Promise(function(res){
       (function f(now){
         if(my!==token)return res();
@@ -1213,8 +1215,10 @@ var TZH={};
     await sleep(700);if(!ok())return;
     var v=document.querySelector('.win.open.active video')||document.querySelector('.win.open video');
     if(v){try{v.muted=MUTED;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}}
-    /* il reste immobile devant la vidéo, comme s'il regardait */
-    await sleep(4000);
+    /* il reste immobile devant la vidéo, comme s'il regardait, puis la coupe */
+    await sleep(4000);if(!ok())return;
+    if(v){try{v.pause();}catch(e){}}
+    await sleep(900);
   }
   /* Palier 2 : premiers signes, un raté, une seule erreur isolée */
   async function actSigns(ok){
