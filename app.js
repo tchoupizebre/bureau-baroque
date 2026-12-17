@@ -1211,6 +1211,8 @@ var TZH={};
   async function actCrash(ok){
     sayCorrupt(tt.l8,3);jitter(7);
     if(!RM&&TZH.drift)TZH.drift(28);
+    /* la vidéo du projet se coupe net quand Jeff débarque */
+    [].forEach.call(document.querySelectorAll('#desk video,.win video'),function(v){try{v.pause();}catch(e){}});
     if(TZH.jeff)TZH.jeff();await sleep(3000);if(!ok())return;
     var j=document.getElementById('jeff-overlay');if(j)j.style.display='none';
     /* avalanche d'erreurs, de plus en plus rapide */
@@ -2427,7 +2429,7 @@ function jeffScream(force){
   if(el.parentNode!==document.body)document.body.appendChild(el);
   if(MUTED){setTimeout(function(){el.style.display='none';},2500);return;}
   try{
-    var sa=new Audio('assets/ui/bb-screamer.mp3');sa.volume=0.2;window._jeffAudio=sa;
+    var sa=new Audio('assets/ui/bb-screamer.mp3');sa.volume=0.1;window._jeffAudio=sa;
     sa.addEventListener('ended',function(){el.style.display='none';});
     sa.play().catch(function(){setTimeout(function(){el.style.display='none';},3500);});
   }catch(e){setTimeout(function(){el.style.display='none';},3500);}
