@@ -1122,16 +1122,16 @@ var TZH={};
   }
   function closeAll(){Array.from(open).forEach(function(id){closeW(id,{noReopen:true});});}
 
-  /* ══ Visite folle : scénario fixe en 4 temps (validé par Hugo, 15-16/12) ══
-     1. calme trompeur · 2. ça dérape · 3. crash · 4. logo */
+  /* ══ Visite folle : scénario fixe en 5 paliers qui montent (validé par Hugo, 15-17/12) ══
+     1. calme · 2. premiers signes · 3. dérapage · 4. emballement · 5. crash, puis écran magenta et logo */
   var RM=matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function bip(f){if(MUTED)return;try{var ac=getAC(),o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f||880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.05,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.08);o.start();o.stop(ac.currentTime+.08);}catch(e){}}
   var drone=null;
   function droneStart(){
     if(MUTED||drone)return;
     try{var ac=getAC(),o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='sawtooth';
-      o.frequency.setValueAtTime(55,t);o.frequency.exponentialRampToValueAtTime(190,t+38);
-      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.035,t+30);
+      o.frequency.setValueAtTime(55,t);o.frequency.exponentialRampToValueAtTime(190,t+44);
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.035,t+38);
       o.connect(g);g.connect(ac.destination);o.start();drone={o:o,g:g};}catch(e){}
   }
   function droneStop(){if(!drone)return;try{drone.o.stop();drone.o.disconnect();}catch(e){}drone=null;}
@@ -1166,7 +1166,8 @@ var TZH={};
     closeAll();
   }
 
-    async function actCalm(ok){
+  /* Palier 1 : visite normale, deux projets, rien d'anormal */
+  async function actCalm(ok){
     say(tt.l1);await sleep(1200);if(!ok())return;
     say(tt.l2);await clickOn('.icon[data-win="wr"]');await sleep(2000);if(!ok())return;
     say(tt.l3);await clickOn('#icons .icon[data-win="wm"]');await sleep(800);if(!ok())return;
@@ -1175,39 +1176,59 @@ var TZH={};
     await sleep(700);if(!ok())return;
     var v=document.querySelector('.win.open.active video')||document.querySelector('.win.open video');
     if(v){try{v.muted=MUTED;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}}
-    await sleep(3600);
+    await sleep(3000);if(!ok())return;
+    var c2=document.querySelector('#wm [data-proj]:not([data-proj="pw-carrousel-macabre"])');
+    if(c2){await clickOn(c2);await sleep(2500);}
   }
-  async function actSlip(ok){
-    jitter(2);droneStart();
-    /* le premier raté : il vise une icône et tombe à côté */
-    sayCorrupt(tt.l4,1);
+  /* Palier 2 : premiers signes, un raté, une seule erreur isolée */
+  async function actSigns(ok){
+    sayCorrupt(tt.l4,1);jitter(1);droneStart();
     var t=document.querySelector('.icon[data-win="wa"]');
     if(t){var c=center(t);await moveTo(c.x+70,c.y+40);if(!ok())return;gc.classList.add('press');setTimeout(function(){gc&&gc.classList.remove('press');},180);bip(220);}
-    await sleep(600);if(!ok())return;
-    /* les fenêtres s'ouvrent en cascade, de plus en plus vite */
-    sayCorrupt(tt.l5,1);jitter(3);
+    await sleep(1400);if(!ok())return;
+    var L=tt.crash||[],m=L[3]||L[0];
+    var e=m&&errWin({ttl:m.ttl,msg:m.msg,ico:m.ico,x:(innerWidth-285)/2,y:(innerHeight-52-140)/2,z:99990});
+    bip(440);await sleep(1900);if(!ok())return;
+    if(e){var bt=e.querySelector('.rage-btn');if(bt)await clickOn(bt);}
+    await sleep(1200);if(!ok())return;
+    var t2=document.querySelector('.icon[data-win="wc"]');
+    if(t2){var c3=center(t2);await moveTo(c3.x-60,c3.y+50);if(!ok())return;gc.classList.add('press');setTimeout(function(){gc&&gc.classList.remove('press');},180);bip(200);}
+    await sleep(900);
+  }
+  /* Palier 3 : dérapage, les fenêtres s'ouvrent et dérivent doucement */
+  async function actSlip(ok){
+    sayCorrupt(tt.l5,1);jitter(2);
     var ids=['wa','wc','wcv','wbin','wp','wt','ws','wd'];
     for(var i=0;i<ids.length;i++){
-      await clickOn('.icon[data-win="'+ids[i]+'"]',i<2?200:110);if(!ok())return;bip(600+Math.random()*700);
-      if(i===0&&!RM&&TZH.drift)TZH.drift(10);
-      await sleep(Math.max(40,Math.round(380*Math.pow(.62,i))));if(!ok())return;
+      await clickOn('.icon[data-win="'+ids[i]+'"]',i<3?260:170);if(!ok())return;
+      if(i%2===0)bip(500+Math.random()*500);
+      if(i===0&&!RM&&TZH.drift)TZH.drift(4);
+      await sleep(Math.max(150,Math.round(620*Math.pow(.8,i))));if(!ok())return;
     }
     await sleep(500);if(!ok())return;
-    /* les icônes mutent une à une */
-    sayCorrupt(tt.l6,2);jitter(4);
+    sayCorrupt(tt.l6,2);jitter(3);if(!RM&&TZH.drift)TZH.drift(7);
     var ics=[].slice.call(document.querySelectorAll('#icons .icon,#icons-right .icon')).sort(function(){return Math.random()-.5;}).slice(0,6);
-    for(var k=0;k<ics.length;k++){var cc=center(ics[k]);await moveTo(cc.x,cc.y,160);if(!ok())return;infect(ics[k]);bip(300+Math.random()*600);await sleep(110);}
-    await sleep(250);if(!ok())return;
-    /* le fichier interdit s'ouvre tout seul, Tchoupiz.exe arrive */
-    sayCorrupt(tt.l7,2);jitter(5);
+    for(var k=0;k<ics.length;k++){var cc=center(ics[k]);await moveTo(cc.x,cc.y,220);if(!ok())return;infect(ics[k]);bip(300+Math.random()*600);await sleep(260);}
+    await sleep(400);
+  }
+  /* Palier 4 : emballement, le fantôme, Tchoupiz.exe, les erreurs par petits groupes */
+  async function actFrenzy(ok){
+    sayCorrupt(tt.l7,2);jitter(5);if(!RM&&TZH.drift)TZH.drift(14);
     if(!document.getElementById('ic-ghost'))madeGhost=true;
     var g=TZH.spawnGhost&&TZH.spawnGhost(true);await sleep(800);if(!ok())return;
     if(g)await clickOn(g,200);await sleep(450);if(!ok())return;
     if(!document.getElementById('tbar-ghost'))madeExe=true;
     var b=TZH.spawnExe&&TZH.spawnExe(true);await sleep(500);
-    if(b)await clickOn(b,300);
-    for(var q=0;q<12&&ok();q++){bip(500+Math.random()*900);await sleep(90+Math.random()*180);}
+    if(b)await clickOn(b,300);if(!ok())return;
+    var L=(tt.crash||[]).slice(0,6),W=innerWidth,H=innerHeight-52;
+    for(var i=0;i<L.length;i++){
+      errWin({ttl:L[i].ttl,msg:L[i].msg,ico:L[i].ico,x:Math.random()*(W-285),y:Math.random()*(H-140),z:99980+i,move:true});
+      bip(400+Math.random()*900);
+      await sleep(i%2===0?140:Math.round(900-i*90));if(!ok())return;
+    }
+    for(var q=0;q<10&&ok();q++){bip(500+Math.random()*900);await sleep(90+Math.random()*160);}
   }
+  /* Palier 5 : crash, Jeff, l'avalanche, l'écran se fige */
   async function actCrash(ok){
     sayCorrupt(tt.l8,3);jitter(7);
     if(!RM&&TZH.drift)TZH.drift(28);
@@ -1215,16 +1236,14 @@ var TZH={};
     [].forEach.call(document.querySelectorAll('#desk video,.win video'),function(v){try{v.pause();}catch(e){}});
     if(TZH.jeff)TZH.jeff();await sleep(3000);if(!ok())return;
     var j=document.getElementById('jeff-overlay');if(j)j.style.display='none';
-    /* avalanche d'erreurs, de plus en plus rapide */
-    var L=tt.crash||[],W=innerWidth,H=innerHeight-52;
+    var L=(tt.crash||[]).slice(6),W=innerWidth,H=innerHeight-52;
     for(var i=0;i<L.length;i++){
       var x=i===0?(W-285)/2:Math.random()*(W-285),y=i===0?(H-140)/2:Math.random()*(H-140);
       errWin({ttl:L[i].ttl,msg:L[i].msg,ico:L[i].ico,x:Math.max(0,x),y:Math.max(0,y),z:99990+i,move:true});
       if(i<4||Math.random()<.5)bip(300+Math.random()*1100);
-      var d=chaosDelay(i,L.length,420,40);
+      var d=chaosDelay(i,L.length,320,30);
       if(d){await sleep(d);if(!ok())return;}
     }
-    /* l'écran se fige */
     await sleep(700);if(!ok())return;
     sayCorrupt(tt.l9,3);if(!RM)html.classList.add('tz-freeze');droneStop();
     await sleep(2200);
@@ -1266,7 +1285,7 @@ var TZH={};
     cap.innerHTML='<span class="tz-tour-dot"></span><b>'+(tt.label||'')+'</b><span class="tz-tour-txt"></span><span class="tz-tour-hint">'+(tt.hint||'')+'</span>';
     document.body.appendChild(cap);
     restoreDesk();
-    var acts=[actCalm,actSlip,actCrash,bsod];
+    var acts=[actCalm,actSigns,actSlip,actFrenzy,actCrash,bsod];
     for(var i=0;i<acts.length;i++){
       try{await acts[i](ok);}catch(e){try{console.warn('visite',i,e);}catch(_){}}
       if(!ok())return;
