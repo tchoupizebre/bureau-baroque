@@ -2427,7 +2427,7 @@ function jeffScream(force){
   if(el.parentNode!==document.body)document.body.appendChild(el);
   if(MUTED){setTimeout(function(){el.style.display='none';},2500);return;}
   try{
-    var sa=new Audio('assets/ui/bb-screamer.mp3');sa.volume=0.4;window._jeffAudio=sa;
+    var sa=new Audio('assets/ui/bb-screamer.mp3');sa.volume=0.2;window._jeffAudio=sa;
     sa.addEventListener('ended',function(){el.style.display='none';});
     sa.play().catch(function(){setTimeout(function(){el.style.display='none';},3500);});
   }catch(e){setTimeout(function(){el.style.display='none';},3500);}
