@@ -1100,7 +1100,7 @@ var TZH={};
   }
 
   function moveTo(x,y,dur){
-    var my=token,x0=pos.x,y0=pos.y,t0=performance.now();dur=dur||Math.min(1100,350+Math.hypot(x-x0,y-y0)*.9);if(slowCur)dur*=1.7;
+    var my=token,x0=pos.x,y0=pos.y,t0=performance.now();dur=dur||Math.min(1100,350+Math.hypot(x-x0,y-y0)*.9);if(slowCur)dur*=1.35;
     return new Promise(function(res){
       (function f(now){
         if(my!==token)return res();
@@ -1115,7 +1115,7 @@ var TZH={};
   async function clickOn(sel,dur){
     var e=el(sel);if(!e||!running)return false;
     var c=center(e);await moveTo(c.x,c.y,dur);if(!running)return false;
-    if(slowCur){await sleep(500+Math.random()*900);if(!running)return false;}
+    if(slowCur&&Math.random()<.45){await sleep(500+Math.random()*700);if(!running)return false;}
     fire(e,'mouseover',c.x,c.y);await sleep(dur?60:220);
     gc.classList.add('press');setTimeout(function(){gc&&gc.classList.remove('press');},180);
     fire(e,'mousedown',c.x,c.y);fire(e,'mouseup',c.x,c.y);e.click();
@@ -1197,26 +1197,24 @@ var TZH={};
   async function actCalm(ok){
     droneStart();slowCur=true;
     say(tt.l1);await sleep(800);await wander();if(!ok())return;
-    say(tt.l2);await clickOn('.icon[data-win="wr"]');await sleep(1200);if(!ok())return;
+    say(tt.l2);await clickOn('.icon[data-win="wr"]');await sleep(900);if(!ok())return;
     await orbit('#wr');if(!ok())return;await selfClose('wr');if(!ok())return;
     await hesitate('.icon[data-win="wc"]');if(!ok())return;
-    await visit('wa',tt.c1,3500);if(!ok())return;await closeWin('wa');if(!ok())return;
+    await visit('wa',tt.c1,3000);if(!ok())return;await closeWin('wa');if(!ok())return;
     await visit('wp',tt.c2,1500);if(!ok())return;
     var pc=document.querySelector('#wp [data-proj]');
-    if(pc){await clickOn(pc);await sleep(3500);}else{await orbit('#wp');}if(!ok())return;
-    await selfClose('wp');if(!ok())return;
-    await wander();if(!ok())return;
-    await visit('wt',tt.c3,4000);if(!ok())return;await closeWin('wt');if(!ok())return;
-    await visit('wc',tt.c4,3000);if(!ok())return;await closeWin('wc');if(!ok())return;
+    if(pc){await clickOn(pc);await sleep(3000);}else await sleep(2500);if(!ok())return;
+    await closeWin('wp');if(!ok())return;
+    await visit('wt',tt.c3,3000);if(!ok())return;await closeWin('wt');if(!ok())return;
+    await visit('wc',tt.c4,2500);if(!ok())return;await closeWin('wc');if(!ok())return;
     say(tt.l3);await clickOn('#icons .icon[data-win="wm"]');await sleep(900);if(!ok())return;
     var cell=document.querySelector('#wm [data-proj="pw-carrousel-macabre"]');
     if(cell){await clickOn(cell);}else openProject('pw-carrousel-macabre');
     await sleep(700);if(!ok())return;
     var v=document.querySelector('.win.open.active video')||document.querySelector('.win.open video');
     if(v){try{v.muted=MUTED;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}}
-    await sleep(2500);if(!ok())return;
     /* il reste immobile devant la vidéo, comme s'il regardait */
-    await orbit('.win.open.active');await sleep(1500);
+    await sleep(4000);
   }
   /* Palier 2 : premiers signes, un raté, une seule erreur isolée */
   async function actSigns(ok){
