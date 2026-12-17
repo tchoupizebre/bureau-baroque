@@ -1130,8 +1130,8 @@ var TZH={};
   function droneStart(){
     if(MUTED||drone)return;
     try{var ac=getAC(),o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='sawtooth';
-      o.frequency.setValueAtTime(55,t);o.frequency.exponentialRampToValueAtTime(190,t+44);
-      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.035,t+38);
+      o.frequency.setValueAtTime(55,t);o.frequency.exponentialRampToValueAtTime(190,t+52);
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.035,t+44);
       o.connect(g);g.connect(ac.destination);o.start();drone={o:o,g:g};}catch(e){}
   }
   function droneStop(){if(!drone)return;try{drone.o.stop();drone.o.disconnect();}catch(e){}drone=null;}
@@ -1166,19 +1166,32 @@ var TZH={};
     closeAll();
   }
 
-  /* Palier 1 : visite normale, deux projets, rien d'anormal */
+  /* Palier 1 : vraie visite du site, une partie après l'autre, avec le temps de regarder */
+  async function closeWin(id){
+    var x=document.querySelector('#'+id+' .wclose');
+    if(x&&x.offsetParent)await clickOn(x);else if(open.has&&open.has(id))closeW(id,{noReopen:true});
+    await sleep(350);closeAll();
+  }
+  async function visit(id,txt,ms){
+    say(txt);await clickOn('.icon[data-win="'+id+'"]');await sleep(ms);
+  }
   async function actCalm(ok){
-    say(tt.l1);await sleep(1200);if(!ok())return;
-    say(tt.l2);await clickOn('.icon[data-win="wr"]');await sleep(2000);if(!ok())return;
-    say(tt.l3);await clickOn('#icons .icon[data-win="wm"]');await sleep(800);if(!ok())return;
+    say(tt.l1);await sleep(1500);if(!ok())return;
+    await visit('wr',tt.l2,4000);if(!ok())return;await closeWin('wr');if(!ok())return;
+    await visit('wa',tt.c1,4500);if(!ok())return;await closeWin('wa');if(!ok())return;
+    await visit('wp',tt.c2,1500);if(!ok())return;
+    var pc=document.querySelector('#wp [data-proj]');
+    if(pc){await clickOn(pc);await sleep(4000);}else await sleep(3500);if(!ok())return;
+    await closeWin('wp');if(!ok())return;
+    await visit('wt',tt.c3,4500);if(!ok())return;await closeWin('wt');if(!ok())return;
+    await visit('wc',tt.c4,3500);if(!ok())return;await closeWin('wc');if(!ok())return;
+    say(tt.l3);await clickOn('#icons .icon[data-win="wm"]');await sleep(900);if(!ok())return;
     var cell=document.querySelector('#wm [data-proj="pw-carrousel-macabre"]');
     if(cell){await clickOn(cell);}else openProject('pw-carrousel-macabre');
     await sleep(700);if(!ok())return;
     var v=document.querySelector('.win.open.active video')||document.querySelector('.win.open video');
     if(v){try{v.muted=MUTED;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}}
-    await sleep(3000);if(!ok())return;
-    var c2=document.querySelector('#wm [data-proj]:not([data-proj="pw-carrousel-macabre"])');
-    if(c2){await clickOn(c2);await sleep(2500);}
+    await sleep(6000);
   }
   /* Palier 2 : premiers signes, un raté, une seule erreur isolée */
   async function actSigns(ok){
@@ -1200,15 +1213,15 @@ var TZH={};
     sayCorrupt(tt.l5,1);jitter(2);
     var ids=['wa','wc','wcv','wbin','wp','wt','ws','wd'];
     for(var i=0;i<ids.length;i++){
-      await clickOn('.icon[data-win="'+ids[i]+'"]',i<3?260:170);if(!ok())return;
+      await clickOn('.icon[data-win="'+ids[i]+'"]',i<3?380:260);if(!ok())return;
       if(i%2===0)bip(500+Math.random()*500);
       if(i===0&&!RM&&TZH.drift)TZH.drift(4);
-      await sleep(Math.max(150,Math.round(620*Math.pow(.8,i))));if(!ok())return;
+      await sleep(Math.max(260,Math.round(1000*Math.pow(.82,i))));if(!ok())return;
     }
     await sleep(500);if(!ok())return;
     sayCorrupt(tt.l6,2);jitter(3);if(!RM&&TZH.drift)TZH.drift(7);
     var ics=[].slice.call(document.querySelectorAll('#icons .icon,#icons-right .icon')).sort(function(){return Math.random()-.5;}).slice(0,6);
-    for(var k=0;k<ics.length;k++){var cc=center(ics[k]);await moveTo(cc.x,cc.y,220);if(!ok())return;infect(ics[k]);bip(300+Math.random()*600);await sleep(260);}
+    for(var k=0;k<ics.length;k++){var cc=center(ics[k]);await moveTo(cc.x,cc.y,300);if(!ok())return;infect(ics[k]);bip(300+Math.random()*600);await sleep(420);}
     await sleep(400);
   }
   /* Palier 4 : emballement, le fantôme, Tchoupiz.exe, les erreurs par petits groupes */
@@ -1224,7 +1237,7 @@ var TZH={};
     for(var i=0;i<L.length;i++){
       errWin({ttl:L[i].ttl,msg:L[i].msg,ico:L[i].ico,x:Math.random()*(W-285),y:Math.random()*(H-140),z:99980+i,move:true});
       bip(400+Math.random()*900);
-      await sleep(i%2===0?140:Math.round(900-i*90));if(!ok())return;
+      await sleep(i%2===0?180:Math.round(1300-i*120));if(!ok())return;
     }
     for(var q=0;q<10&&ok();q++){bip(500+Math.random()*900);await sleep(90+Math.random()*160);}
   }
